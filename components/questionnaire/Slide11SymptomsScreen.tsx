@@ -1277,6 +1277,8 @@ export function Slide11SymptomsScreen({
         <div
           role="dialog"
           aria-modal="true"
+          aria-labelledby="rash-modal-heading"
+          aria-describedby="rash-modal-desc"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-[2px]"
           onClick={() => {
             setRashModalOpen(false);
@@ -1287,17 +1289,32 @@ export function Slide11SymptomsScreen({
             className="relative bg-[#fffef2] rounded-[22px] sm:rounded-[28px] p-7 sm:p-10 md:p-12 max-w-[760px] max-h-[90dvh] overflow-y-auto w-full shadow-2xl border-[2px] border-[#142724] flex flex-col gap-5 sm:gap-6 animate-in fade-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* <button
+            <button
               type="button"
               onClick={() => {
                 setRashModalOpen(false);
                 modalTriggerRef.current?.focus();
               }}
-              className="absolute top-4 right-5 text-xl font-bold text-[#142724]/60 hover:text-[#142724] p-1.5 rounded-full hover:bg-black/5 transition-colors"
+              className="absolute top-4 right-5 w-9 h-9 flex items-center justify-center text-xl font-bold text-[#142724]/70 hover:text-[#142724] rounded-full hover:bg-black/5 transition-colors cursor-pointer"
               aria-label={isSpanish ? "Cerrar" : "Close"}
             >
               ✕
-            </button> */}
+            </button>
+
+            <div className="pr-8">
+              <h2
+                id="rash-modal-heading"
+                className="text-xl sm:text-2xl font-bold text-[#142724] leading-snug"
+              >
+                {isSpanish ? "Detalles del sarpullido" : "Rash details"}
+              </h2>
+              <p
+                id="rash-modal-desc"
+                className="mt-1 text-sm sm:text-base font-medium text-[#142724]/80"
+              >
+                {isSpanish ? "Seleccione todas las que correspondan." : "Select all that apply."}
+              </p>
+            </div>
 
              <div className="flex flex-wrap gap-5">
                 {["Hives", "Blisters", "Red, fine or bumpy rash"].map(opt => (
@@ -1340,6 +1357,19 @@ export function Slide11SymptomsScreen({
                  }`}
                >
                   {isSpanish ? "No estoy seguro" : "Unsure/I don't know"}
+               </button>
+             </div>
+
+             <div className="flex justify-end pt-1">
+               <button
+                 type="button"
+                 onClick={() => {
+                   setRashModalOpen(false);
+                   modalTriggerRef.current?.focus();
+                 }}
+                 className="px-7 py-2.5 rounded-full bg-[#f9fa9a] hover:bg-[#f5f77a] border-[1.6px] border-[#2b7a85] text-[#142724] font-bold text-base shadow-sm transition-colors cursor-pointer"
+               >
+                 {isSpanish ? "Listo" : "Done"}
                </button>
              </div>
           </div>
