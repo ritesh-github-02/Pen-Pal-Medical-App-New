@@ -257,8 +257,8 @@ const SLIDE10_SURVEY_INTRO_CSS = `
   }
   .s10b-bubble-text-wrap {
     position: absolute;
-    top: 47.5%;
-    left: 54.5%;
+    top: 48.5%;
+    left: 63.5%;
     transform: translate(-50%, -50%);
     width: 72%;
     display: flex;
@@ -597,7 +597,7 @@ export function Slide10SurveyIntroScreen({
         {/* 1. Nurse Anna on Left gesturing right toward bubble */}
         <div className="s10b-nurse" aria-hidden="true">
           <img
-            src="/images/Slide10.png?v=3"
+            src="/images/Slide10nurseanna.png?v=3"
             alt=""
             className="s10b-nurse-img"
             draggable={false}

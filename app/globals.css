@@ -770,13 +770,13 @@ body::-webkit-scrollbar,
     max-width: 100% !important;
   }
 
-  /* Global Navigation Buttons Touch Accessibility (Standardized to Slide 2 specifications) */
+  /* Global Navigation Buttons Touch Accessibility (Standardized to 18px button typography) */
   .s1-btn-start, .s2-btn-nav, .slide-nav-btn,
   .s2-btn, .s3-btn, .s4-btn, .s5-btn, .s6-btn, .s8-btn, .s9-btn, .s10-btn, .s10b-btn, 
   .s11-btn, .s12-btn, .s13-btn, .s14-btn, .s16-btn, .s18-btn, .s19-btn, .s21-btn {
     min-height: 48px !important;
     height: 48px !important;
-    font-size: 16px !important;
+    font-size: 18px !important;
     font-weight: 700 !important;
     border-radius: 9999px !important;
   }
@@ -819,6 +819,94 @@ body::-webkit-scrollbar,
     width: auto !important;
     order: unset !important;
   }
+}
+
+/* ==========================================================================
+   Consistent Slide Typography (Main Headings: 24px | Body: 16px | Buttons: 18px)
+   Uses #slide-content ID specificity so every slide's scoped <style> stays
+   consistent across desktop & mobile without duplicating edits per file.
+   ========================================================================== */
+:root {
+  --penpal-heading-size: 24px;
+  --penpal-body-size: 16px;
+  --penpal-button-size: 18px;
+}
+
+/* 1. Main Headings -> 24px */
+#slide-content .s1-subtitle,
+#slide-content .s2-heading,
+#slide-content .s3-heading,
+#slide-content .s5-badge-title,
+#slide-content .s6-heading,
+#slide-content .s8-heading,
+#slide-content .s9-heading,
+#slide-content .s10-heading,
+#slide-content .s11-heading,
+#slide-content .s12-heading,
+#slide-content .s13-heading,
+#slide-content .s14-heading,
+#slide-content .s15-heading,
+#slide-content .s16-heading,
+#slide-content .s17b-banner-title,
+#slide-content .s18-badge-title,
+#slide-content .s19-heading,
+#slide-content .s21-badge-title {
+  font-size: var(--penpal-heading-size) !important;
+}
+
+@media (max-width: 767px) {
+  #slide-content .s5-badge-title,
+  #slide-content .s9-heading,
+  #slide-content .s18-badge-title,
+  #slide-content .s21-badge-title {
+    white-space: normal !important;
+    text-align: center !important;
+    line-height: 1.2 !important;
+  }
+}
+
+/* 2. Body Text -> 16px */
+#slide-content .s1-copy,
+#slide-content .s4-bubble-text,
+#slide-content .s5-heading,
+#slide-content .s6-card-text,
+#slide-content .s9-intro,
+#slide-content .s9-bullet,
+#slide-content .s10-intro,
+#slide-content .s10-subheading,
+#slide-content .s10-bullet-item,
+#slide-content .s10b-bubble-text,
+#slide-content .s17b-option-label,
+#slide-content .s18-step-line,
+#slide-content .s18-quote-line,
+#slide-content .s21-heading,
+#slide-content .s21-bullet {
+  font-size: var(--penpal-body-size) !important;
+}
+
+/* 3. Navigation & Primary Action Buttons -> 18px */
+#slide-content .s1-btn-start,
+#slide-content .s2-btn-nav,
+#slide-content .s3-btn-nav,
+#slide-content .s4-btn-nav,
+#slide-content .s5-btn-nav,
+#slide-content .s6-btn-nav,
+#slide-content .s8-btn-nav,
+#slide-content .s9-btn-nav,
+#slide-content .s10-btn-nav,
+#slide-content .s10b-btn-nav,
+#slide-content .s11-btn-nav,
+#slide-content .s12-btn-nav,
+#slide-content .s13-btn-nav,
+#slide-content .s14-btn-nav,
+#slide-content .s15-btn-nav,
+#slide-content .s16-btn-nav,
+#slide-content .s17b-btn-nav,
+#slide-content .s18-btn-finish,
+#slide-content .s19-btn-nav,
+#slide-content .s21-btn-nav,
+#slide-content .slide-nav-btn {
+  font-size: var(--penpal-button-size) !important;
 }
 
 

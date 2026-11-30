@@ -502,7 +502,7 @@ export function Slide21WhatNowScreen({
         {/* 3. Doctor Consultation Illustration */}
         <figure className="s21-figure" aria-hidden="true">
           <img
-            src="/images/Slide17.png"
+            src="/images/Slide17nurseanna.png"
             alt={
               isSpanish
                 ? "Madre e hija consultando con la pediatra sobre las pruebas de alergia"

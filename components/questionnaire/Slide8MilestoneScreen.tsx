@@ -245,7 +245,7 @@ const SLIDE8_CSS = `
     margin: 0;
     padding: 0;
     width: 100%;
-    font-size: 20.5px;
+    font-size: 16px !important;
     line-height: 1.46;
     font-weight: 500;
     color: #1d2423;
@@ -563,7 +563,7 @@ export function Slide8MilestoneScreen({
 
   return (
     <div
-      id="slide-content"
+      id=""
       ref={rootRef}
       className={`s8-root${variantClass}`}
       role="region"

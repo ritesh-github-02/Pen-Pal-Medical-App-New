@@ -259,10 +259,10 @@ const SLIDE3_CSS = `
   }
 
   /* ---- 1. Top Statement Text ---- */
-  .s3-left-col {
+  .s3-left-col {     
     position: absolute;
     left: 93px;
-    top: 68px;
+    top: 44px;
     width: 576px;
     margin: 0;
     padding: 0;
@@ -313,7 +313,7 @@ const SLIDE3_CSS = `
   .s3-bubble-text {
     margin: 0;
     padding: 0;
-    font-size: 18.5px;
+    font-size: 16px;
     line-height: 1.48;
     font-weight: 500;
     color: #1d2423;
@@ -325,8 +325,8 @@ const SLIDE3_CSS = `
   .s3-nurse {
     position: absolute;
     left: 564px;
-    top: 162px;
-    width: 147px;
+    top: 218px;
+    width: 113px;
     height: 271px;
     z-index: 10;
     pointer-events: none;

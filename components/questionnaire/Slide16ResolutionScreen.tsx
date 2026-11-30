@@ -330,10 +330,10 @@ const SLIDE16_CSS = `
   /* ---- 3. Nurse Anna (Right, Hands Clasped) ---- */
   .s16-nurse {
     position: absolute;
-    left: 560px;
-    top: 128px;
-    width: 120px;
-    height: 282px;
+    left: 612px;
+    top: 231px;
+    width: 93px;
+    height: 252px;
     z-index: 6;
     user-select: none;
     pointer-events: none;
@@ -893,7 +893,7 @@ export function Slide16ResolutionScreen({
         {/* 3. Nurse Anna (Right, Hands Clasped) */}
         <div className="s16-nurse" aria-hidden="true">
           <img
-            src="/images/nurse-anna-s15.png?v=6"
+            src="/images/Slide15nurseanna.png?v=6"
             alt=""
             draggable={false}
           />
