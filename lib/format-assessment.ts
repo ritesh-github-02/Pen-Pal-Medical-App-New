@@ -6,6 +6,12 @@
  * 3. Assessment PDF Generator (generateAssessmentPDF)
  */
 
+export interface SummaryTableRow {
+  stepId: string;
+  label: string;
+  value: string;
+}
+
 export interface FormattedAssessmentData {
   medicationName: string;
   symptoms: string;
@@ -19,7 +25,219 @@ export interface FormattedAssessmentData {
   resolutionRoute?: string;
   repeatUse: string;
   repeatUseDetail?: string;
-  summaryTableRows: { label: string; value: string }[];
+  summaryTableRows: SummaryTableRow[];
+}
+
+const NOT_ANSWERED = (isSpanish: boolean) =>
+  isSpanish ? "Sin respuesta" : "Not answered";
+
+function normalizeId(val: unknown): string {
+  return String(val ?? "").trim().toLowerCase();
+}
+
+function isEmptyAnswer(val: unknown): boolean {
+  if (val === undefined || val === null) return true;
+  const s = String(val).trim().toLowerCase();
+  return s === "" || s === "none_selected" || s === "undefined" || s === "null";
+}
+
+function formatSymptomLabel(raw: string, isSpanish: boolean): string {
+  const s = normalizeId(raw);
+  if (s === "rash" || s === "erupción cutánea" || s === "sarpullido") {
+    return isSpanish ? "Sarpullido" : "Rash";
+  }
+  if (s === "swelling" || s === "hinchazón" || s === "inflamación") {
+    return isSpanish ? "Inflamación" : "Swelling";
+  }
+  if (s === "fainting_or_dizziness" || s === "fainting or dizziness" || s === "desmayos o mareos") {
+    return isSpanish ? "Desmayos o mareos" : "Fainting or dizziness";
+  }
+  if (s === "itchiness" || s === "picazón") {
+    return isSpanish ? "Picazón" : "Itchiness";
+  }
+  if (s === "throat_tightness" || s === "throat tightness" || s === "opresión en la garganta") {
+    return isSpanish ? "Opresión en la garganta" : "Throat tightness";
+  }
+  if (
+    s === "shortness_of_breath" ||
+    s === "shortness of breath" ||
+    s.includes("shortness of breath") ||
+    s === "trouble breathing" ||
+    s === "dificultad para respirar"
+  ) {
+    return isSpanish ? "Dificultad para respirar" : "Shortness of breath";
+  }
+  if (s === "fever" || s.startsWith("fiebre")) {
+    return isSpanish ? "Fiebre" : "Fever";
+  }
+  if (s === "belly_pain" || s === "belly pain" || s === "dolor abdominal") {
+    return isSpanish ? "Dolor abdominal" : "Belly pain";
+  }
+  if (s === "diarrhea" || s === "diarrea") {
+    return isSpanish ? "Diarrea" : "Diarrhea";
+  }
+  if (s === "joint_pain" || s === "joint pain" || s === "dolor articular") {
+    return isSpanish ? "Dolor articular" : "Joint pain";
+  }
+  if (
+    s === "vomiting" ||
+    s === "vomiting/diarrhea" ||
+    s === "wanted to throw up or threw up" ||
+    s === "ganas de vomitar o vomitó" ||
+    s === "vómitos/diarrea"
+  ) {
+    return isSpanish ? "Ganas de vomitar o vomitó" : "Vomiting";
+  }
+  if (s === "muscle_aches" || s === "muscle aches" || s === "dolores musculares") {
+    return isSpanish ? "Dolores musculares" : "Muscle aches";
+  }
+  if (s === "hives" || s === "urticaria" || s === "ronchas") {
+    return isSpanish ? "Ronchas" : "Hives";
+  }
+  if (s === "other" || s === "otro") {
+    return isSpanish ? "Otro" : "Other";
+  }
+  if (s === "unsure" || s.includes("unsure") || s.includes("no estoy seguro")) {
+    return isSpanish ? "No estoy seguro/ No lo sé" : "Unsure/I don't know";
+  }
+  return raw;
+}
+
+function formatRashDetail(raw: string, isSpanish: boolean): string {
+  const s = normalizeId(raw);
+  if (s === "hives" || s === "ronchas" || s === "urticaria") {
+    return isSpanish ? "Ronchas" : "Hives";
+  }
+  if (s === "blisters" || s === "ampollas") {
+    return isSpanish ? "Ampollas" : "Blisters";
+  }
+  if (
+    s === "red_fine_or_bumpy_rash" ||
+    s === "red, fine or bumpy rash" ||
+    s === "sarpullido rojo" ||
+    s.includes("rojo, fino")
+  ) {
+    return isSpanish ? "Sarpullido rojo" : "Red, fine or bumpy rash";
+  }
+  if (s === "flushing" || s === "enrojecimiento") {
+    return isSpanish ? "Enrojecimiento" : "Flushing";
+  }
+  if (s === "pus_filled_pimples" || s === "pus-filled pimples" || s === "granos con pus") {
+    return isSpanish ? "Granos con pus" : "Pus-filled pimples";
+  }
+  if (s === "unsure" || s.includes("unsure") || s.includes("no estoy seguro")) {
+    return isSpanish ? "No estoy seguro" : "Unsure";
+  }
+  return raw;
+}
+
+function formatSwellingDetail(raw: string, isSpanish: boolean): string {
+  const s = normalizeId(raw);
+  if (s === "face_swelling" || s === "face swelling" || s.includes("face") || s.includes("cara")) {
+    return isSpanish ? "Inflamación de la cara" : "Face swelling";
+  }
+  if (s === "throat_swelling" || s === "throat swelling" || s.includes("throat") || s.includes("garganta")) {
+    return isSpanish ? "Inflamación de la garganta" : "Throat swelling";
+  }
+  if (s === "lip_swelling" || s === "lip swelling" || s.includes("lip") || s.includes("labios")) {
+    return isSpanish ? "Inflamación de los labios" : "Lip swelling";
+  }
+  if (s === "tongue_swelling" || s === "tongue swelling" || s.includes("tongue") || s.includes("lengua")) {
+    return isSpanish ? "Inflamación de la lengua" : "Tongue swelling";
+  }
+  if (s.includes("hands") || s.includes("feet") || s.includes("manos")) {
+    return isSpanish ? "Manos o pies" : "Hands or feet";
+  }
+  if (s === "unsure" || s.includes("unsure") || s.includes("no estoy seguro")) {
+    return isSpanish ? "No estoy seguro/No lo sé" : "Unsure/I don't know";
+  }
+  if (s.startsWith("other:")) {
+    const rest = raw.slice(raw.indexOf(":") + 1).trim();
+    return isSpanish ? `Otro: ${rest}` : `Other: ${rest}`;
+  }
+  return raw;
+}
+
+function formatMedicineDisplay(raw: string, isSpanish: boolean): string {
+  const s = normalizeId(raw);
+  if (!s || s === "penicillin" || s === "penicilina") return isSpanish ? "penicilina" : "penicillin";
+  if (s === "pink_medicine" || s === "pink medicine" || s.includes("medicina rosa")) {
+    return isSpanish ? "Medicina rosa" : "Pink medicine";
+  }
+  if (s === "amoxicillin" || s === "amoxicilina") {
+    return isSpanish ? "Amoxicilina" : "Amoxicillin";
+  }
+  if (s === "amoxicillin_clavulanate" || s === "amoxicillin clavulanate" || s.includes("clavulanato")) {
+    return isSpanish ? "Amoxicilina Clavulanato" : "Amoxicillin Clavulanate";
+  }
+  if (s === "augmentin") return "Augmentin";
+  return raw;
+}
+
+function formatCareLocation(raw: string, isSpanish: boolean): string {
+  const s = normalizeId(raw);
+  if (s === "emergency_room" || s.includes("emergency") || s.includes("emergencias")) {
+    return isSpanish ? "Sala de emergencias (ER)" : "Emergency room (ER)";
+  }
+  if (s === "urgent_care" || s.includes("urgent") || s.includes("urgencias") || s.includes("urgencia")) {
+    return isSpanish ? "Centro de urgencias" : "Urgent care";
+  }
+  if (
+    s === "primary_care_doctor" ||
+    s.includes("primary care") ||
+    s.includes("consultorio") ||
+    s.includes("atención primaria")
+  ) {
+    return isSpanish ? "Médico de atención primaria" : "Primary care doctor";
+  }
+  if (s === "hospital") return "Hospital";
+  if (s === "phone_call" || s.includes("phone") || s.includes("llamada")) {
+    return isSpanish ? "Llamada con el médico" : "Phone call with doctor";
+  }
+  if (s === "unsure" || s.includes("unsure") || s.includes("no estoy seguro")) {
+    return isSpanish ? "No estoy seguro" : "Unsure/I don't know";
+  }
+  return raw;
+}
+
+function formatResolutionMed(raw: string, isSpanish: boolean): string {
+  const s = normalizeId(raw);
+  if (
+    s === "allergy_medicine" ||
+    s.includes("allergy") ||
+    s.includes("antihistamine") ||
+    s.includes("benadryl") ||
+    s.includes("alergia")
+  ) {
+    return isSpanish ? "Medicina para la alergia" : "Allergy medicine";
+  }
+  if (s === "steroid_medicine" || s.includes("steroid") || s.includes("prednis") || s.includes("esteroidea")) {
+    return isSpanish ? "Medicina esteroidea" : "Steroid medicine";
+  }
+  if (s === "epinephrine" || s.includes("epi")) {
+    return isSpanish ? "Epinefrina" : "Epinephrine";
+  }
+  if (s === "unsure" || s.includes("unsure") || s.includes("no estoy seguro")) {
+    return isSpanish ? "No estoy seguro" : "Unsure";
+  }
+  return raw.split(" (")[0];
+}
+
+function formatResolutionRoute(raw: string, isSpanish: boolean): string {
+  const s = normalizeId(raw);
+  if (s === "mouth" || s.includes("mouth") || s.includes("boca") || s.includes("liquid") || s.includes("pill")) {
+    return isSpanish ? "Por la boca" : "Mouth";
+  }
+  if (s === "iv" || s.includes("iv") || s.includes("intravenosa") || s.includes("vein")) {
+    return isSpanish ? "Vía intravenosa (IV)" : "IV";
+  }
+  if (s === "shot" || s.includes("shot") || s.includes("injection") || s.includes("inyección")) {
+    return isSpanish ? "Inyección" : "Shot";
+  }
+  if (s === "unsure" || s.includes("unsure") || s.includes("no estoy seguro")) {
+    return isSpanish ? "No estoy seguro" : "Unsure";
+  }
+  return raw;
 }
 
 export function formatAssessmentData(
@@ -27,12 +245,12 @@ export function formatAssessmentData(
   isSpanish: boolean = false
 ): FormattedAssessmentData {
   // 1. Medication Name
-  const medicationName =
+  const rawMedication =
     answers?.medicationName ||
     answers?.screen2_naming ||
     answers?.slide2_naming ||
-    answers?.q2_allergy ||
-    (isSpanish ? "penicilina" : "penicillin");
+    answers?.q2_allergy;
+  const medicationName = formatMedicineDisplay(rawMedication || "", isSpanish);
 
   // 2. Symptoms, Rash Details, Swelling Details, and Other
   let rawSymptoms = answers?.symptoms || answers?.screen6_1_symptoms || answers?.q3_symptoms || [];
@@ -45,8 +263,10 @@ export function formatAssessmentData(
     }
   }
   const symptomsArray: string[] = Array.isArray(rawSymptoms)
-    ? rawSymptoms.filter(Boolean)
-    : [String(rawSymptoms)].filter(Boolean);
+    ? rawSymptoms.filter((x) => !isEmptyAnswer(x))
+    : isEmptyAnswer(rawSymptoms)
+    ? []
+    : [String(rawSymptoms)];
 
   let rawRash = answers?.rashDetails || answers?.screen6_1_rash_types || answers?.rashTypes || [];
   if (typeof rawRash === "string") {
@@ -57,7 +277,9 @@ export function formatAssessmentData(
       rawRash = [rawRash];
     }
   }
-  const rashArray: string[] = Array.isArray(rawRash) ? rawRash.filter(Boolean) : [];
+  const rashArray: string[] = Array.isArray(rawRash)
+    ? rawRash.filter((x) => !isEmptyAnswer(x))
+    : [];
 
   let rawSwelling = answers?.swellingDetails || answers?.screen6_1_swelling_types || answers?.swellingTypes || [];
   if (typeof rawSwelling === "string") {
@@ -68,98 +290,89 @@ export function formatAssessmentData(
       rawSwelling = [rawSwelling];
     }
   }
-  const swellingArray: string[] = Array.isArray(rawSwelling) ? rawSwelling.filter(Boolean) : [];
+  const swellingArray: string[] = Array.isArray(rawSwelling)
+    ? rawSwelling.filter((x) => !isEmptyAnswer(x))
+    : [];
 
-  let symptomsFormatted = isSpanish ? "Ninguno reportado" : "None reported";
-  if (symptomsArray.length > 0) {
-    const formattedItems = symptomsArray.map((s) => {
-      if (s === "Rash" || s === "Erupción cutánea" || s === "Sarpullido") {
-        if (rashArray.length > 0) {
-          const detailStr = isSpanish
-            ? rashArray
-                .map((d) => {
-                  if (d === "Hives") return "Urticaria";
-                  if (d === "Blisters") return "Ampollas";
-                  if (d === "Red, fine or bumpy rash") return "Rojo, fino o con protuberancias";
-                  if (d === "Flushing") return "Enrojecimiento";
-                  if (d === "Pus-filled pimples") return "Granos con pus";
-                  if (d.includes("Unsure")) return "No estoy seguro";
-                  return d;
-                })
-                .join(", ")
-            : rashArray.join(", ");
-          return isSpanish ? `Erupción cutánea (${detailStr})` : `Rash (${detailStr})`;
+  const otherSymptomText =
+    typeof answers?.symptomsOther === "string" ? answers.symptomsOther.trim() : "";
+
+  let symptomsFormatted = NOT_ANSWERED(isSpanish);
+  if (symptomsArray.length > 0 || otherSymptomText) {
+    const formattedItems = symptomsArray
+      .filter((s) => !(normalizeId(s) === "other" && otherSymptomText))
+      .map((s) => {
+        const norm = normalizeId(s);
+        if (norm === "rash" || norm === "erupción cutánea" || norm === "sarpullido") {
+          const base = formatSymptomLabel(s, isSpanish);
+          if (rashArray.length > 0) {
+            const detailStr = rashArray.map((d) => formatRashDetail(d, isSpanish)).join(", ");
+            return `${base} (${detailStr})`;
+          }
+          return base;
         }
-        return isSpanish ? "Erupción cutánea" : "Rash";
-      }
-
-      if (s === "Swelling" || s === "Hinchazón" || s === "Inflamación") {
-        if (swellingArray.length > 0) {
-          const detailStr = isSpanish
-            ? swellingArray
-                .map((d) => {
-                  if (d === "Face swelling" || d.includes("Face")) return "Cara u ojos";
-                  if (d === "Lip swelling" || d.includes("Lip")) return "Labios";
-                  if (d === "Throat swelling" || d.includes("Throat")) return "Garganta";
-                  if (d === "Tongue swelling" || d.includes("Tongue")) return "Lengua";
-                  if (d.includes("Hands") || d.includes("feet")) return "Manos o pies";
-                  if (d.includes("Unsure")) return "No estoy seguro/No lo sé";
-                  return d;
-                })
-                .join(", ")
-            : swellingArray.join(", ");
-          return isSpanish ? `Hinchazón (${detailStr})` : `Swelling (${detailStr})`;
+        if (norm === "swelling" || norm === "hinchazón" || norm === "inflamación") {
+          const base = formatSymptomLabel(s, isSpanish);
+          if (swellingArray.length > 0) {
+            const detailStr = swellingArray.map((d) => formatSwellingDetail(d, isSpanish)).join(", ");
+            return `${base} (${detailStr})`;
+          }
+          return base;
         }
-        return isSpanish ? "Hinchazón" : "Swelling";
-      }
+        return formatSymptomLabel(s, isSpanish);
+      });
 
-      if (isSpanish) {
-        if (s === "Hives") return "Urticaria";
-        if (s === "Throat tightness") return "Opresión en la garganta";
-        if (s === "Trouble breathing") return "Dificultad para respirar";
-        if (s === "Vomiting/Diarrhea") return "Vómitos/Diarrea";
-        if (s.includes("Unsure") || s.includes("know")) return "No estoy seguro/ No lo sé";
-      }
-      return s;
-    });
-
-    if (answers?.symptomsOther) {
-      formattedItems.push(isSpanish ? `Otro: ${answers.symptomsOther}` : `Other: ${answers.symptomsOther}`);
+    if (otherSymptomText) {
+      formattedItems.push(isSpanish ? `Otro: ${otherSymptomText}` : `Other: ${otherSymptomText}`);
     }
-    symptomsFormatted = formattedItems.join(", ");
+    if (formattedItems.length > 0) {
+      symptomsFormatted = formattedItems.join(", ");
+    }
   }
 
   // 3. Age at Reaction
   const rawAge = answers?.ageCohort || answers?.ageAtReaction || answers?.screen6_2_timing;
-  const formatAgeValue = (val: any) => {
-    if (!val || val === "none_selected") return isSpanish ? "No reportado" : "Not reported";
-    const valStr = String(val);
+  const formatAgeValue = (val: any): string => {
+    if (isEmptyAnswer(val)) return NOT_ANSWERED(isSpanish);
+    const valStr = String(val).trim();
+    const s = valStr.toLowerCase();
     if (!isNaN(Number(valStr))) return isSpanish ? `${valStr} años` : `${valStr}-years old`;
-    if (valStr.includes("Baby")) return isSpanish ? "Bebé (0-12 meses)" : "Baby (0-12 months)";
-    if (valStr.includes("Toddler")) return isSpanish ? "Niño pequeño (1-3 años)" : "Toddler (1-3 years)";
-    if (valStr.includes("School")) return isSpanish ? "Edad escolar (4-12 años)" : "School-aged (4-12 years)";
-    if (valStr.includes("Teen")) return isSpanish ? "Adolescente (13-17 años)" : "Teen (13-17 years)";
-    if (valStr.includes("Adult")) return isSpanish ? "Adulto (18+)" : "Adult (18+)";
+    if (s === "baby" || s.includes("baby") || s.includes("bebé")) {
+      return isSpanish ? "Bebé (0-12 meses)" : "Baby (0-12 months)";
+    }
+    if (s === "toddler" || s.includes("toddler") || s.includes("niño pequeño")) {
+      return isSpanish ? "Niño pequeño (1-3 años)" : "Toddler (1-3 years)";
+    }
+    if (s === "school_aged" || s.includes("school") || s.includes("edad escolar")) {
+      return isSpanish ? "Edad escolar (4-12 años)" : "School-aged (4-12 years)";
+    }
+    if (s === "teen" || s.includes("teen") || s.includes("adolescente")) {
+      return isSpanish ? "Adolescente (13-17 años)" : "Teen (13-17 years)";
+    }
+    if (s === "adult" || s.includes("adult") || s.includes("adulto")) {
+      return isSpanish ? "Adulto (18+)" : "Adult (18+)";
+    }
     return valStr;
   };
   const ageFormatted = formatAgeValue(rawAge);
 
   // 4. Time to Onset
   const rawOnset = answers?.onset || answers?.screen6_3_onset;
-  const formatOnsetValue = (val: any) => {
-    if (!val || val === "none_selected") return isSpanish ? "No reportado" : "Not reported";
-    const valStr = String(val);
-    if (valStr.toLowerCase().includes("less") || valStr === "<1 hour" || valStr === "< 1 hour") {
+  const formatOnsetValue = (val: any): string => {
+    if (isEmptyAnswer(val)) return NOT_ANSWERED(isSpanish);
+    const valStr = String(val).trim();
+    const s = valStr.toLowerCase();
+    if (s === "less_than_1_hour" || s.includes("less") || s === "<1 hour" || s === "< 1 hour" || s === "<1 hora") {
       return isSpanish ? "<1 hora" : "<1 hour";
     }
-    if (valStr.includes("1-24") || valStr.includes("1 to 24")) {
+    if (s === "1_to_24_hours" || s.includes("1-24") || s.includes("1 to 24")) {
       return isSpanish ? "1-24 horas" : "1-24 hours";
     }
-    if (valStr.includes("24+") || valStr.toLowerCase().includes("more than 24")) {
+    if (s === "more_than_24_hours" || s.includes("24+") || s.includes("more than 24")) {
       return isSpanish ? "24+ horas" : "24+ hours";
     }
-    if (valStr.toLowerCase().includes("unsure") || valStr.toLowerCase().includes("know")) {
-      return isSpanish ? "No estoy seguro" : "Unsure";
+    if (s === "unsure" || s.includes("unsure") || s.includes("know") || s.includes("no estoy seguro")) {
+      return isSpanish ? "No estoy seguro" : "Unsure/I don't know";
     }
     return valStr;
   };
@@ -168,107 +381,156 @@ export function formatAssessmentData(
   // 5. Medical Care Received & Location
   const rawMedicalCare = answers?.medicalCareReceived || answers?.screen6_4_resolution || answers?.medicalCare;
   const rawLocation = answers?.medicalCareLocation || answers?.screen6_4_location || answers?.locationSelected;
-  let medicalCareFormatted = isSpanish ? "No" : "No";
-  if (rawMedicalCare === "Yes" || rawMedicalCare === "Sí") {
-    if (rawLocation && rawLocation !== "none_selected") {
-      let locDisplay = rawLocation;
-      if (isSpanish) {
-        if (locDisplay.includes("Doctor") || locDisplay.includes("Clinic")) locDisplay = "Consultorio médico / Clínica";
-        else if (locDisplay.includes("Emergency") || locDisplay.includes("Hospital")) locDisplay = "Sala de emergencias / Hospital";
-        else if (locDisplay.includes("Urgent")) locDisplay = "Atención de urgencia";
+  let medicalCareFormatted = NOT_ANSWERED(isSpanish);
+  if (!isEmptyAnswer(rawMedicalCare)) {
+    const careNorm = normalizeId(rawMedicalCare);
+    if (careNorm === "yes" || careNorm === "sí" || careNorm === "si") {
+      if (!isEmptyAnswer(rawLocation)) {
+        const locDisplay = formatCareLocation(String(rawLocation), isSpanish);
+        medicalCareFormatted = isSpanish ? `Sí (${locDisplay})` : `Yes (${locDisplay})`;
+      } else {
+        medicalCareFormatted = isSpanish ? "Sí" : "Yes";
       }
-      medicalCareFormatted = isSpanish ? `Sí (${locDisplay})` : `Yes (${locDisplay})`;
+    } else if (careNorm === "no") {
+      medicalCareFormatted = "No";
+    } else if (careNorm === "unsure" || careNorm.includes("unsure") || careNorm.includes("know") || careNorm.includes("no estoy seguro")) {
+      medicalCareFormatted = isSpanish ? "No estoy seguro" : "Unsure/I don't know";
     } else {
-      medicalCareFormatted = isSpanish ? "Sí" : "Yes";
+      medicalCareFormatted = String(rawMedicalCare);
     }
-  } else if (rawMedicalCare && (rawMedicalCare.toLowerCase().includes("unsure") || rawMedicalCare.toLowerCase().includes("know"))) {
-    medicalCareFormatted = isSpanish ? "No estoy seguro" : "Unsure";
-  } else if (rawMedicalCare === "No") {
-    medicalCareFormatted = isSpanish ? "No" : "No";
   }
 
   // 6. Symptom Resolution, Medicines, & Administration Route
   const resVal = answers?.resolution || answers?.screen6_4b_resolution_type;
-  let resolutionFormatted = isSpanish ? "Por sí sola" : "On its own";
-  if (resVal === "With medication" || resVal === "Con medicamentos" || resVal === "Con medicación") {
-    let meds = answers?.resolutionMedicines || (answers?.screen6_4b_medicine ? [answers.screen6_4b_medicine] : []);
-    if (typeof meds === "string") {
-      try {
-        meds = JSON.parse(meds);
-      } catch {
-        meds = [meds];
+  let resolutionFormatted = NOT_ANSWERED(isSpanish);
+  if (!isEmptyAnswer(resVal)) {
+    const resNorm = normalizeId(resVal);
+    if (
+      resNorm === "with_medication" ||
+      resNorm === "with medication" ||
+      resNorm === "con medicamentos" ||
+      resNorm === "con medicación"
+    ) {
+      let meds = answers?.resolutionMedicines || (answers?.screen6_4b_medicine ? [answers.screen6_4b_medicine] : []);
+      if (typeof meds === "string") {
+        try {
+          meds = meds.startsWith("[") ? JSON.parse(meds) : [meds];
+        } catch {
+          meds = [meds];
+        }
       }
-    }
-    const route = answers?.resolutionRoute || answers?.screen6_4b_route || answers?.routeSelected;
-    let medStr = Array.isArray(meds) && meds.length > 0 ? meds[0]?.split(" (")[0] : "Allergy medicine";
-    if (isSpanish) {
-      if (medStr.includes("Antihistamine") || medStr.includes("Benadryl")) medStr = "Antihistamínico";
-      else if (medStr.includes("Steroid")) medStr = "Esteroides";
-      else if (medStr.includes("Epi")) medStr = "Epinefrina";
-    }
-    let routeDisplay = route;
-    if (isSpanish && route) {
-      if (route.includes("mouth") || route.includes("liquid") || route.includes("pill")) routeDisplay = "Por boca";
-      else if (route.includes("Shot") || route.includes("Injection")) routeDisplay = "Inyección";
-      else if (route.includes("IV") || route.includes("vein")) routeDisplay = "Vía intravenosa";
-    }
-    if (medStr && routeDisplay) {
-      resolutionFormatted = isSpanish
-        ? `Con medicación (${medStr}, ${routeDisplay})`
-        : `With medication (${medStr}, ${routeDisplay})`;
-    } else if (medStr) {
-      resolutionFormatted = isSpanish ? `Con medicación (${medStr})` : `With medication (${medStr})`;
+      const medsList: string[] = Array.isArray(meds)
+        ? meds.filter((x) => !isEmptyAnswer(x)).map((m) => formatResolutionMed(String(m), isSpanish))
+        : [];
+      const medStr = medsList.join(", ");
+
+      const route = answers?.resolutionRoute || answers?.screen6_4b_route || answers?.routeSelected;
+      const routeDisplay = !isEmptyAnswer(route) ? formatResolutionRoute(String(route), isSpanish) : "";
+
+      if (medStr && routeDisplay) {
+        resolutionFormatted = isSpanish
+          ? `Con medicación (${medStr}, ${routeDisplay})`
+          : `With medication (${medStr}, ${routeDisplay})`;
+      } else if (medStr) {
+        resolutionFormatted = isSpanish ? `Con medicación (${medStr})` : `With medication (${medStr})`;
+      } else if (routeDisplay) {
+        resolutionFormatted = isSpanish ? `Con medicación (${routeDisplay})` : `With medication (${routeDisplay})`;
+      } else {
+        resolutionFormatted = isSpanish ? "Con medicación" : "With medication";
+      }
+    } else if (resNorm === "on_its_own" || resNorm === "on its own" || resNorm === "por sí sola") {
+      resolutionFormatted = isSpanish ? "Por sí sola" : "On its own";
+    } else if (
+      resNorm === "unsure" ||
+      resNorm.includes("unsure") ||
+      resNorm.includes("know") ||
+      resNorm.includes("no estoy seguro")
+    ) {
+      resolutionFormatted = isSpanish ? "No estoy seguro/ No lo sé" : "Unsure/I don't know";
     } else {
-      resolutionFormatted = isSpanish ? "Con medicación" : "With medication";
+      resolutionFormatted = String(resVal);
     }
-  } else if (resVal && (resVal.toLowerCase().includes("unsure") || resVal.toLowerCase().includes("know"))) {
-    resolutionFormatted = isSpanish ? "No estoy seguro" : "Unsure";
   }
 
   // 7. Repeat Penicillin Exposure & Reaction Outcome
   const repeatVal = answers?.repeatPenicillin || answers?.screen6_5_yetagain || answers?.repeatUse;
   const detailVal = answers?.repeatPenicillinDetail || answers?.screen6_5_reaction_detail || answers?.reactionDetailSelected;
-  let repeatUseFormatted = isSpanish
-    ? "No, el niño no ha recibido penicilina desde la reacción"
-    : "No, child has not received penicillin since the reaction";
+  let repeatUseFormatted = NOT_ANSWERED(isSpanish);
 
-  if (repeatVal === "Unsure" || (repeatVal && repeatVal.toLowerCase().includes("unsure"))) {
-    repeatUseFormatted = isSpanish
-      ? "No estoy seguro si el niño ha recibido penicilina desde la reacción"
-      : "Unsure if child has received penicillin since the reaction";
-  } else if (repeatVal === "Yes" || repeatVal === "Sí") {
-    if (detailVal && detailVal.includes("not have a reaction")) {
-      repeatUseFormatted = isSpanish ? "Sí, y no tuvieron reacción" : "Yes, and they did not have a reaction";
-    } else if (detailVal && detailVal.includes("had a reaction")) {
-      repeatUseFormatted = isSpanish ? "Sí, y tuvieron reacción" : "Yes, and they had a reaction";
+  if (!isEmptyAnswer(repeatVal)) {
+    const repNorm = normalizeId(repeatVal);
+    if (repNorm === "no") {
+      repeatUseFormatted = isSpanish
+        ? "No, el niño no ha recibido penicilina desde la reacción"
+        : "No, child has not received penicillin since the reaction";
+    } else if (
+      repNorm === "unsure" ||
+      repNorm.includes("unsure") ||
+      repNorm.includes("know") ||
+      repNorm.includes("no estoy seguro")
+    ) {
+      repeatUseFormatted = isSpanish
+        ? "No estoy seguro si el niño ha recibido penicilina desde la reacción"
+        : "Unsure if child has received penicillin since the reaction";
+    } else if (repNorm === "yes" || repNorm === "sí" || repNorm === "si") {
+      const detNorm = normalizeId(detailVal);
+      if (
+        detNorm === "yes_no_reaction" ||
+        detNorm.includes("not have a reaction") ||
+        detNorm.includes("no tuvieron reacción")
+      ) {
+        repeatUseFormatted = isSpanish ? "Sí, y no tuvieron reacción" : "Yes, and they did not have a reaction";
+      } else if (
+        detNorm === "yes_had_reaction" ||
+        detNorm.includes("had a reaction") ||
+        detNorm.includes("tuvieron reacción")
+      ) {
+        repeatUseFormatted = isSpanish ? "Sí, y tuvieron reacción" : "Yes, and they had a reaction";
+      } else if (
+        detNorm === "unsure" ||
+        detNorm.includes("unsure") ||
+        detNorm.includes("no estoy seguro")
+      ) {
+        repeatUseFormatted = isSpanish ? "Sí (No estoy seguro)" : "Yes (Unsure)";
+      } else {
+        repeatUseFormatted = isSpanish ? "Sí" : "Yes";
+      }
     } else {
-      repeatUseFormatted = isSpanish ? "Sí" : "Yes";
+      repeatUseFormatted = String(repeatVal);
     }
   }
 
   // Summary Table Rows in chronological questionnaire sequence
-  const summaryTableRows = [
+  const summaryTableRows: SummaryTableRow[] = [
     {
+      stepId: "screen6_1_symptoms",
       label: isSpanish ? "Síntomas de la reacción del niño" : "Symptoms of child's reaction",
       value: symptomsFormatted,
     },
     {
+      stepId: "screen6_2_timing",
       label: isSpanish ? "Edad del niño al momento de la reacción" : "Age of child at the time of the reaction",
       value: ageFormatted,
     },
     {
-      label: isSpanish ? "Cuánto tiempo después de tomar penicilina ocurrió la reacción" : "How long reaction happened after taking penicillin",
+      stepId: "screen6_3_onset",
+      label: isSpanish
+        ? "Cuánto tiempo después de tomar penicilina ocurrió la reacción"
+        : "How long reaction happened after taking penicillin",
       value: onsetFormatted,
     },
     {
+      stepId: "screen6_4_resolution",
       label: isSpanish ? "Atención médica recibida" : "Medical care received for reaction",
       value: medicalCareFormatted,
     },
     {
+      stepId: "screen6_4b_resolution_type",
       label: isSpanish ? "Cómo desapareció la reacción" : "How reaction went away",
       value: resolutionFormatted,
     },
     {
+      stepId: "screen6_5_yetagain",
       label: isSpanish ? "Uso repetido de penicilina" : "Repeat use of penicillin",
       value: repeatUseFormatted,
     },

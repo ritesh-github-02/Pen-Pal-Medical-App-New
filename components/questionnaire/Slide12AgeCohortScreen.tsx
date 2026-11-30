@@ -22,7 +22,7 @@ export interface AgeCohortOption {
 
 export const AGE_COHORTS: AgeCohortOption[] = [
   {
-    value: "Baby (0-12 months)",
+    value: "baby",
     titleEn: "Baby",
     subtitleEn: "(0-12 months)",
     titleEs: "Bebé",
@@ -32,7 +32,7 @@ export const AGE_COHORTS: AgeCohortOption[] = [
     altEs: "Bebé de 0 a 12 meses",
   },
   {
-    value: "Toddler (1-3 years)",
+    value: "toddler",
     titleEn: "Toddler",
     subtitleEn: "(1-3 years)",
     titleEs: "Niño pequeño",
@@ -42,7 +42,7 @@ export const AGE_COHORTS: AgeCohortOption[] = [
     altEs: "Niño pequeño de 1 a 3 años",
   },
   {
-    value: "School-aged (4-12 years)",
+    value: "school_aged",
     titleEn: "School-aged",
     subtitleEn: "(4-12 years)",
     titleEs: "Edad escolar",
@@ -52,7 +52,7 @@ export const AGE_COHORTS: AgeCohortOption[] = [
     altEs: "Niño en edad escolar de 4 a 12 años",
   },
   {
-    value: "Teen (13-17 years)",
+    value: "teen",
     titleEn: "Teen",
     subtitleEn: "(13-17 years)",
     titleEs: "Adolescente",
@@ -62,7 +62,7 @@ export const AGE_COHORTS: AgeCohortOption[] = [
     altEs: "Adolescente de 13 a 17 años",
   },
   {
-    value: "Adult (18+)",
+    value: "adult",
     titleEn: "Adult",
     subtitleEn: "(18+)",
     titleEs: "Adulto",
@@ -72,6 +72,18 @@ export const AGE_COHORTS: AgeCohortOption[] = [
     altEs: "Adulto de 18 años o más",
   },
 ];
+
+function isCohortSelected(cohortId: string, currentSelected?: string): boolean {
+  if (!currentSelected) return false;
+  const s = currentSelected.trim().toLowerCase();
+  if (s === cohortId) return true;
+  if (cohortId === "baby" && (s.includes("baby") || s.includes("bebé"))) return true;
+  if (cohortId === "toddler" && (s.includes("toddler") || s.includes("niño pequeño"))) return true;
+  if (cohortId === "school_aged" && (s.includes("school") || s.includes("edad escolar"))) return true;
+  if (cohortId === "teen" && (s.includes("teen") || s.includes("adolescente"))) return true;
+  if (cohortId === "adult" && (s.includes("adult") || s.includes("adulto"))) return true;
+  return false;
+}
 
 // ============================================================================
 // Shared Mobile Layout CSS
@@ -679,7 +691,7 @@ export function Slide12AgeCohortScreen({
 
         <div role="radiogroup" aria-labelledby="slide12-title" className="s12-cohorts-grid">
           {AGE_COHORTS.map((cohort, index) => {
-            const isSelected = selected === cohort.value;
+            const isSelected = isCohortSelected(cohort.value, selected);
             const title = isEs ? cohort.titleEs : cohort.titleEn;
             const subtitle = isEs ? cohort.subtitleEs : cohort.subtitleEn;
 

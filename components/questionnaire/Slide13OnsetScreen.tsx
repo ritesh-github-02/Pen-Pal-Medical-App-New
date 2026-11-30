@@ -16,21 +16,20 @@ export interface OnsetOption {
 }
 
 export const ONSET_OPTIONS: OnsetOption[] = [
-  { value: "<1 hour", labelEn: "<1 hour", labelEs: "<1 hora" },
-  { value: "1-24 hours", labelEn: "1-24 hours", labelEs: "1-24 horas" },
-  { value: "24+ hours", labelEn: "24+ hours", labelEs: "24+ horas" },
-  { value: "Unsure/I don't know", labelEn: "Unsure/I don\u2019t know", labelEs: "No estoy seguro" },
+  { value: "less_than_1_hour", labelEn: "<1 hour", labelEs: "<1 hora" },
+  { value: "1_to_24_hours", labelEn: "1-24 hours", labelEs: "1-24 horas" },
+  { value: "more_than_24_hours", labelEn: "24+ hours", labelEs: "24+ horas" },
+  { value: "unsure", labelEn: "Unsure/I don\u2019t know", labelEs: "No estoy seguro" },
 ];
 
 function isOptionSelected(optValue: string, currentSelected?: string): boolean {
   if (!currentSelected) return false;
-  if (currentSelected === optValue) return true;
   const s = currentSelected.toLowerCase().replace(/\s+/g, "");
-  const o = optValue.toLowerCase().replace(/\s+/g, "");
-  if (s === o) return true;
-  if (o.startsWith("<1") && (s.includes("less") || s.includes("<1"))) return true;
-  if (o.startsWith("24+") && (s.includes("more") || s.includes("24+"))) return true;
-  if (o.includes("unsure") && s.includes("unsure")) return true;
+  if (s === optValue) return true;
+  if (optValue === "less_than_1_hour" && (s.includes("less") || s.includes("<1"))) return true;
+  if (optValue === "1_to_24_hours" && (s.includes("1-24") || s.includes("1to24"))) return true;
+  if (optValue === "more_than_24_hours" && (s.includes("more") || s.includes("24+"))) return true;
+  if (optValue === "unsure" && (s.includes("unsure") || s.includes("know") || s.includes("noestoyseguro"))) return true;
   return false;
 }
 

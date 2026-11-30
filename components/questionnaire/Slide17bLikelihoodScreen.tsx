@@ -17,31 +17,43 @@ export interface LikelihoodOption {
 
 export const LIKELIHOOD_OPTIONS: LikelihoodOption[] = [
   {
-    value: "Extremely likely",
+    value: "extremely_likely",
     labelEn: "Extremely likely",
     labelEs: "Extremadamente probable",
   },
   {
-    value: "Likely",
+    value: "likely",
     labelEn: "Likely",
     labelEs: "Probable",
   },
   {
-    value: "Unsure",
+    value: "unsure",
     labelEn: "Unsure",
     labelEs: "Inseguro",
   },
   {
-    value: "Unlikely",
+    value: "unlikely",
     labelEn: "Unlikely",
     labelEs: "Poco probable",
   },
   {
-    value: "Extremely unlikely",
+    value: "extremely_unlikely",
     labelEn: "Extremely unlikely",
     labelEs: "Extremadamente improbable",
   },
 ];
+
+function isLikelihoodSelected(optValue: string, currentSelected?: string): boolean {
+  if (!currentSelected) return false;
+  const s = currentSelected.trim().toLowerCase();
+  if (s === optValue) return true;
+  if (optValue === "extremely_likely" && (s === "extremely likely" || s === "extremadamente probable")) return true;
+  if (optValue === "likely" && (s === "likely" || s === "probable")) return true;
+  if (optValue === "unsure" && (s === "unsure" || s === "inseguro")) return true;
+  if (optValue === "unlikely" && (s === "unlikely" || s === "poco probable")) return true;
+  if (optValue === "extremely_unlikely" && (s === "extremely unlikely" || s === "extremadamente improbable")) return true;
+  return false;
+}
 
 export interface Slide17bLikelihoodScreenProps {
   variant?: "auto" | "desktop" | "mobile";
@@ -691,7 +703,7 @@ export function Slide17bLikelihoodScreen({
             aria-labelledby="slide17b-title"
           >
             {LIKELIHOOD_OPTIONS.map((opt) => {
-              const isSelected = localSelected === opt.value;
+              const isSelected = isLikelihoodSelected(opt.value, localSelected);
               const label = isSpanish ? opt.labelEs : opt.labelEn;
               return (
                 <button

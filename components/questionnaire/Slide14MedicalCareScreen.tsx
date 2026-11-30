@@ -15,31 +15,40 @@ export interface CareOption {
 }
 
 export const CARE_OPTIONS: CareOption[] = [
-  { value: "Yes", labelEn: "Yes", labelEs: "Sí" },
-  { value: "No", labelEn: "No", labelEs: "No" },
-  { value: "Unsure", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro" },
+  { value: "yes", labelEn: "Yes", labelEs: "Sí" },
+  { value: "no", labelEn: "No", labelEs: "No" },
+  { value: "unsure", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro" },
 ];
 
 export const LOCATION_OPTIONS = [
-  { value: "Emergency room (ER)", labelEn: "Emergency room\n(ER)", labelEs: "Sala de emergencias\n(ER)" },
-  { value: "Urgent care", labelEn: "Urgent care", labelEs: "Centro de urgencias" },
-  { value: "Primary care doctor", labelEn: "Primary care doctor", labelEs: "Médico de atención primaria" },
-  { value: "Hospital", labelEn: "Hospital", labelEs: "Hospital" },
-  { value: "Phone call with doctor", labelEn: "Phone call with doctor", labelEs: "Llamada con el médico" },
-  { value: "Unsure", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro" },
+  { value: "emergency_room", labelEn: "Emergency room\n(ER)", labelEs: "Sala de emergencias\n(ER)" },
+  { value: "urgent_care", labelEn: "Urgent care", labelEs: "Centro de urgencias" },
+  { value: "primary_care_doctor", labelEn: "Primary care doctor", labelEs: "Médico de atención primaria" },
+  { value: "hospital", labelEn: "Hospital", labelEs: "Hospital" },
+  { value: "phone_call", labelEn: "Phone call with doctor", labelEs: "Llamada con el médico" },
+  { value: "unsure", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro" },
 ];
 
 function isCareSelected(optValue: string, currentSelected?: string): boolean {
   if (!currentSelected) return false;
-  if (currentSelected === optValue) return true;
-  if (optValue === "Unsure" && currentSelected.toLowerCase().includes("unsure")) return true;
+  const s = currentSelected.trim().toLowerCase();
+  if (s === optValue) return true;
+  if (optValue === "yes" && (s === "yes" || s === "sí" || s === "si")) return true;
+  if (optValue === "no" && s === "no") return true;
+  if (optValue === "unsure" && (s.includes("unsure") || s.includes("know") || s.includes("no estoy seguro"))) return true;
   return false;
 }
 
 function isLocationSelected(optValue: string, currentLocation?: string): boolean {
   if (!currentLocation) return false;
-  if (currentLocation === optValue) return true;
-  if (optValue === "Unsure" && currentLocation.toLowerCase().includes("unsure")) return true;
+  const s = currentLocation.trim().toLowerCase();
+  if (s === optValue) return true;
+  if (optValue === "emergency_room" && (s.includes("emergency") || s.includes("emergencias"))) return true;
+  if (optValue === "urgent_care" && (s.includes("urgent") || s.includes("urgencias"))) return true;
+  if (optValue === "primary_care_doctor" && (s.includes("primary care") || s.includes("atención primaria"))) return true;
+  if (optValue === "hospital" && s === "hospital") return true;
+  if (optValue === "phone_call" && (s.includes("phone") || s.includes("llamada"))) return true;
+  if (optValue === "unsure" && (s.includes("unsure") || s.includes("know") || s.includes("no estoy seguro"))) return true;
   return false;
 }
 
@@ -648,7 +657,7 @@ export function Slide14MedicalCareScreen({
 
   const handleMainOption = (val: string) => {
     onSelect(val);
-    if (val === "Yes") setModalOpen(true);
+    if (isCareSelected("yes", val)) setModalOpen(true);
     else onLocationSelect("");
   };
 
@@ -743,7 +752,7 @@ export function Slide14MedicalCareScreen({
             })}
           </div>
 
-          {selected === "Yes" && locationSelected && (
+          {isCareSelected("yes", selected) && locationSelected && (
             <div className="s14-location-badge">
               <span>
                 <strong>{isEs ? "Lugar: " : "Location: "}</strong>

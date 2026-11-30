@@ -44,29 +44,55 @@ interface ResolutionOption {
 }
 
 export const RESOLUTION_OPTIONS: ResolutionOption[] = [
-  { value: "With medication", labelEn: "With medication", labelEs: "Con medicación" },
-  { value: "On its own", labelEn: "On its own", labelEs: "Por sí sola" },
-  { value: "Unsure/I don't know", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro/ No lo sé" },
+  { value: "with_medication", labelEn: "With medication", labelEs: "Con medicación" },
+  { value: "on_its_own", labelEn: "On its own", labelEs: "Por sí sola" },
+  { value: "unsure", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro/ No lo sé" },
 ];
 
 export const MEDICATION_OPTIONS = [
-  { value: "Allergy medicine (Benadryl, Zyrtec)", labelEn: "Allergy medicine\n(Benadryl, Zyrtec)", labelEs: "Medicina para la alergia\n(Benadryl, Zyrtec)" },
-  { value: "Steroid medicine (Prednisone)", labelEn: "Steroid medicine\n(Prednisone)", labelEs: "Medicina esteroidea\n(Prednisona)" },
-  { value: "Epinephrine (EpiPen)", labelEn: "Epinephrine\n(EpiPen)", labelEs: "Epinefrina\n(EpiPen)" },
-  { value: "Unsure/I don't know", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro/ No lo sé" },
+  { value: "allergy_medicine", labelEn: "Allergy medicine\n(Benadryl, Zyrtec)", labelEs: "Medicina para la alergia\n(Benadryl, Zyrtec)" },
+  { value: "steroid_medicine", labelEn: "Steroid medicine\n(Prednisone)", labelEs: "Medicina esteroidea\n(Prednisona)" },
+  { value: "epinephrine", labelEn: "Epinephrine\n(EpiPen)", labelEs: "Epinefrina\n(EpiPen)" },
+  { value: "unsure", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro/ No lo sé" },
 ];
 
 export const ROUTE_OPTIONS = [
-  { value: "Mouth", labelEn: "Mouth", labelEs: "Por la boca" },
-  { value: "IV", labelEn: "IV", labelEs: "Vía intravenosa (IV)" },
-  { value: "Shot", labelEn: "Shot", labelEs: "Inyección" },
-  { value: "Unsure/I don't know", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro/ No lo sé" },
+  { value: "mouth", labelEn: "Mouth", labelEs: "Por la boca" },
+  { value: "iv", labelEn: "IV", labelEs: "Vía intravenosa (IV)" },
+  { value: "shot", labelEn: "Shot", labelEs: "Inyección" },
+  { value: "unsure", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro/ No lo sé" },
 ];
 
 function isResolutionSelected(optValue: string, currentSelected?: string): boolean {
   if (!currentSelected) return false;
-  if (currentSelected === optValue) return true;
-  if (optValue === "Unsure/I don't know" && currentSelected.toLowerCase().includes("unsure")) return true;
+  const s = currentSelected.trim().toLowerCase();
+  if (s === optValue) return true;
+  if (optValue === "with_medication" && (s === "with medication" || s.includes("medicación") || s.includes("medicamentos"))) return true;
+  if (optValue === "on_its_own" && (s === "on its own" || s.includes("por sí sola"))) return true;
+  if (optValue === "unsure" && (s.includes("unsure") || s.includes("know") || s.includes("no estoy seguro"))) return true;
+  return false;
+}
+
+function isMedSelected(optValue: string, meds: string[]): boolean {
+  return meds.some((m) => {
+    const s = m.trim().toLowerCase();
+    if (s === optValue) return true;
+    if (optValue === "allergy_medicine" && (s.includes("allergy") || s.includes("benadryl") || s.includes("alergia"))) return true;
+    if (optValue === "steroid_medicine" && (s.includes("steroid") || s.includes("prednis") || s.includes("esteroidea"))) return true;
+    if (optValue === "epinephrine" && (s.includes("epi") || s.includes("epinefrina"))) return true;
+    if (optValue === "unsure" && (s.includes("unsure") || s.includes("know") || s.includes("no estoy seguro"))) return true;
+    return false;
+  });
+}
+
+function isRouteSelected(optValue: string, currentRoute?: string): boolean {
+  if (!currentRoute) return false;
+  const s = currentRoute.trim().toLowerCase();
+  if (s === optValue) return true;
+  if (optValue === "mouth" && (s === "mouth" || s.includes("boca"))) return true;
+  if (optValue === "iv" && (s === "iv" || s.includes("intravenosa"))) return true;
+  if (optValue === "shot" && (s === "shot" || s.includes("inyección"))) return true;
+  if (optValue === "unsure" && (s.includes("unsure") || s.includes("know") || s.includes("no estoy seguro"))) return true;
   return false;
 }
 
@@ -693,7 +719,7 @@ export function Slide16ResolutionScreen({
 
   const handleMainOption = (val: string) => {
     handleResolution(val);
-    if (val === "With medication") {
+    if (isResolutionSelected("with_medication", val)) {
       setTimeout(() => setModal17Open(true), 150);
     } else {
       setActiveMeds([]);
@@ -705,12 +731,13 @@ export function Slide16ResolutionScreen({
 
   const toggleMed = (val: string) => {
     let updated: string[];
-    if (val === "Unsure/I don't know") {
-      updated = activeMeds.includes("Unsure/I don't know") ? [] : ["Unsure/I don't know"];
+    const hasUnsure = isMedSelected("unsure", activeMeds);
+    if (val === "unsure") {
+      updated = hasUnsure ? [] : ["unsure"];
     } else {
-      const withoutUnsure = activeMeds.filter((m) => m !== "Unsure/I don't know");
-      if (withoutUnsure.includes(val)) {
-        updated = withoutUnsure.filter((m) => m !== val);
+      const withoutUnsure = activeMeds.filter((m) => !isMedSelected("unsure", [m]));
+      if (isMedSelected(val, withoutUnsure)) {
+        updated = withoutUnsure.filter((m) => !isMedSelected(val, [m]));
       } else {
         updated = [...withoutUnsure, val];
       }
@@ -764,7 +791,20 @@ export function Slide16ResolutionScreen({
   };
 
   const medsSummary = activeMeds.length > 0
-    ? activeMeds.map((m) => m.split(" (")[0]).join(", ")
+    ? activeMeds
+        .map((m) => {
+          const match = MEDICATION_OPTIONS.find((opt) => isMedSelected(opt.value, [m]));
+          if (match) return (isSpanish ? match.labelEs : match.labelEn).split("\n")[0];
+          return m.split(" (")[0];
+        })
+        .join(", ")
+    : "";
+
+  const activeRouteDisplay = activeRoute
+    ? (() => {
+        const match = ROUTE_OPTIONS.find((opt) => isRouteSelected(opt.value, activeRoute));
+        return match ? (isSpanish ? match.labelEs : match.labelEn) : activeRoute;
+      })()
     : "";
 
   const variantClass =
@@ -832,12 +872,12 @@ export function Slide16ResolutionScreen({
             })}
           </div>
 
-          {selected === "With medication" && (activeMeds.length > 0 || activeRoute) && (
+          {isResolutionSelected("with_medication", selected) && (activeMeds.length > 0 || activeRoute) && (
             <div className="s16-meds-badge">
               <span className="s16-meds-badge-text">
                 <strong>{isSpanish ? "Medicamento: " : "Meds: "}</strong>
                 {medsSummary || (isSpanish ? "Seleccionado" : "Selected")}
-                {activeRoute && <span> ({activeRoute})</span>}
+                {activeRouteDisplay && <span> ({activeRouteDisplay})</span>}
               </span>
               <button
                 type="button"
@@ -993,7 +1033,7 @@ export function Slide16ResolutionScreen({
 
             <div className="s16-modal17-grid">
               {MEDICATION_OPTIONS.map((opt) => {
-                const isChecked = activeMeds.includes(opt.value);
+                const isChecked = isMedSelected(opt.value, activeMeds);
                 const label = isSpanish ? opt.labelEs : opt.labelEn;
 
                 return (
@@ -1053,7 +1093,7 @@ export function Slide16ResolutionScreen({
 
             <div className="s16-modal18-row">
               {ROUTE_OPTIONS.map((opt) => {
-                const isChecked = activeRoute === opt.value;
+                const isChecked = isRouteSelected(opt.value, activeRoute);
                 const label = isSpanish ? opt.labelEs : opt.labelEn;
 
                 return (

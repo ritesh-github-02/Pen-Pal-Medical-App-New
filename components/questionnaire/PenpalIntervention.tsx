@@ -122,6 +122,11 @@ export default function PenpalIntervention() {
 
   const handleLanguageSwitch = (targetLocale: string) => {
     if (targetLocale === currentLocale) return;
+    try {
+      if (typeof window !== "undefined" && Object.keys(answers).length > 0) {
+        localStorage.setItem("penpal_progress", JSON.stringify(answers));
+      }
+    } catch {}
     setCurrentLocale(targetLocale);
     try {
       if (typeof window !== "undefined") {
@@ -218,21 +223,21 @@ export default function PenpalIntervention() {
         localStorage.setItem("penpal_participant_id", currentParticipantId);
       }
 
-      // Prioritize answers loaded from server database; fallback to local storage if empty
-      let finalAnswers = (progress.answers && Object.keys(progress.answers).length > 0) ? progress.answers : {};
-      if (Object.keys(finalAnswers).length === 0) {
-        try {
-          const cached = localStorage.getItem("penpal_progress");
-          if (cached) {
-            const parsed = JSON.parse(cached);
-            if (parsed && typeof parsed === 'object' && Object.keys(parsed).length > 0) {
-              finalAnswers = parsed;
-            }
+      // Merge server DB answers with local cached answers so language switches never drop unsynced answers
+      const serverAnswers = (progress.answers && Object.keys(progress.answers).length > 0) ? progress.answers : {};
+      let cachedAnswers: Record<string, any> = {};
+      try {
+        const cached = localStorage.getItem("penpal_progress");
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (parsed && typeof parsed === 'object' && Object.keys(parsed).length > 0) {
+            cachedAnswers = parsed;
           }
-        } catch (e) {
-          console.warn("Failed to parse local progress:", e);
         }
+      } catch (e) {
+        console.warn("Failed to parse local progress:", e);
       }
+      const finalAnswers = { ...serverAnswers, ...cachedAnswers };
 
       setAnswers(finalAnswers);
 
@@ -382,10 +387,31 @@ export default function PenpalIntervention() {
   }, [currentStepIndex]);
 
   const handleAnswer = (value: any) => {
-    setAnswers((prev) => ({
-      ...prev,
-      [currentStep.id]: value,
-    }));
+    setAnswers((prev) => {
+      const updated = {
+        ...prev,
+        [currentStep.id]: value,
+      };
+      try {
+        localStorage.setItem("penpal_progress", JSON.stringify(updated));
+      } catch {}
+      return updated;
+    });
+  };
+
+  const handleEditStepFromSummary = (targetStepId: string) => {
+    const targetIdx = questionnaireConfig.findIndex((s) => s.id === targetStepId);
+    if (targetIdx !== -1) {
+      setShowSummary(false);
+      setCurrentStepIndex(targetIdx);
+      if (typeof window !== "undefined") {
+        const searchParams = new URLSearchParams(window.location.search);
+        searchParams.set("step", String(targetIdx));
+        searchParams.delete("report");
+        window.history.replaceState(null, "", `${window.location.pathname}?${searchParams.toString()}`);
+      }
+      window.scrollTo(0, 0);
+    }
   };
 
   const handleNext = async (explicitAnswer?: any) => {
@@ -723,6 +749,7 @@ export default function PenpalIntervention() {
                   participantId={activeToken}
                   onBack={handleBack}
                   onPrint={() => window.print()}
+                  onEditStep={handleEditStepFromSummary}
                   onNavigateToSuccess={() => {
                     setShowSuccess(true);
                   }}
@@ -954,15 +981,33 @@ export default function PenpalIntervention() {
                         submitAnswer("screen6_1_symptoms", syms, 0).catch(() => {});
                       }}
                       onSymptomsOtherChange={(val) => {
-                        setAnswers((prev) => ({ ...prev, symptomsOther: val }));
+                        setAnswers((prev) => {
+                          const updated = { ...prev, symptomsOther: val };
+                          try {
+                            localStorage.setItem("penpal_progress", JSON.stringify(updated));
+                          } catch {}
+                          return updated;
+                        });
                         submitAnswer("symptomsOther", val, 0).catch(() => {});
                       }}
                       onRashDetailsChange={(details) => {
-                        setAnswers((prev) => ({ ...prev, rashDetails: details }));
+                        setAnswers((prev) => {
+                          const updated = { ...prev, rashDetails: details };
+                          try {
+                            localStorage.setItem("penpal_progress", JSON.stringify(updated));
+                          } catch {}
+                          return updated;
+                        });
                         submitAnswer("rashDetails", details, 0).catch(() => {});
                       }}
                       onSwellingDetailsChange={(details) => {
-                        setAnswers((prev) => ({ ...prev, swellingDetails: details }));
+                        setAnswers((prev) => {
+                          const updated = { ...prev, swellingDetails: details };
+                          try {
+                            localStorage.setItem("penpal_progress", JSON.stringify(updated));
+                          } catch {}
+                          return updated;
+                        });
                         submitAnswer("swellingDetails", details, 0).catch(() => {});
                         logInteraction("SYMPTOM_SWELLING_SUBTYPES", { details }, "/intervention/flow").catch(() => {});
                       }}
@@ -1222,6 +1267,7 @@ export default function PenpalIntervention() {
                       participantId={activeToken}
                       onBack={handleBack}
                       onPrint={() => window.print()}
+                      onEditStep={handleEditStepFromSummary}
                       audioSrc={locale === "es" ? currentStep.audioEs : currentStep.audioEn}
                       stepId={currentStep.id}
                       locale={locale}

@@ -38,24 +38,24 @@ export interface RepeatOption {
 }
 
 export const REPEAT_OPTIONS: RepeatOption[] = [
-  { value: "Yes", labelEn: "Yes", labelEs: "Sí", variant: "compact" },
-  { value: "No", labelEn: "No", labelEs: "No", variant: "compact" },
-  { value: "Unsure", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro/ No lo sé", variant: "wide" },
+  { value: "yes", labelEn: "Yes", labelEs: "Sí", variant: "compact" },
+  { value: "no", labelEn: "No", labelEs: "No", variant: "compact" },
+  { value: "unsure", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro/ No lo sé", variant: "wide" },
 ];
 
 export const REPEAT_DETAIL_OPTIONS = [
   {
-    value: "Yes, and they did not have a reaction",
+    value: "yes_no_reaction",
     labelEn: "Yes, and they did not have a reaction",
     labelEs: "Sí, y no tuvieron reacción",
   },
   {
-    value: "Yes, and they had a reaction",
+    value: "yes_had_reaction",
     labelEn: "Yes, and they had a reaction",
     labelEs: "Sí, y tuvieron reacción",
   },
   {
-    value: "Unsure",
+    value: "unsure",
     labelEn: "Unsure / I don't know",
     labelEs: "No estoy seguro/ No lo sé",
   },
@@ -63,12 +63,11 @@ export const REPEAT_DETAIL_OPTIONS = [
 
 function isRepeatSelected(optValue: string, currentSelected?: string): boolean {
   if (!currentSelected) return false;
-  if (currentSelected === optValue) return true;
-  if (
-    optValue === "Unsure" &&
-    (currentSelected.toLowerCase().includes("unsure") ||
-      currentSelected.toLowerCase().includes("know"))
-  ) {
+  const s = currentSelected.trim().toLowerCase();
+  if (s === optValue) return true;
+  if (optValue === "yes" && (s === "yes" || s === "sí" || s === "si")) return true;
+  if (optValue === "no" && s === "no") return true;
+  if (optValue === "unsure" && (s.includes("unsure") || s.includes("know") || s.includes("no estoy seguro"))) {
     return true;
   }
   return false;
@@ -76,12 +75,15 @@ function isRepeatSelected(optValue: string, currentSelected?: string): boolean {
 
 function isDetailSelected(optValue: string, currentSelected?: string): boolean {
   if (!currentSelected) return false;
-  if (currentSelected === optValue) return true;
-  if (
-    optValue === "Unsure" &&
-    (currentSelected.toLowerCase().includes("unsure") ||
-      currentSelected.toLowerCase().includes("know"))
-  ) {
+  const s = currentSelected.trim().toLowerCase();
+  if (s === optValue) return true;
+  if (optValue === "yes_no_reaction" && (s.includes("not have a reaction") || s.includes("no tuvieron reacción"))) {
+    return true;
+  }
+  if (optValue === "yes_had_reaction" && ((s.includes("had a reaction") && !s.includes("not")) || s.includes("sí, y tuvieron"))) {
+    return true;
+  }
+  if (optValue === "unsure" && (s.includes("unsure") || s.includes("know") || s.includes("no estoy seguro"))) {
     return true;
   }
   return false;
@@ -630,7 +632,7 @@ export function Slide19RepeatUseScreen({
 
   const handleMainOption = (val: string) => {
     onSelect(val);
-    if (val === "Yes") {
+    if (isRepeatSelected("yes", val)) {
       setModalOpen(true);
     } else {
       onReactionDetailSelect("");
@@ -751,7 +753,7 @@ export function Slide19RepeatUseScreen({
             })}
           </div>
 
-          {selected === "Yes" && reactionDetailSelected && (
+          {isRepeatSelected("yes", selected) && reactionDetailSelected && (
             <div className="s19-detail-badge">
               <span className="s19-detail-badge-text">
                 <strong>{isSpanish ? "Detalle: " : "Detail: "}</strong>

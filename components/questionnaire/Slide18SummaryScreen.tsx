@@ -24,6 +24,7 @@ export interface Slide18SummaryScreenProps {
   onNavigateToSuccess?: () => void;
   onNext?: () => void;
   onFinish?: () => void;
+  onEditStep?: (stepId: string) => void;
   audioSrc?: string;
   stepId?: string;
   locale?: string;
@@ -290,6 +291,34 @@ const SLIDE18_CSS = `
     line-height: 1.24;
     padding: 5px 10px;
     vertical-align: middle;
+  }
+  .s18-table-value-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .s18-table-value-text--empty {
+    font-style: italic;
+    color: #5b6d6a;
+  }
+  .s18-edit-btn {
+    flex-shrink: 0;
+    padding: 2px 9px;
+    border-radius: 9999px;
+    border: 1px solid #2b7a85;
+    background-color: #ffffff;
+    color: #1f555c;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.4;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .s18-edit-btn:hover {
+    background-color: #e6f3f2;
+    color: #143833;
   }
   /* Alternating rows matching reference screenshot */
   .s18-table tbody tr:nth-child(odd) .s18-table-label {
@@ -673,6 +702,7 @@ export function Slide18SummaryScreen({
   onPrint,
   onNext,
   onFinish,
+  onEditStep,
   audioSrc,
   stepId = "screen7_summary",
   locale,
@@ -944,12 +974,39 @@ export function Slide18SummaryScreen({
           <div className="s18-table-container">
             <table className="s18-table" aria-label={isSpanish ? "Resumen de la reacción" : "Reaction Summary"}>
               <tbody>
-                {tableRows.map((row, idx) => (
-                  <tr key={idx}>
-                    <td className="s18-table-label">{row.label}</td>
-                    <td className="s18-table-value">{row.value}</td>
-                  </tr>
-                ))}
+                {tableRows.map((row, idx) => {
+                  const isUnanswered =
+                    row.value === "Not answered" || row.value === "Sin respuesta";
+                  return (
+                    <tr key={row.stepId || idx}>
+                      <td className="s18-table-label">{row.label}</td>
+                      <td className="s18-table-value">
+                        <div className="s18-table-value-wrap">
+                          <span className={isUnanswered ? "s18-table-value-text--empty" : undefined}>
+                            {row.value}
+                          </span>
+                          {onEditStep && row.stepId && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                stopAudio();
+                                onEditStep(row.stepId);
+                              }}
+                              className="s18-edit-btn no-print"
+                              aria-label={
+                                isSpanish
+                                  ? `Editar ${row.label}`
+                                  : `Edit ${row.label}`
+                              }
+                            >
+                              {isSpanish ? "Editar" : "Edit"}
+                            </button>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
