@@ -81,8 +81,8 @@ const mobileLayoutCSS = (scope: string) => `
   }
   ${scope} .s5-nurse {
     position: static !important;
-    width: 150px !important;
-    height: 235px !important;
+    width: 140px !important;
+    height: 190px !important;
     margin: -6px auto !important;
     flex-shrink: 0 !important;
   }

@@ -258,7 +258,7 @@ const SLIDE1_COMPONENT_CSS = `
     }
     .s1-root:not(.is-desktop) .s1-subtitle {
       order: 2 !important;
-      font-size: clamp(18px, 4.5vw, 22px) !important;
+      font-size: clamp(20px, 4.5vw, 22px) !important;
       text-align: center !important;
       white-space: normal !important;
       margin: 0 0 8px 0 !important;
@@ -537,7 +537,7 @@ export const Slide1IntroScreen = memo(function Slide1IntroScreen({
 
   return (
     <section
-      id="slide-content"
+      id=""
       ref={rootRef}
       role="region"
       aria-roledescription="slide"

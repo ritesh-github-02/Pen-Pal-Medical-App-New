@@ -115,7 +115,7 @@ const mobileLayoutCSS = (scope: string) => `
     flex-shrink: 0 !important;
   }
   ${scope} .s17b-banner-title {
-    font-size: 16.5px !important;
+    font-size: 20px !important;
     line-height: 1.35 !important;
   }
   ${scope} .s17b-main-content {
@@ -658,7 +658,7 @@ export function Slide17bLikelihoodScreen({
 
   return (
     <div
-      id="slide-content"
+      id=""
       ref={rootRef}
       className={`s17b-root${variantClass}`}
       data-step-id={stepId || "slide17b_likelihood"}

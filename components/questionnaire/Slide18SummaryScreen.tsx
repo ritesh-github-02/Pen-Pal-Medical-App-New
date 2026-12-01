@@ -67,7 +67,7 @@ const mobileLayoutCSS = (scope: string) => `
     margin: 0 auto !important;
   }
   ${scope} .s18-badge-title {
-    font-size: 18px !important;
+    font-size: 20px !important;
   }
   ${scope} .s18-steps-list {
     position: static !important;
@@ -890,7 +890,7 @@ export function Slide18SummaryScreen({
       : "";
 
   return (
-    <div id="slide-content" ref={rootRef} className={`s18-root${variantClass}`} data-step-id={stepId || "screen7_summary"}>
+    <div id="" ref={rootRef} className={`s18-root${variantClass}`} data-step-id={stepId || "screen7_summary"}>
       <style>{SLIDE18_CSS}</style>
 
       <audio

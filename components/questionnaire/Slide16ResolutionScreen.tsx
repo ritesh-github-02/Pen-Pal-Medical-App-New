@@ -150,7 +150,7 @@ const mobileLayoutCSS = (scope: string) => `
     flex: 0 1 auto !important;
     min-height: 36px !important;
     padding: 6px 8px !important;
-    font-size: clamp(11px, 3vw, 13.5px) !important;
+    font-size: clamp(14.5px, 3vw, 13.5px) !important;
     line-height: 1.2 !important;
     white-space: nowrap !important;
   }

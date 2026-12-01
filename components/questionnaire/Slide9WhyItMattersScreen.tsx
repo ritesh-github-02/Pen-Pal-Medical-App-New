@@ -92,7 +92,7 @@ const mobileLayoutCSS = (scope: string) => `
     flex-shrink: 0 !important;
   }
   ${scope} .s9-heading {
-    font-size: 18px !important;
+    font-size: 20px !important;
   }
   ${scope} .s9-content {
     order: 2 !important;
@@ -604,7 +604,7 @@ export function Slide9WhyItMattersScreen({
 
   return (
     <div
-      id="slide-content"
+      id=""
       ref={rootRef}
       className={`s9-root${variantClass}`}
       role="region"

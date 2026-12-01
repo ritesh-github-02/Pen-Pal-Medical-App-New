@@ -92,7 +92,7 @@ const mobileLayoutCSS = (scope: string) => `
     flex-shrink: 0 !important;
   }
   ${scope} .s10-heading {
-    font-size: 16px !important;
+    font-size: 20px !important;
     white-space: normal !important;
     text-align: center !important;
   }
@@ -617,7 +617,7 @@ export function Slide10TestingOverviewScreen({
 
   return (
     <div
-      id="slide-content"
+      id=""
       ref={rootRef}
       className={`s10-root${variantClass}`}
       role="region"
