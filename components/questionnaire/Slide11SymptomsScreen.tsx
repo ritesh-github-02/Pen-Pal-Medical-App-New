@@ -114,7 +114,7 @@ const SLIDE11_CSS = `
 .s11-chip-row {
   display: flex;
   align-items: center;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   gap: 0.65rem;
 }
 
@@ -630,8 +630,8 @@ interface SymptomItem {
 
 
 const ROW_1: SymptomItem[] = [
-  { value: "Rash", labelEn: "Rash", labelEs: "Sarpullido" },
-  { value: "Swelling", labelEn: "Swelling", labelEs: "Inflamación" },
+  { value: "Rash", labelEn: "Rash (opens pop-up)", labelEs: "Sarpullido (abre ventana)" },
+  { value: "Swelling", labelEn: "Swelling (opens pop-up)", labelEs: "Inflamación (abre ventana)" },
   { value: "Fainting or dizziness", labelEn: "Fainting or dizziness", labelEs: "Desmayos o mareos" },
   { value: "Itchiness", labelEn: "Itchiness", labelEs: "Picazón" },
 ];
