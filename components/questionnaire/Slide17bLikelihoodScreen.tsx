@@ -275,7 +275,7 @@ const SLIDE17B_CSS = `
   .s17b-options-col {
     position: absolute;
     left: 147px;
-    top: 160px;
+    top: 180px;
     width: 321px;
     display: flex;
     flex-direction: column;
@@ -361,10 +361,10 @@ const SLIDE17B_CSS = `
 
   .s17b-bubble-container {
     position: absolute;
-    top: 8px;
-    width: 214px;
+    top: 25px;
+    width: 208px;
     height: 138px;
-    left: -67px;
+    left: -58px;
   }
   .s17b-bubble-svg {
     width: 100%;
