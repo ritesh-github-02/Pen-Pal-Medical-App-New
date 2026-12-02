@@ -743,6 +743,10 @@ export function Slide11SymptomsScreen({
 
   const [rashModalOpen, setRashModalOpen] = useState(false);
   const [activeRashDetails, setActiveRashDetails] = useState<string[]>(rashDetails);
+  const [rashOtherText, setRashOtherText] = useState<string>(() => {
+    const found = (rashDetails || []).find((d) => d.startsWith("Other:"));
+    return found ? found.replace(/^Other:\s*/, "") : "";
+  });
 
   const [swellingModalOpen, setSwellingModalOpen] = useState(false);
   const [activeSwellingDetails, setActiveSwellingDetails] = useState<string[]>(swellingDetails);
@@ -919,7 +923,12 @@ export function Slide11SymptomsScreen({
   const toggleSymptom = (val: string, e?: React.MouseEvent<HTMLElement>) => {
     let updated: string[];
     if (val === "Unsure") {
-      updated = symptoms.includes("Unsure") ? [] : ["Unsure"];
+      const checkingUnsure = !symptoms.includes("Unsure");
+      updated = checkingUnsure ? ["Unsure"] : [];
+      if (checkingUnsure) {
+        setOtherText("");
+        if (onSymptomsOtherChange) onSymptomsOtherChange("");
+      }
     } else {
       const withoutUnsure = symptoms.filter((s) => s !== "Unsure");
       if (withoutUnsure.includes(val)) {
@@ -950,16 +959,28 @@ export function Slide11SymptomsScreen({
     if (onSymptomsOtherChange) onSymptomsOtherChange(text);
 
 
-    let updated = [...symptoms];
-    if (text.trim() && !updated.includes("Other")) {
-      updated = [...updated.filter((s) => s !== "Unsure"), "Other"];
-      setSymptoms(updated);
-      onSelectSymptoms(updated);
-    } else if (!text.trim() && updated.includes("Other")) {
-      updated = updated.filter((s) => s !== "Other");
+    if (text.trim()) {
+      const withoutUnsure = symptoms.filter((s) => s !== "Unsure");
+      const updated = withoutUnsure.includes("Other")
+        ? withoutUnsure
+        : [...withoutUnsure, "Other"];
+      if (updated.length !== symptoms.length || updated.some((s, i) => s !== symptoms[i])) {
+        setSymptoms(updated);
+        onSelectSymptoms(updated);
+      }
+    } else if (symptoms.includes("Other")) {
+      const updated = symptoms.filter((s) => s !== "Other");
       setSymptoms(updated);
       onSelectSymptoms(updated);
     }
+  };
+
+
+  const updateModalOtherDetails = (currentDetails: string[], text: string) => {
+    const withoutOther = currentDetails.filter(
+      (d) => !d.startsWith("Other:") && d !== "Unsure"
+    );
+    return text.trim() ? [...withoutOther, `Other: ${text.trim()}`] : withoutOther;
   };
 
 
@@ -967,6 +988,7 @@ export function Slide11SymptomsScreen({
     let updated: string[];
     if (val === "Unsure") {
       updated = activeRashDetails.includes("Unsure") ? [] : ["Unsure"];
+      setRashOtherText("");
     } else {
       const withoutUnsure = activeRashDetails.filter((s) => s !== "Unsure");
       if (withoutUnsure.includes(val)) {
@@ -977,6 +999,14 @@ export function Slide11SymptomsScreen({
     }
     setActiveRashDetails(updated);
     if (onRashDetailsChange) onRashDetailsChange(updated);
+  };
+
+
+  const handleRashOtherChange = (text: string) => {
+    setRashOtherText(text);
+    const next = updateModalOtherDetails(activeRashDetails, text);
+    setActiveRashDetails(next);
+    if (onRashDetailsChange) onRashDetailsChange(next);
   };
 
 
@@ -1000,10 +1030,7 @@ export function Slide11SymptomsScreen({
 
   const handleSwellingOtherChange = (text: string) => {
     setSwellingOtherText(text);
-    const withoutOther = activeSwellingDetails.filter(
-      (d) => !d.startsWith("Other:") && d !== "Unsure"
-    );
-    const next = text.trim() ? [...withoutOther, `Other: ${text.trim()}`] : withoutOther;
+    const next = updateModalOtherDetails(activeSwellingDetails, text);
     setActiveSwellingDetails(next);
     if (onSwellingDetailsChange) onSwellingDetailsChange(next);
   };
@@ -1436,6 +1463,18 @@ export function Slide11SymptomsScreen({
                   {renderSquareCheckbox(activeRashDetails.includes("Unsure"))}
                   <span>{isSpanish ? "No estoy seguro" : "Unsure/I don't know"}</span>
                </button>
+             </div>
+
+             <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3.5 mt-2">
+               <label className="text-sm sm:text-[15.5px] font-bold text-[#142724] whitespace-nowrap">
+                 {isSpanish ? "Otro: Describa" : "Other: Please describe"}
+               </label>
+               <input
+                 type="text"
+                 value={rashOtherText}
+                 onChange={(e) => handleRashOtherChange(e.target.value)}
+                 className="w-full sm:flex-1 bg-transparent border-b-2 border-[#142724] outline-none text-base font-medium px-2 py-1.5 focus:border-[#0b1f1c]"
+               />
              </div>
 
              <div className="flex justify-end pt-1">

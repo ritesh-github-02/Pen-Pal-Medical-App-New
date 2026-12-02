@@ -128,6 +128,10 @@ function formatRashDetail(raw: string, isSpanish: boolean): string {
   if (s === "unsure" || s.includes("unsure") || s.includes("no estoy seguro")) {
     return isSpanish ? "No estoy seguro" : "Unsure";
   }
+  if (s.startsWith("other:")) {
+    const rest = raw.slice(raw.indexOf(":") + 1).trim();
+    return isSpanish ? `Otro: ${rest}` : `Other: ${rest}`;
+  }
   return raw;
 }
 
