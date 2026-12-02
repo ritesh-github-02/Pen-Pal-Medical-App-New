@@ -102,7 +102,7 @@ const SLIDE11_CSS = `
   max-width: 827px;
   background-color: #84aba0;
   border-radius: 20px;
-  padding: 2.1rem 2.25rem;
+  padding: 2.5rem 2.25rem;
   box-shadow: 0 4px 14px -3px rgba(20, 60, 55, 0.18);
   display: flex;
   flex-direction: column;
@@ -110,19 +110,18 @@ const SLIDE11_CSS = `
 }
 
 
-/* Rows of symptom chips */
+/* Rows of symptom chips (auto-flow cleanly across lines) */
 .s11-chips-group {
   display: flex;
-  flex-direction: column;
-  gap: 1rem;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2rem 0.75rem;
   width: 100%;
 }
 
 .s11-chip-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
+  display: contents;
 }
 
 
