@@ -262,6 +262,16 @@ const SLIDE11_CSS = `
   background-color: rgba(16, 44, 40, 0.42) !important;
 }
 
+.s11-other-input::selection {
+  background-color: #ffffff !important;
+  color: #142724 !important;
+}
+
+.s11-other-input::-moz-selection {
+  background-color: #ffffff !important;
+  color: #142724 !important;
+}
+
 
 /* Right Section: Nurse Anna */
 .s11-right {
