@@ -306,7 +306,7 @@ const SLIDE17B_CSS = `
   .s17b-checkbox {
     width: 25px;
     height: 25px;
-    border-radius: 2px;
+    border-radius: 9999px;
     border: 2px solid #7c9da3;
     background-color: #d1e2e4;
     display: flex;
@@ -719,13 +719,15 @@ export function Slide17bLikelihoodScreen({
                     aria-hidden="true"
                   >
                     {isSelected && (
-                      <svg
-                        className="s17b-checkmark-icon"
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                      >
-                        <polyline points="20 6 9 17 4 12" />
-                      </svg>
+                      <span
+                        style={{
+                          width: 11,
+                          height: 11,
+                          borderRadius: "9999px",
+                          backgroundColor: "#ffffff",
+                          display: "block",
+                        }}
+                      />
                     )}
                   </div>
                   <span

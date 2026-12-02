@@ -43,12 +43,12 @@ const SLIDE11_CSS = `
   transform-origin: center center;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   border-radius: 24px;
-  padding: 1.75rem 2rem 5rem 2rem;
+  padding: 1.2rem 2rem 5.4rem 2rem;
   overflow: hidden;
-  gap: 1.25rem;
+  gap: 0.75rem;
 }
 
 
@@ -72,6 +72,13 @@ const SLIDE11_CSS = `
 .s11-heading:focus-visible {
   box-shadow: 0 0 0 2px #236f7a;
 }
+.s11-instruction {
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 600;
+  color: #1c5249;
+  margin: 4px 0 0 0;
+}
 
 
 /* Middle Content: Sage Green Card (Left) + Nurse Anna (Right) */
@@ -82,7 +89,7 @@ const SLIDE11_CSS = `
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1.5rem;
+  gap: 0;
   padding: 0;
   margin: 0 auto;
 }
@@ -92,14 +99,14 @@ const SLIDE11_CSS = `
 .s11-card {
   flex: 1 1 auto;
   width: 100%;
-  max-width: 672px;
+  max-width: 827px;
   background-color: #84aba0;
   border-radius: 20px;
-  padding: 1.5rem;
+  padding: 2.1rem 2.25rem;
   box-shadow: 0 4px 14px -3px rgba(20, 60, 55, 0.18);
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: 0.65rem;
 }
 
 
@@ -107,7 +114,7 @@ const SLIDE11_CSS = `
 .s11-chips-group {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: 1rem;
   width: 100%;
 }
 
@@ -115,7 +122,7 @@ const SLIDE11_CSS = `
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.65rem;
+  gap: 1rem;
 }
 
 
@@ -123,13 +130,13 @@ const SLIDE11_CSS = `
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
-  padding: 0.52rem 0.9rem;
+  gap: 0.4rem;
+  padding: 0.44rem 0.72rem;
   background-color: #ffffff;
   color: #142724;
-  font-size: 17.5px;
+  font-size: 16px;
   font-weight: 600;
-  border-radius: 9px;
+  border-radius: 5px;
   box-shadow: 0 1.5px 3.5px rgba(0, 0, 0, 0.12);
   border: 1.5px solid #236f7a;
   cursor: pointer;
@@ -138,6 +145,25 @@ const SLIDE11_CSS = `
   outline: none;
   white-space: nowrap;
   flex-shrink: 0;
+}
+
+.s11-checkbox-square {
+  width: 17px;
+  height: 17px;
+  border-radius: 3px;
+  border: 1.8px solid #236f7a;
+  background-color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.s11-chip--checked .s11-checkbox-square {
+  background-color: #1c5249;
+  border-color: #142724;
+  color: #ffffff;
 }
 
 
@@ -280,7 +306,7 @@ const SLIDE11_CSS = `
   bottom: 0;
   left: 0;
   right: 0;
-  height: 87px;
+  height: 76px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -296,7 +322,7 @@ const SLIDE11_CSS = `
   gap: 64px;
   position: absolute;
   left: 50%;
-  bottom: 24px;
+  bottom: 18px;
   transform: translateX(-50%);
   pointer-events: auto;
 }
@@ -982,6 +1008,34 @@ export function Slide11SymptomsScreen({
   const isNextEnabled = symptoms.length > 0 || otherText.trim().length > 0;
 
 
+  const renderSquareCheckbox = (checked: boolean) => (
+    <span
+      aria-hidden="true"
+      className="s11-checkbox-square"
+      style={
+        checked
+          ? { backgroundColor: "#1c5249", borderColor: "#142724", color: "#ffffff" }
+          : undefined
+      }
+    >
+      {checked && (
+        <svg
+          width="11"
+          height="11"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="3.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      )}
+    </span>
+  );
+
   const renderChip = (item: SymptomItem) => {
     const isChecked = symptoms.includes(item.value);
     const label = isSpanish ? item.labelEs : item.labelEn;
@@ -996,6 +1050,7 @@ export function Slide11SymptomsScreen({
         onClick={(e) => toggleSymptom(item.value, e)}
         className={`s11-chip${isChecked ? " s11-chip--checked" : ""}`}
       >
+        {renderSquareCheckbox(isChecked)}
         <span>{label}</span>
         {item.value === "Rash" && isChecked && activeRashDetails.length > 0 && (
           <span
@@ -1051,6 +1106,9 @@ export function Slide11SymptomsScreen({
           <h1 ref={headingRef} tabIndex={-1} className="s11-heading">
             {titleText}
           </h1>
+          <p className="s11-instruction">
+            {isSpanish ? "Seleccione todo lo que corresponda" : "Select all that apply"}
+          </p>
         </div>
 
 
@@ -1086,6 +1144,7 @@ export function Slide11SymptomsScreen({
                 onClick={(e) => toggleSymptom("Unsure", e)}
                 className={`s11-chip${symptoms.includes("Unsure") ? " s11-chip--checked" : ""}`}
               >
+                {renderSquareCheckbox(symptoms.includes("Unsure"))}
                 <span>{isSpanish ? "No estoy seguro/ No lo sé" : "Unsure/I don't know"}</span>
               </button>
             </div>
@@ -1312,51 +1371,60 @@ export function Slide11SymptomsScreen({
                 id="rash-modal-desc"
                 className="mt-1 text-sm sm:text-base font-medium text-[#142724]/80"
               >
-                {isSpanish ? "Seleccione todas las que correspondan." : "Select all that apply."}
+                {isSpanish ? "Seleccione todo lo que corresponda" : "Select all that apply"}
               </p>
             </div>
 
              <div className="flex flex-wrap gap-5">
-                {["Hives", "Blisters", "Red, fine or bumpy rash"].map(opt => (
-                  <button
-                    key={opt}
-                    ref={opt === "Hives" ? rashFirstBtnRef : null}
-                    onClick={() => toggleRashDetail(opt)}
-                    className={`px-7 py-4 rounded-xl border-[2px] font-bold text-[17px] transition-all ${
-                      activeRashDetails.includes(opt)
-                        ? "bg-[#ffd41d] border-[#1c5249] shadow-inner"
-                        : "bg-white border-[#236f7a] hover:bg-[#f3f8f6] shadow-sm hover:translate-y-[-1px]"
-                    }`}
-                  >
-                    {isSpanish ? (opt === "Hives" ? "Ronchas" : opt === "Blisters" ? "Ampollas" : "Sarpullido rojo") : opt}
-                  </button>
-                ))}
+                {["Hives", "Blisters", "Red, fine or bumpy rash"].map(opt => {
+                  const checked = activeRashDetails.includes(opt);
+                  return (
+                    <button
+                      key={opt}
+                      ref={opt === "Hives" ? rashFirstBtnRef : null}
+                      onClick={() => toggleRashDetail(opt)}
+                      className={`inline-flex items-center gap-2.5 px-6 py-3.5 rounded-md border-[2px] font-bold text-[17px] transition-all ${
+                        checked
+                          ? "bg-[#ffd41d] border-[#1c5249] shadow-inner"
+                          : "bg-white border-[#236f7a] hover:bg-[#f3f8f6] shadow-sm hover:translate-y-[-1px]"
+                      }`}
+                    >
+                      {renderSquareCheckbox(checked)}
+                      <span>{isSpanish ? (opt === "Hives" ? "Ronchas" : opt === "Blisters" ? "Ampollas" : "Sarpullido rojo") : opt}</span>
+                    </button>
+                  );
+                })}
              </div>
              <div className="flex flex-wrap gap-5">
-                {["Flushing", "Pus-filled pimples"].map(opt => (
-                  <button
-                    key={opt}
-                    onClick={() => toggleRashDetail(opt)}
-                    className={`px-7 py-4 rounded-xl border-[2px] font-bold text-[17px] transition-all ${
-                      activeRashDetails.includes(opt)
-                        ? "bg-[#ffd41d] border-[#1c5249] shadow-inner"
-                        : "bg-white border-[#236f7a] hover:bg-[#f3f8f6] shadow-sm hover:translate-y-[-1px]"
-                    }`}
-                  >
-                    {isSpanish ? (opt === "Flushing" ? "Enrojecimiento" : "Granos con pus") : opt}
-                  </button>
-                ))}
+                {["Flushing", "Pus-filled pimples"].map(opt => {
+                  const checked = activeRashDetails.includes(opt);
+                  return (
+                    <button
+                      key={opt}
+                      onClick={() => toggleRashDetail(opt)}
+                      className={`inline-flex items-center gap-2.5 px-6 py-3.5 rounded-md border-[2px] font-bold text-[17px] transition-all ${
+                        checked
+                          ? "bg-[#ffd41d] border-[#1c5249] shadow-inner"
+                          : "bg-white border-[#236f7a] hover:bg-[#f3f8f6] shadow-sm hover:translate-y-[-1px]"
+                      }`}
+                    >
+                      {renderSquareCheckbox(checked)}
+                      <span>{isSpanish ? (opt === "Flushing" ? "Enrojecimiento" : "Granos con pus") : opt}</span>
+                    </button>
+                  );
+                })}
              </div>
              <div className="flex flex-wrap gap-5 mt-2">
                <button
                  onClick={() => toggleRashDetail("Unsure")}
-                 className={`px-8 py-4 rounded-xl border-[2px] font-bold text-[17px] transition-all ${
+                 className={`inline-flex items-center gap-2.5 px-7 py-3.5 rounded-md border-[2px] font-bold text-[17px] transition-all ${
                    activeRashDetails.includes("Unsure")
                      ? "bg-[#ffd41d] border-[#1c5249] shadow-inner"
                      : "bg-white border-[#236f7a] hover:bg-[#f3f8f6] shadow-sm hover:translate-y-[-1px]"
                  }`}
                >
-                  {isSpanish ? "No estoy seguro" : "Unsure/I don't know"}
+                  {renderSquareCheckbox(activeRashDetails.includes("Unsure"))}
+                  <span>{isSpanish ? "No estoy seguro" : "Unsure/I don't know"}</span>
                </button>
              </div>
 
@@ -1416,51 +1484,60 @@ export function Slide11SymptomsScreen({
                 id="swelling-modal-desc"
                 className="mt-1 text-sm sm:text-base font-medium text-[#142724]/80"
               >
-                {isSpanish ? "Seleccione todas las que correspondan." : "Select all that apply."}
+                {isSpanish ? "Seleccione todo lo que corresponda" : "Select all that apply"}
               </p>
             </div>
 
              <div className="flex flex-wrap gap-5">
-                {["Face swelling", "Throat swelling"].map(opt => (
-                  <button
-                    key={opt}
-                    ref={opt === "Face swelling" ? swellingFirstBtnRef : null}
-                    onClick={() => toggleSwellingDetail(opt)}
-                    className={`flex-1 min-w-[140px] px-4 py-3 sm:px-5 sm:py-3.5 rounded-xl border-[2px] font-bold text-sm sm:text-[15.5px] transition-all ${
-                      activeSwellingDetails.includes(opt)
-                        ? "bg-[#ffd41d] border-[#1c5249] shadow-inner"
-                        : "bg-white border-[#236f7a] hover:bg-[#f3f8f6] shadow-sm hover:translate-y-[-1px]"
-                    }`}
-                  >
-                    {isSpanish ? (opt === "Face swelling" ? "Inflamación de la cara" : "Inflamación de la garganta") : opt}
-                  </button>
-                ))}
+                {["Face swelling", "Throat swelling"].map(opt => {
+                  const checked = activeSwellingDetails.includes(opt);
+                  return (
+                    <button
+                      key={opt}
+                      ref={opt === "Face swelling" ? swellingFirstBtnRef : null}
+                      onClick={() => toggleSwellingDetail(opt)}
+                      className={`flex-1 min-w-[140px] inline-flex items-center justify-center gap-2.5 px-4 py-3 sm:px-5 sm:py-3.5 rounded-md border-[2px] font-bold text-sm sm:text-[15.5px] transition-all ${
+                        checked
+                          ? "bg-[#ffd41d] border-[#1c5249] shadow-inner"
+                          : "bg-white border-[#236f7a] hover:bg-[#f3f8f6] shadow-sm hover:translate-y-[-1px]"
+                      }`}
+                    >
+                      {renderSquareCheckbox(checked)}
+                      <span>{isSpanish ? (opt === "Face swelling" ? "Inflamación de la cara" : "Inflamación de la garganta") : opt}</span>
+                    </button>
+                  );
+                })}
              </div>
              <div className="flex flex-wrap gap-5">
-                {["Lip swelling", "Tongue swelling"].map(opt => (
-                  <button
-                    key={opt}
-                    onClick={() => toggleSwellingDetail(opt)}
-                    className={`flex-1 min-w-[140px] px-4 py-3 sm:px-5 sm:py-3.5 rounded-xl border-[2px] font-bold text-sm sm:text-[15.5px] transition-all ${
-                      activeSwellingDetails.includes(opt)
-                        ? "bg-[#ffd41d] border-[#1c5249] shadow-inner"
-                        : "bg-white border-[#236f7a] hover:bg-[#f3f8f6] shadow-sm hover:translate-y-[-1px]"
-                    }`}
-                  >
-                    {isSpanish ? (opt === "Lip swelling" ? "Inflamación de los labios" : "Inflamación de la lengua") : opt}
-                  </button>
-                ))}
+                {["Lip swelling", "Tongue swelling"].map(opt => {
+                  const checked = activeSwellingDetails.includes(opt);
+                  return (
+                    <button
+                      key={opt}
+                      onClick={() => toggleSwellingDetail(opt)}
+                      className={`flex-1 min-w-[140px] inline-flex items-center justify-center gap-2.5 px-4 py-3 sm:px-5 sm:py-3.5 rounded-md border-[2px] font-bold text-sm sm:text-[15.5px] transition-all ${
+                        checked
+                          ? "bg-[#ffd41d] border-[#1c5249] shadow-inner"
+                          : "bg-white border-[#236f7a] hover:bg-[#f3f8f6] shadow-sm hover:translate-y-[-1px]"
+                      }`}
+                    >
+                      {renderSquareCheckbox(checked)}
+                      <span>{isSpanish ? (opt === "Lip swelling" ? "Inflamación de los labios" : "Inflamación de la lengua") : opt}</span>
+                    </button>
+                  );
+                })}
              </div>
              <div className="flex flex-wrap gap-5">
                <button
                  onClick={() => toggleSwellingDetail("Unsure")}
-                 className={`px-5 py-3 sm:px-6 sm:py-3.5 rounded-xl border-[2px] font-bold text-sm sm:text-[15.5px] transition-all ${
+                 className={`inline-flex items-center gap-2.5 px-5 py-3 sm:px-6 sm:py-3.5 rounded-md border-[2px] font-bold text-sm sm:text-[15.5px] transition-all ${
                    activeSwellingDetails.includes("Unsure")
                      ? "bg-[#ffd41d] border-[#1c5249] shadow-inner"
                      : "bg-white border-[#236f7a] hover:bg-[#f3f8f6] shadow-sm hover:translate-y-[-1px]"
                  }`}
                >
-                  {isSpanish ? "No estoy seguro/No lo sé" : "Unsure/I don't know"}
+                  {renderSquareCheckbox(activeSwellingDetails.includes("Unsure"))}
+                  <span>{isSpanish ? "No estoy seguro/No lo sé" : "Unsure/I don't know"}</span>
                </button>
              </div>           
              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3.5 mt-2">
