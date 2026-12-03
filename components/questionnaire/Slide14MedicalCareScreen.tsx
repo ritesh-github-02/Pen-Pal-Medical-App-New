@@ -397,19 +397,21 @@ const SLIDE14_CSS = `
     backdrop-filter: blur(2px);
   }
   .s14-modal-card {
-    background-color: #f7f4ec;
-    border: 1.5px solid #2b7a85;
-    border-radius: 18px;
-    padding: 1.5rem 1.65rem 1.15rem 1.65rem;
-    max-width: 490px;
+    background-color: #fffef2;
+    border: 2px solid #142724;
+    border-radius: 24px;
+    padding: 2.25rem 2.5rem 1.75rem 2.5rem;
+    max-width: 760px;
+    max-height: 90dvh;
+    overflow-y: auto;
     width: 100%;
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 1.35rem;
   }
   .s14-modal-heading {
-    font-size: 1.12rem;
+    font-size: 1.5rem;
     font-weight: 700;
     line-height: 1.3;
     color: #142724;
@@ -420,18 +422,18 @@ const SLIDE14_CSS = `
   .s14-modal-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 0.65rem;
+    gap: 1rem;
     width: 100%;
   }
   .s14-modal-btn {
-    min-height: 44px;
-    padding: 0.55rem 0.65rem;
-    border-radius: 8px;
+    min-height: 62px;
+    padding: 0.9rem 1.25rem;
+    border-radius: 10px;
     background-color: #ffffff;
-    border: 1.3px solid #2b7a85;
+    border: 2px solid #236f7a;
     color: #142724;
-    font-size: 0.85rem;
-    font-weight: 600;
+    font-size: 1.0625rem;
+    font-weight: 700;
     line-height: 1.25;
     text-align: center;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
@@ -441,6 +443,11 @@ const SLIDE14_CSS = `
     justify-content: center;
     white-space: pre-line;
     font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .s14-modal-btn:hover {
+    background-color: #f3f8f6;
+    transform: translateY(-1px);
   }
   .s14-modal-btn--selected {
     background-color: #ffd41d !important;
@@ -450,20 +457,28 @@ const SLIDE14_CSS = `
   .s14-modal-footer { display: flex; justify-content: flex-end; }
   .s14-modal-close-btn {
     background-color: #ffffff;
-    border: 1px solid #759c92;
-    border-radius: 6px;
-    width: 24px;
-    height: 24px;
+    border: 1.5px solid #759c92;
+    border-radius: 8px;
+    width: 34px;
+    height: 34px;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #557871;
-    font-size: 0.75rem;
+    color: #3a5750;
+    font-size: 1rem;
     font-weight: 700;
     cursor: pointer;
   }
 
   @media (max-width: 767px) {
+    .s14-modal-card {
+      padding: 1.5rem 1.25rem 1.25rem 1.25rem;
+      border-radius: 20px;
+      gap: 1rem;
+    }
+    .s14-modal-heading { font-size: 1.25rem; }
+    .s14-modal-grid { gap: 0.75rem; }
+    .s14-modal-btn { min-height: 52px; padding: 0.7rem 0.75rem; font-size: 0.95rem; }
     ${mobileLayoutCSS(".s14-root:not(.is-desktop)")}
   }
   ${mobileLayoutCSS(".s14-root.is-mobile")}
