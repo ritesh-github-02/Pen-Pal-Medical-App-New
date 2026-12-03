@@ -55,17 +55,18 @@ const SLIDE11_CSS = `
 /* Top Heading */
 .s11-top-section {
   width: 100%;
-  max-width: 820px;
+  max-width: 829px;
   margin: 0 auto;
   padding: 0;
   flex-shrink: 0;
 }
-.s11-heading {
-  font-size: 23px;
-  line-height: 1.32;
-  font-weight: 700;
+#slide-content .s11-heading {
+  font-size: 28px !important;
+  line-height: 1.28;
+  font-weight: 600;
   color: #142724;
   letter-spacing: -0.015em;
+  max-width: 676px;
   margin: 0;
   outline: none;
 }
@@ -163,6 +164,11 @@ const SLIDE11_CSS = `
   background-color: #1c5249;
   border-color: #142724;
   color: #ffffff;
+}
+
+.s11-chip--unsure {
+  border-radius: 9999px !important;
+  padding: 0.48rem 1.25rem;
 }
 
 
@@ -494,9 +500,10 @@ const SLIDE11_CSS = `
     margin: 0 auto !important;
   }
 
-  .s11-heading {
-    font-size: 16.5px !important;
-    line-height: 1.35 !important;
+  #slide-content .s11-heading {
+    font-size: 24px !important;
+    line-height: 1.3 !important;
+    max-width: 100% !important;
     text-align: left !important;
   }
 
@@ -1179,9 +1186,8 @@ export function Slide11SymptomsScreen({
                 role="checkbox"
                 aria-checked={symptoms.includes("Unsure")}
                 onClick={(e) => toggleSymptom("Unsure", e)}
-                className={`s11-chip${symptoms.includes("Unsure") ? " s11-chip--checked" : ""}`}
+                className={`s11-chip s11-chip--unsure${symptoms.includes("Unsure") ? " s11-chip--checked" : ""}`}
               >
-                {renderSquareCheckbox(symptoms.includes("Unsure"))}
                 <span>{isSpanish ? "No estoy seguro/ No lo sé" : "Unsure/I don't know"}</span>
               </button>
             </div>
