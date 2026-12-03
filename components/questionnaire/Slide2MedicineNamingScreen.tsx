@@ -65,7 +65,7 @@ const mobileLayoutCSS = (scope: string) => `
     flex-shrink: 0 !important;
   }
   ${scope} .s2-heading {
-    font-size: 15px !important;
+    font-size: 20px !important;
     line-height: 1.35 !important;
     text-align: left !important;
   }
@@ -625,7 +625,7 @@ export function Slide2MedicineNamingScreen({
   return (
     <div
       ref={rootRef}
-      id="slide-content"
+      id=""
       role="region"
       aria-roledescription="slide"
       aria-labelledby="slide2-heading"
