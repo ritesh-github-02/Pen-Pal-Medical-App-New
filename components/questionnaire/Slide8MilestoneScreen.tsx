@@ -24,28 +24,28 @@ export interface Slide8MilestoneScreenProps {
 const STAGE_W = 760;
 const STAGE_H = 530;
 
-// Large smooth oval speech bubble on the left with curved lower-right tail
-// pointing toward Nurse Anna's raised hand (viewBox 0 0 448 284)
+// Large wider & taller oval speech bubble on the left with smooth curved lower-right tail
+// pointing toward Nurse Anna's raised hand (viewBox 0 0 472 312)
 const BUBBLE_PATH_DESKTOP =
-  "M 216 8 " +
-  "C 102 8, 10 54, 10 128 " +
-  "C 10 204, 96 258, 214 258 " +
-  "C 262 258, 302 248, 330 234 " +
-  "Q 386 276, 438 270 " +
-  "Q 400 238, 380 204 " +
-  "C 434 156, 432 78, 364 38 " +
-  "C 322 14, 270 8, 216 8 Z";
+  "M 228 8 " +
+  "C 104 8, 8 60, 8 142 " +
+  "C 8 224, 102 282, 226 282 " +
+  "C 276 282, 320 272, 350 256 " +
+  "Q 408 296, 464 290 " +
+  "Q 426 254, 404 214 " +
+  "C 454 166, 452 84, 382 40 " +
+  "C 338 14, 284 8, 228 8 Z";
 
-// Mobile portrait oval speech bubble with tail pointing down-right toward Nurse Anna
+// Mobile portrait taller/rounder oval speech bubble with smooth tail pointing down-right
 const BUBBLE_PATH_MOBILE =
   "M 180 8 " +
-  "C 65 8, 6 42, 6 106 " +
-  "C 6 170, 65 204, 180 204 " +
-  "C 205 204, 228 202, 248 198 " +
-  "Q 274 230, 296 242 " +
-  "Q 284 214, 278 188 " +
-  "C 332 170, 354 142, 354 106 " +
-  "C 354 42, 295 8, 180 8 Z";
+  "C 62 8, 6 46, 6 116 " +
+  "C 6 186, 62 224, 180 224 " +
+  "C 206 224, 230 221, 250 216 " +
+  "Q 278 250, 304 258 " +
+  "Q 290 230, 284 200 " +
+  "C 336 182, 354 152, 354 116 " +
+  "C 354 46, 298 8, 180 8 Z";
 
 // ============================================================================
 // Shared Mobile Layout CSS
@@ -80,7 +80,7 @@ const mobileLayoutCSS = (scope: string) => `
     top: auto !important;
     width: 100% !important;
     max-width: 360px !important;
-    aspect-ratio: 360 / 250 !important;
+    aspect-ratio: 360 / 266 !important;
     height: auto !important;
     margin: 0 auto !important;
     flex-shrink: 0 !important;
@@ -210,10 +210,10 @@ const SLIDE8_CSS = `
   /* ---- 1. Large Mint-Teal Speech Bubble on Left ---- */
   .s8-bubble {
     position: absolute;
-    left: 110px;
-    top: 40px;
-    width: 448px;
-    height: 284px;
+    left: 96px;
+    top: 38px;
+    width: 454px;
+    height: 296px;
     margin: 0;
     padding: 0;
     z-index: 6;
@@ -230,10 +230,10 @@ const SLIDE8_CSS = `
   }
   .s8-bubble-text-wrap {
     position: absolute;
-    top: 47%;
-    left: 47.5%;
+    top: 44.5%;
+    left: 46%;
     transform: translate(-50%, -50%);
-    width: 80%;
+    width: 78%;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -245,8 +245,8 @@ const SLIDE8_CSS = `
     margin: 0;
     padding: 0;
     width: 100%;
-    font-size: 16px !important;
-    line-height: 1.46;
+    font-size: 21px;
+    line-height: 1.42;
     font-weight: 500;
     color: #1d2423;
     text-align: center;
@@ -261,10 +261,10 @@ const SLIDE8_CSS = `
   /* ---- 2. Nurse Anna holding bottle on Right ---- */
   .s8-nurse {
     position: absolute;
-    left: 562px;
-    top: 157px;
-    width: 144px;
-    height: 279px;
+    left: 558px;
+    top: 138px;
+    width: 148px;
+    height: 288px;
     pointer-events: none;
     z-index: 5;
     display: flex;
@@ -601,7 +601,7 @@ export function Slide8MilestoneScreen({
           {/* Desktop SVG (Tail pointing lower-right toward Nurse Anna) */}
           <svg
             className="s8-bubble-desktop-svg"
-            viewBox="0 0 448 284"
+            viewBox="0 0 472 312"
             fill="none"
             aria-hidden="true"
             focusable="false"
@@ -628,7 +628,7 @@ export function Slide8MilestoneScreen({
           {/* Mobile SVG (Tail pointing down-right toward Nurse Anna below) */}
           <svg
             className="s8-bubble-mobile-svg"
-            viewBox="0 0 360 250"
+            viewBox="0 0 360 266"
             fill="none"
             aria-hidden="true"
             focusable="false"
@@ -672,7 +672,7 @@ export function Slide8MilestoneScreen({
         {/* 2. Nurse Anna on Right holding bottle */}
         <div className="s8-nurse" aria-hidden="true">
           <img
-            src="/images/Slide7New.png?v=3"
+            src="/images/Slide7anna.png?v=3"
             alt=""
             className="s8-nurse-img"
             draggable={false}
