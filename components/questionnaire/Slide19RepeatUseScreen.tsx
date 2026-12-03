@@ -433,16 +433,18 @@ const SLIDE19_CSS = `
     backdrop-filter: blur(2px);
   }
   .s19-modal-card {
-    background-color: #f7f4ec;
-    border: 1.5px solid #d8d2c2;
-    border-radius: 18px;
-    padding: 1.5rem 1.65rem 1.25rem 1.65rem;
-    max-width: 500px;
+    background-color: #fffef2;
+    border: 2px solid #142724;
+    border-radius: 24px;
+    padding: 2.25rem 2.5rem 1.75rem 2.5rem;
+    max-width: 760px;
+    max-height: 90dvh;
+    overflow-y: auto;
     width: 100%;
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 1.35rem;
     animation: s19FadeIn 0.18s ease-out;
   }
   @keyframes s19FadeIn {
@@ -450,7 +452,7 @@ const SLIDE19_CSS = `
     to { opacity: 1; transform: scale(1); }
   }
   .s19-modal-heading {
-    font-size: 1.12rem;
+    font-size: 1.5rem;
     font-weight: 700;
     line-height: 1.35;
     color: #142724;
@@ -461,22 +463,22 @@ const SLIDE19_CSS = `
   .s19-modal-options {
     display: flex;
     flex-direction: column;
-    gap: 0.65rem;
+    gap: 1rem;
     width: 100%;
   }
   .s19-modal-row {
     display: flex;
-    gap: 0.65rem;
+    gap: 1rem;
     width: 100%;
   }
   .s19-modal-btn {
-    min-height: 44px;
-    padding: 0.55rem 0.85rem;
-    border-radius: 8px;
+    min-height: 62px;
+    padding: 0.9rem 1.25rem;
+    border-radius: 10px;
     background-color: #ffffff;
-    border: 1.5px solid #236f7a;
+    border: 2px solid #236f7a;
     color: #142724;
-    font-size: 0.86rem;
+    font-size: 1.0625rem;
     font-weight: 700;
     line-height: 1.25;
     text-align: center;
@@ -504,6 +506,16 @@ const SLIDE19_CSS = `
 
   ${mobileLayoutCSS(".s19-root.is-mobile")}
   @media (max-width: 767px) {
+    .s19-modal-card {
+      padding: 1.5rem 1.25rem 1.25rem 1.25rem;
+      border-radius: 20px;
+      gap: 1rem;
+    }
+    .s19-modal-heading { font-size: 1.25rem; }
+    .s19-modal-options,
+    .s19-modal-row { gap: 0.75rem; }
+    .s19-modal-row { flex-direction: column; }
+    .s19-modal-btn { min-height: 52px; padding: 0.7rem 0.75rem; font-size: 0.95rem; }
     ${mobileLayoutCSS(".s19-root:not(.is-desktop)")}
   }
 `;
