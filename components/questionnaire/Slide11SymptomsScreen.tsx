@@ -46,7 +46,7 @@ const SLIDE11_CSS = `
   justify-content: flex-start;
   align-items: center;
   border-radius: 24px;
-  padding: 1.2rem 2rem 5.4rem 2rem;
+  padding: 2.2rem 1.5rem 5.4rem 6rem;
   overflow: hidden;
   gap: 0.75rem;
 }
@@ -87,9 +87,9 @@ const SLIDE11_CSS = `
   width: 100%;
   max-width: 100%;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  gap: 0;
+  gap: 1.15rem;
   padding: 0;
   margin: 0 auto;
 }
@@ -99,10 +99,10 @@ const SLIDE11_CSS = `
 .s11-card {
   flex: 1 1 auto;
   width: 100%;
-  max-width: 827px;
+  max-width: 676px;
   background-color: #84aba0;
   border-radius: 20px;
-  padding: 2.5rem 2.25rem;
+  padding: 1.25rem 1.35rem;
   box-shadow: 0 4px 14px -3px rgba(20, 60, 55, 0.18);
   display: flex;
   flex-direction: column;
@@ -278,6 +278,7 @@ const SLIDE11_CSS = `
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  margin-bottom: -22px;
 }
 
 
@@ -1188,14 +1189,14 @@ export function Slide11SymptomsScreen({
 
 
           <div className="s11-right">
-            {/* <div className="s11-nurse">
+            <div className="s11-nurse">
               <NurseAnna
                 size="md"
                 imgClassName="s11-nurse-img"
                 isDecorative={true}
                 locale={isSpanish ? "es" : "en"}
               />
-            </div> */}
+            </div>
           </div>
         </div>
 
