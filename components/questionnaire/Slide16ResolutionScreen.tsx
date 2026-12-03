@@ -893,7 +893,7 @@ export function Slide16ResolutionScreen({
         {/* 3. Nurse Anna (Right, Hands Clasped) */}
         <div className="s16-nurse" aria-hidden="true">
           <img
-            src="/images/nurse-anna-s15.png?v=6"
+            src="/images/slide15annanew.png?v=6"
             alt=""
             draggable={false}
           />
