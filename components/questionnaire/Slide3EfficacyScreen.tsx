@@ -261,9 +261,9 @@ const SLIDE3_CSS = `
   /* ---- 1. Top Statement Text ---- */
   .s3-left-col {     
     position: absolute;
-    left: 93px;
-    top: 44px;
-    width: 576px;
+    left: 92px;
+    top: 29px;
+    width: 535px;
     margin: 0;
     padding: 0;
     z-index: 5;
@@ -273,7 +273,7 @@ const SLIDE3_CSS = `
     padding: 0;
     font-size: 21px;
     line-height: 1.36;
-    font-weight: 500;
+    font-weight: 400;
     letter-spacing: -0.01em;
     color: #1d2423;
     outline: none;
@@ -325,9 +325,9 @@ const SLIDE3_CSS = `
   .s3-nurse {
     position: absolute;
     left: 564px;
-    top: 218px;
-    width: 113px;
-    height: 271px;
+    top: 158px;
+    width: 137px;
+    height: 299px;
     z-index: 10;
     pointer-events: none;
     display: flex;
@@ -728,7 +728,7 @@ export function Slide3EfficacyScreen({
         {/* 3. Nurse Anna */}
         <div className="s3-nurse" aria-hidden="true">
           <img
-            src="/images/Slide3New.png"
+            src="/images/Slide3anna.png"
             alt=""
             className="s3-nurse-img"
             draggable={false}
