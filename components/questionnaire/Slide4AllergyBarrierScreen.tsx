@@ -25,28 +25,28 @@ export interface Slide4AllergyBarrierScreenProps {
 const STAGE_W = 760;
 const STAGE_H = 530;
 
-// Large smooth oval speech bubble on the right with curved lower-left tail
-// pointing toward Nurse Anna's outstretched hands (viewBox 0 0 432 270)
+// Large taller/rounder oval speech bubble on the right with thick curved lower-left tail
+// pointing toward Nurse Anna's outstretched hands (viewBox 0 0 446 286)
 const BUBBLE_PATH_DESKTOP =
-  "M 226 8 " +
-  "C 336 8, 422 52, 422 122 " +
-  "C 422 194, 338 246, 226 246 " +
-  "C 180 246, 140 237, 114 223 " +
-  "Q 60 262, 10 256 " +
-  "Q 46 226, 66 194 " +
-  "C 14 148, 16 74, 82 36 " +
-  "C 122 14, 174 8, 226 8 Z";
+  "M 236 8 " +
+  "C 350 8, 438 56, 438 130 " +
+  "C 438 206, 352 260, 236 260 " +
+  "C 186 260, 146 250, 118 234 " +
+  "Q 64 274, 8 268 " +
+  "Q 44 236, 62 198 " +
+  "C 18 152, 20 76, 88 36 " +
+  "C 130 14, 182 8, 236 8 Z";
 
-// Mobile portrait oval speech bubble with tail pointing down-left toward Nurse Anna
+// Mobile portrait taller/rounder oval speech bubble with thicker tail pointing down-left
 const BUBBLE_PATH_MOBILE =
   "M 180 8 " +
-  "C 295 8, 354 44, 354 114 " +
-  "C 354 184, 295 220, 180 220 " +
-  "C 155 220, 132 218, 112 214 " +
-  "Q 86 246, 64 258 " +
-  "Q 76 230, 82 204 " +
-  "C 28 186, 6 156, 6 114 " +
-  "C 6 44, 65 8, 180 8 Z";
+  "C 298 8, 354 46, 354 120 " +
+  "C 354 194, 298 232, 180 232 " +
+  "C 155 232, 134 229, 114 224 " +
+  "Q 84 260, 56 270 " +
+  "Q 70 240, 74 210 " +
+  "C 24 192, 6 162, 6 120 " +
+  "C 6 46, 62 8, 180 8 Z";
 
 // ============================================================================
 // Shared Mobile Layout CSS
@@ -81,7 +81,7 @@ const mobileLayoutCSS = (scope: string) => `
     top: auto !important;
     width: 100% !important;
     max-width: 360px !important;
-    aspect-ratio: 360 / 266 !important;
+    aspect-ratio: 360 / 278 !important;
     height: auto !important;
     margin: 0 auto !important;
     flex-shrink: 0 !important;
@@ -100,19 +100,19 @@ const mobileLayoutCSS = (scope: string) => `
   ${scope} .s4-bubble-text-wrap {
     top: 43% !important;
     left: 50% !important;
-    width: 80% !important;
+    width: 76% !important;
   }
   ${scope} .s4-bubble-text {
-    font-size: clamp(15px, 4.2vw, 17.5px) !important;
-    line-height: 1.42 !important;
+    font-size: clamp(16.5px, 4.7vw, 19px) !important;
+    line-height: 1.4 !important;
   }
   ${scope} .s4-nurse {
     order: 2 !important;
     position: relative !important;
     left: auto !important;
     top: auto !important;
-    width: 112px !important;
-    height: 222px !important;
+    width: 124px !important;
+    height: 246px !important;
     margin: -18px auto 0 12% !important;
     flex-shrink: 0 !important;
   }
@@ -211,10 +211,10 @@ const SLIDE4_CSS = `
   /* ---- 1. Nurse Anna standing on Left gesturing toward bubble ---- */
   .s4-nurse {
     position: absolute;
-    left: 51px;
-    top: 172px;
-    width: 140px;
-    height: 284px;
+    left: 54px;
+    top: 148px;
+    width: 158px;
+    height: 320px;
     pointer-events: none;
     z-index: 5;
     display: flex;
@@ -234,10 +234,10 @@ const SLIDE4_CSS = `
   /* ---- 2. Large Mint-Teal Speech Bubble on Right ---- */
   .s4-bubble {
     position: absolute;
-    left: 250px;
-    top: 56px;
-    width: 432px;
-    height: 270px;
+    left: 240px;
+    top: 52px;
+    width: 446px;
+    height: 286px;
     margin: 0;
     padding: 0;
     z-index: 6;
@@ -254,10 +254,10 @@ const SLIDE4_CSS = `
   }
   .s4-bubble-text-wrap {
     position: absolute;
-    top: 47.5%;
-    left: 53.5%;
+    top: 45.5%;
+    left: 54%;
     transform: translate(-50%, -50%);
-    width: 78%;
+    width: 72%;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -269,8 +269,8 @@ const SLIDE4_CSS = `
     margin: 0;
     padding: 0;
     width: 100%;
-    font-size: 20.5px;
-    line-height: 1.46;
+    font-size: 23px;
+    line-height: 1.42;
     font-weight: 500;
     color: #1d2423;
     text-align: center;
@@ -616,7 +616,7 @@ export function Slide4AllergyBarrierScreen({
           {/* Desktop SVG (Tail pointing lower-left toward Nurse Anna) */}
           <svg
             className="s4-bubble-desktop-svg"
-            viewBox="0 0 432 270"
+            viewBox="0 0 446 286"
             fill="none"
             aria-hidden="true"
             focusable="false"
@@ -645,7 +645,7 @@ export function Slide4AllergyBarrierScreen({
           {/* Mobile SVG (Tail pointing down-left toward Nurse Anna below) */}
           <svg
             className="s4-bubble-mobile-svg"
-            viewBox="0 0 360 266"
+            viewBox="0 0 360 278"
             fill="none"
             aria-hidden="true"
             focusable="false"

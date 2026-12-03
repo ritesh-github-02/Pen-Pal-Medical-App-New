@@ -61,28 +61,28 @@ const mobileLayoutCSS = (scope: string) => `
     flex-shrink: 0 !important;
   }
   ${scope} .s5-badge-title {
-    font-size: 18px !important;
+    font-size: 20px !important;
   }
   ${scope} .s5-text-wrap {
     position: static !important;
     width: 100% !important;
-    max-width: 360px !important;
+    max-width: 340px !important;
     margin: 0 auto !important;
     padding: 0 4px !important;
     flex-shrink: 0 !important;
   }
   ${scope} .s5-heading {
-    font-size: 16.5px !important;
-    line-height: 1.46 !important;
+    font-size: 19px !important;
+    line-height: 1.48 !important;
     text-align: center !important;
   }
   ${scope} .s5-bold {
-    font-size: 22px !important;
+    font-size: 24px !important;
   }
   ${scope} .s5-nurse {
     position: static !important;
-    width: 140px !important;
-    height: 190px !important;
+    width: 152px !important;
+    height: 215px !important;
     margin: -6px auto !important;
     flex-shrink: 0 !important;
   }
@@ -180,13 +180,13 @@ const SLIDE5_CSS = `
   .s5-badge {
     position: absolute;
     left: 71px;
-    top: 50px;
-    min-width: 214px;
-    height: 58px;
+    top: 48px;
+    min-width: 224px;
+    height: 60px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0 24px;
+    padding: 0 28px;
     background-color: #feff9f;
     border: 2px solid #2b7a85;
     border-radius: 9999px;
@@ -196,7 +196,7 @@ const SLIDE5_CSS = `
   }
   .s5-badge-title {
     margin: 0;
-    font-size: 22px;
+    font-size: 24px;
     line-height: 1.2;
     font-weight: 700;
     letter-spacing: -0.01em;
@@ -208,8 +208,8 @@ const SLIDE5_CSS = `
   .s5-text-wrap {
     position: absolute;
     left: 76px;
-    top: 170px;
-    width: 409px;
+    top: 158px;
+    width: 382px;
     margin: 0;
     padding: 0;
     z-index: 5;
@@ -217,8 +217,8 @@ const SLIDE5_CSS = `
   .s5-heading {
     margin: 0;
     padding: 0;
-    font-size: 22.5px;
-    line-height: 1.48;
+    font-size: 23px;
+    line-height: 1.52;
     font-weight: 500;
     color: #1d2423;
     letter-spacing: -0.01em;
@@ -235,10 +235,10 @@ const SLIDE5_CSS = `
   /* ---- 3. Nurse Anna holding pink bottle — right side ---- */
   .s5-nurse {
     position: absolute;
-    left: 542px;
-    top: 102px;
-    width: 151px;
-    height: 315px;
+    left: 527px;
+    top: 86px;
+    width: 144px;
+    height: 332px;
     pointer-events: none;
     z-index: 5;
     display: flex;
@@ -615,7 +615,7 @@ export function Slide5PrevalenceScreen({
         {/* 3. Nurse Anna holding pink bottle */}
         <div className="s5-nurse" aria-hidden="true">
           <img
-            src="/images/Slide5anna.png?v=3"
+            src="/images/Slide5anna.png"
             alt=""
             className="s5-nurse-img"
             draggable={false}
