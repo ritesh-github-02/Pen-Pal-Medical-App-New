@@ -7,7 +7,7 @@ import { resolveMedicineToken } from "@/lib/token-engine";
 
 
 const STAGE_W = 896;
-const STAGE_H = 620;
+const STAGE_H = 610;
 
 
 /* ==========================================================
@@ -46,9 +46,9 @@ const SLIDE11_CSS = `
   justify-content: flex-start;
   align-items: center;
   border-radius: 24px;
-  padding: 2.2rem 1.5rem 5.4rem 6rem;
+  padding: 2.1rem 2.75rem 5rem 5rem;
   overflow: hidden;
-  gap: 0.75rem;
+  gap: 1.55rem;
 }
 
 
@@ -103,11 +103,11 @@ const SLIDE11_CSS = `
   max-width: 676px;
   background-color: #84aba0;
   border-radius: 20px;
-  padding: 1.25rem 1.35rem;
+  padding: 1rem 1.2rem;
   box-shadow: 0 4px 14px -3px rgba(20, 60, 55, 0.18);
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.55rem;
 }
 
 
@@ -117,7 +117,7 @@ const SLIDE11_CSS = `
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1.2rem 0.75rem;
+  gap: 1rem 0.6rem;
   width: 100%;
 }
 
@@ -131,10 +131,10 @@ const SLIDE11_CSS = `
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  padding: 0.44rem 0.72rem;
+  padding: 0.4rem 0.66rem;
   background-color: #ffffff;
   color: #142724;
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 600;
   border-radius: 5px;
   box-shadow: 0 1.5px 3.5px rgba(0, 0, 0, 0.12);
@@ -284,7 +284,7 @@ const SLIDE11_CSS = `
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  margin-bottom: -22px;
+  margin-bottom: -10px;
 }
 
 
