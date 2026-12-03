@@ -449,16 +449,18 @@ const SLIDE16_CSS = `
   }
   .s16-modal17-card,
   .s16-modal18-card {
-    background-color: #f7f4ec;
-    border: 1.5px solid #d8d2c2;
-    border-radius: 18px;
-    padding: 1.5rem 1.65rem 1.25rem 1.65rem;
-    max-width: 530px;
+    background-color: #fffef2;
+    border: 2px solid #142724;
+    border-radius: 24px;
+    padding: 2.25rem 2.5rem 1.75rem 2.5rem;
+    max-width: 760px;
+    max-height: 90dvh;
+    overflow-y: auto;
     width: 100%;
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 1.35rem;
     animation: s16FadeIn 0.18s ease-out;
   }
   @keyframes s16FadeIn {
@@ -466,7 +468,7 @@ const SLIDE16_CSS = `
     to { opacity: 1; transform: scale(1); }
   }
   .s16-modal-heading {
-    font-size: 1.12rem;
+    font-size: 1.5rem;
     font-weight: 700;
     line-height: 1.3;
     color: #142724;
@@ -477,18 +479,18 @@ const SLIDE16_CSS = `
   .s16-modal17-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 0.75rem;
+    gap: 1rem;
     width: 100%;
   }
   .s16-med-btn,
   .s16-route-btn {
-    min-height: 48px;
-    padding: 0.55rem 0.75rem;
-    border-radius: 8px;
+    min-height: 62px;
+    padding: 0.9rem 1.25rem;
+    border-radius: 10px;
     background-color: #ffffff;
-    border: 1.5px solid #236f7a;
+    border: 2px solid #236f7a;
     color: #142724;
-    font-size: 0.86rem;
+    font-size: 1.0625rem;
     font-weight: 700;
     line-height: 1.25;
     text-align: center;
@@ -521,10 +523,10 @@ const SLIDE16_CSS = `
   }
   .s16-more-questions-btn {
     background-color: #f9fa9a;
-    border: 1.5px solid #2b7a85;
+    border: 1.6px solid #2b7a85;
     border-radius: 9999px;
-    padding: 0.5rem 1.25rem;
-    font-size: 0.9rem;
+    padding: 0.65rem 1.6rem;
+    font-size: 1rem;
     font-weight: 700;
     color: #142724;
     cursor: pointer;
@@ -536,15 +538,26 @@ const SLIDE16_CSS = `
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.7rem;
+    gap: 1rem;
     width: 100%;
   }
   .s16-route-btn {
-    flex: 1 1 100px;
+    flex: 1 1 130px;
   }
 
   ${mobileLayoutCSS(".s16-root.is-mobile")}
   @media (max-width: 767px) {
+    .s16-modal17-card,
+    .s16-modal18-card {
+      padding: 1.5rem 1.25rem 1.25rem 1.25rem;
+      border-radius: 20px;
+      gap: 1rem;
+    }
+    .s16-modal-heading { font-size: 1.25rem; }
+    .s16-modal17-grid,
+    .s16-modal18-row { gap: 0.75rem; }
+    .s16-med-btn,
+    .s16-route-btn { min-height: 52px; padding: 0.7rem 0.75rem; font-size: 0.95rem; }
     ${mobileLayoutCSS(".s16-root:not(.is-desktop)")}
   }
 `;
