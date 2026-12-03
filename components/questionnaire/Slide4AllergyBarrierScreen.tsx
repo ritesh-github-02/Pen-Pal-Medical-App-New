@@ -600,7 +600,7 @@ export function Slide4AllergyBarrierScreen({
         {/* 1. Nurse Anna standing on Left gesturing toward bubble */}
         <div className="s4-nurse" aria-hidden="true">
           <img
-            src="/images/Slide4nurseanna.png?v=3"
+            src="/images/nurse-anna-s4.png?v=3"
             alt=""
             className="s4-nurse-img"
             draggable={false}

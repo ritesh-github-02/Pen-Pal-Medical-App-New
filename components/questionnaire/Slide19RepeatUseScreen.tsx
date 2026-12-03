@@ -315,10 +315,10 @@ const SLIDE19_CSS = `
   /* ---- 3. Nurse Anna (Right, Pointing Left) ---- */
   .s19-nurse {
     position: absolute;
-    left: 612px;
-    top: 231px;
-    width: 93px;
-    height: 252px;
+    left: 551px;
+    top: 153px;
+    width: 161px;
+    height: 273px;
     z-index: 6;
     user-select: none;
     pointer-events: none;
@@ -773,7 +773,7 @@ export function Slide19RepeatUseScreen({
         {/* 3. Nurse Anna (Right, Pointing Left) */}
         <div className="s19-nurse" aria-hidden="true">
           <img
-            src="/images/Slide15nurseanna.png?v=6"
+            src="/images/nurse-anna-s16.png?v=6"
             alt=""
             draggable={false}
           />

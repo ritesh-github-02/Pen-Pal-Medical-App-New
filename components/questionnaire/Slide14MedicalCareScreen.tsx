@@ -265,10 +265,10 @@ const SLIDE14_CSS = `
   /* ---- 3. Nurse Anna (hand on heart pose) on Right ---- */
   .s14-nurse {
     position: absolute;
-    left: 576px;
-    top: 134px;
-    width: 169px;
-    height: 271px;
+    left: 551px;
+    top: 120px;
+    width: 176px;
+    height: 285px;
     pointer-events: none;
     z-index: 6;
     display: flex;

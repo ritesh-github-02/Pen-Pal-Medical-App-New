@@ -235,10 +235,10 @@ const SLIDE5_CSS = `
   /* ---- 3. Nurse Anna holding pink bottle — right side ---- */
   .s5-nurse {
     position: absolute;
-    left: 546px;
-    top: 104px;
-    width: 127px;
-    height: 309px;
+    left: 542px;
+    top: 102px;
+    width: 151px;
+    height: 315px;
     pointer-events: none;
     z-index: 5;
     display: flex;
@@ -615,7 +615,7 @@ export function Slide5PrevalenceScreen({
         {/* 3. Nurse Anna holding pink bottle */}
         <div className="s5-nurse" aria-hidden="true">
           <img
-            src="/images/nurse-anna-holding-bottle-hd.png?v=3"
+            src="/images/Slide5anna.png?v=3"
             alt=""
             className="s5-nurse-img"
             draggable={false}
