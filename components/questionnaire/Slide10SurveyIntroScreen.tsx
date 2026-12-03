@@ -23,17 +23,17 @@ export interface Slide10SurveyIntroScreenProps {
 const STAGE_W = 760;
 const STAGE_H = 530;
 
-// Wide smooth oval speech bubble on the right with curved lower-left tail
-// pointing toward Nurse Anna's outstretched hand (viewBox 0 0 468 250)
+// Wide smooth oval speech bubble on the right with crisp lower-left tail
+// pointing directly at Nurse Anna's outstretched hand (viewBox 0 0 492 256)
 const BUBBLE_PATH_DESKTOP =
-  "M 248 8 " +
-  "C 368 8, 458 48, 458 114 " +
-  "C 458 182, 368 232, 246 232 " +
-  "C 194 232, 146 223, 114 209 " +
-  "Q 60 246, 10 240 " +
-  "Q 46 212, 68 182 " +
-  "C 18 142, 20 72, 92 36 " +
-  "C 136 14, 192 8, 248 8 Z";
+  "M 286 10 " +
+  "C 408 10, 484 54, 484 118 " +
+  "C 484 186, 402 232, 278 232 " +
+  "C 226 232, 178 223, 146 208 " +
+  "Q 92 244, 38 236 " +
+  "Q 74 210, 96 178 " +
+  "C 40 138, 44 68, 120 34 " +
+  "C 168 14, 226 10, 286 10 Z";
 
 // Mobile portrait oval speech bubble with tail pointing down-left toward Nurse Anna
 const BUBBLE_PATH_MOBILE =
@@ -237,10 +237,10 @@ const SLIDE10_SURVEY_INTRO_CSS = `
   /* ---- 2. Large Mint-Teal Speech Bubble on Right ---- */
   .s10b-bubble {
     position: absolute;
-    left: 214px;
-    top: 68px;
-    width: 468px;
-    height: 250px;
+    left: 171px;
+    top: 65px;
+    width: 492px;
+    height: 256px;
     margin: 0;
     padding: 0;
     z-index: 6;
@@ -257,10 +257,10 @@ const SLIDE10_SURVEY_INTRO_CSS = `
   }
   .s10b-bubble-text-wrap {
     position: absolute;
-    top: 48.5%;
-    left: 63.5%;
+    top: 47%;
+    left: 59%;
     transform: translate(-50%, -50%);
-    width: 72%;
+    width: 68%;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -271,7 +271,7 @@ const SLIDE10_SURVEY_INTRO_CSS = `
     margin: 0;
     padding: 0;
     width: 100%;
-    font-size: 20.5px;
+    font-size: 19px;
     line-height: 1.5;
     font-weight: 500;
     color: #1d2423;
@@ -597,7 +597,7 @@ export function Slide10SurveyIntroScreen({
         {/* 1. Nurse Anna on Left gesturing right toward bubble */}
         <div className="s10b-nurse" aria-hidden="true">
           <img
-            src="/images/Slide10nurseanna.png?v=3"
+            src="/images/Slide8New.png?v=3"
             alt=""
             className="s10b-nurse-img"
             draggable={false}
@@ -613,17 +613,17 @@ export function Slide10SurveyIntroScreen({
           {/* Desktop SVG (Tail pointing lower-left toward Nurse Anna) */}
           <svg
             className="s10b-bubble-desktop-svg"
-            viewBox="0 0 468 250"
+            viewBox="0 0 492 256"
             fill="none"
             aria-hidden="true"
             focusable="false"
           >
             <path
               d={BUBBLE_PATH_DESKTOP}
-              transform="translate(2.5, 2.5)"
+              transform="translate(1.5, 2.8)"
               fill="#193432"
               stroke="#193432"
-              strokeWidth="2.4"
+              strokeWidth="1.6"
               strokeLinejoin="round"
               strokeLinecap="round"
             />
@@ -631,7 +631,7 @@ export function Slide10SurveyIntroScreen({
               d={BUBBLE_PATH_DESKTOP}
               fill="#ddf3f1"
               stroke="#76aca5"
-              strokeWidth="3.2"
+              strokeWidth="2.4"
               strokeLinejoin="round"
               strokeLinecap="round"
             />
