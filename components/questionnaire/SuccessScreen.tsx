@@ -39,12 +39,12 @@ export function SuccessScreen({ locale, onSwitchLanguage, onClose }: SuccessScre
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 font-sans bg-[#f4f8e8] relative">
+    <div className="min-h-dvh w-full flex flex-col items-center justify-center p-4 sm:p-6 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] gap-4 font-sans bg-[#f4f8e8] relative overflow-x-hidden">
       {/* Language Switcher in Top-Right Corner */}
       {onSwitchLanguage && (
         <aside 
           aria-label={isSpanish ? "Seleccionar idioma" : "Language selection"}
-          className="absolute top-6 right-6 z-20"
+          className="w-full max-w-md flex justify-end sm:w-auto sm:max-w-none sm:absolute sm:top-6 sm:right-6 z-20 shrink-0"
         >
           <div 
             className="flex items-center gap-1 bg-white/90 border border-slate-200/90 shadow-2xs rounded-full p-1 font-sans"
@@ -83,7 +83,7 @@ export function SuccessScreen({ locale, onSwitchLanguage, onClose }: SuccessScre
       {/* Main Success Card wrapped in semantic <main> */}
       <main 
         id="main-content" 
-        className="max-w-md w-full bg-white border border-slate-200/90 p-8 sm:p-10 text-center shadow-lg rounded-3xl space-y-5 animate-in fade-in duration-150"
+        className="max-w-md w-full my-auto bg-white border border-slate-200/90 p-6 sm:p-10 text-center shadow-lg rounded-3xl space-y-5 animate-in fade-in duration-150"
       >
         {/* Emerald Checkmark Badge */}
         <div 
