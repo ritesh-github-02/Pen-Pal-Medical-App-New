@@ -569,9 +569,9 @@ const SLIDE11_CSS = `
     padding: 8px 10px !important;
   }
 
+  .s11-right,
   .s11-nurse {
-    width: 80px !important;
-    margin: 0 auto !important;
+    display: none !important;
   }
 
   .s11-bottom-bar {
@@ -1381,14 +1381,14 @@ export function Slide11SymptomsScreen({
           aria-modal="true"
           aria-labelledby="rash-modal-heading"
           aria-describedby="rash-modal-desc"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-center justify-center pt-16 pb-4 px-4 sm:p-4 bg-black/45 backdrop-blur-[2px]"
           onClick={() => {
             setRashModalOpen(false);
             modalTriggerRef.current?.focus();
           }}
         >
           <div
-            className="relative bg-[#fffef2] rounded-[22px] sm:rounded-[28px] p-7 sm:p-10 md:p-12 max-w-[760px] max-h-[90dvh] overflow-y-auto w-full shadow-2xl border-[2px] border-[#142724] flex flex-col gap-5 sm:gap-6 animate-in fade-in zoom-in-95 duration-200"
+            className="relative bg-[#fffef2] rounded-[22px] sm:rounded-[28px] p-7 sm:p-10 md:p-12 max-w-[760px] max-h-[calc(100dvh-5.5rem)] sm:max-h-[90dvh] overflow-y-auto w-full shadow-2xl border-[2px] border-[#142724] flex flex-col gap-5 sm:gap-6 animate-in fade-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -1506,14 +1506,14 @@ export function Slide11SymptomsScreen({
           aria-modal="true"
           aria-labelledby="swelling-modal-heading"
           aria-describedby="swelling-modal-desc"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-center justify-center pt-16 pb-4 px-4 sm:p-4 bg-black/50 backdrop-blur-[2px]"
           onClick={() => {
             setSwellingModalOpen(false);
             swellingTriggerRef.current?.focus();
           }}
         >
           <div
-            className="relative bg-[#fffef2] rounded-[22px] sm:rounded-[28px] p-7 sm:p-10 md:p-12 max-w-[760px] max-h-[90dvh] overflow-y-auto w-full shadow-2xl border-[2px] border-[#142724] flex flex-col gap-5 sm:gap-6 animate-in fade-in zoom-in-95 duration-200"
+            className="relative bg-[#fffef2] rounded-[22px] sm:rounded-[28px] p-7 sm:p-10 md:p-12 max-w-[760px] max-h-[calc(100dvh-5.5rem)] sm:max-h-[90dvh] overflow-y-auto w-full shadow-2xl border-[2px] border-[#142724] flex flex-col gap-5 sm:gap-6 animate-in fade-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             <button

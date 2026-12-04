@@ -433,6 +433,7 @@ const SLIDE19_CSS = `
     backdrop-filter: blur(2px);
   }
   .s19-modal-card {
+    position: relative;
     background-color: #fffef2;
     border: 2px solid #142724;
     border-radius: 24px;
@@ -447,6 +448,28 @@ const SLIDE19_CSS = `
     gap: 1.35rem;
     animation: s19FadeIn 0.18s ease-out;
   }
+  .s19-modal-close-x {
+    position: absolute;
+    top: 1rem;
+    right: 1.25rem;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: none;
+    background: transparent;
+    color: rgba(20, 39, 36, 0.7);
+    font-size: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .s19-modal-close-x:hover {
+    background-color: rgba(0, 0, 0, 0.06);
+    color: #142724;
+  }
   @keyframes s19FadeIn {
     from { opacity: 0; transform: scale(0.96); }
     to { opacity: 1; transform: scale(1); }
@@ -457,9 +480,27 @@ const SLIDE19_CSS = `
     line-height: 1.35;
     color: #142724;
     margin: 0;
+    padding: 0 2rem;
     text-align: center;
     outline: none;
   }
+  .s19-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 0.25rem;
+  }
+  .s19-done-btn {
+    background-color: #f9fa9a;
+    border: 1.6px solid #2b7a85;
+    border-radius: 9999px;
+    padding: 0.65rem 1.6rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #142724;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+  .s19-done-btn:hover { background-color: #f5f77a; }
   .s19-modal-options {
     display: flex;
     flex-direction: column;
@@ -911,6 +952,14 @@ export function Slide19RepeatUseScreen({
           }}
         >
           <div className="s19-modal-card">
+            <button
+              type="button"
+              onClick={() => setModalOpen(false)}
+              className="s19-modal-close-x"
+              aria-label={isSpanish ? "Cerrar" : "Close"}
+            >
+              ✕
+            </button>
             <h2
               id="modal-20-heading"
               ref={modalHeadingRef}
@@ -961,6 +1010,16 @@ export function Slide19RepeatUseScreen({
                   );
                 })}
               </div>
+            </div>
+
+            <div className="s19-modal-footer">
+              <button
+                type="button"
+                onClick={() => setModalOpen(false)}
+                className="s19-done-btn"
+              >
+                {isSpanish ? "Listo" : "Done"}
+              </button>
             </div>
           </div>
         </div>

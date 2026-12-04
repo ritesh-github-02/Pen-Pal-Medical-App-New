@@ -202,8 +202,8 @@ const mobileLayoutCSS = (scope: string) => `
     flex-shrink: 0 !important;
   }
   ${scope} .s17b-audio-controls { position: static !important; right: auto !important; bottom: auto !important; order: 1 !important; margin: 0 auto !important; }
-  ${scope} .s17b-nav-center { position: static !important; left: auto !important; bottom: auto !important; order: 2 !important; transform: none !important; width: 100% !important; gap: 14px !important; justify-content: space-between !important; }
-  ${scope} .s17b-btn-nav { flex: 1 1 0% !important; height: 44px !important; min-height: 44px !important; font-size: 16px !important; }
+  ${scope} .s17b-nav-center { position: static !important; left: auto !important; bottom: auto !important; order: 2 !important; transform: none !important; width: 100% !important; gap: 12px !important; justify-content: center !important; flex-wrap: wrap !important; }
+  ${scope} .s17b-btn-nav { flex: 0 1 auto !important; height: 44px !important; min-height: 44px !important; padding: 0 18px !important; white-space: nowrap !important; }
   ${scope} .s17b-captions-panel { position: static !important; left: auto !important; right: auto !important; bottom: auto !important; width: 100% !important; max-width: 360px !important; margin: 0 auto !important; }
 `;
 
@@ -455,6 +455,7 @@ const SLIDE17B_CSS = `
     font-family: inherit;
     font-size: 15px;
     font-weight: 500;
+    white-space: nowrap;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -638,6 +639,11 @@ export function Slide17bLikelihoodScreen({
     stopAudio();
     if (onNext) onNext(localSelected);
     else navProps?.onNext(localSelected);
+    if (typeof window !== "undefined") {
+      try {
+        window.close();
+      } catch {}
+    }
   };
 
   const handleBack = () => {
@@ -813,9 +819,9 @@ export function Slide17bLikelihoodScreen({
               onClick={handleBack}
               disabled={isLoading}
               className="s17b-btn-nav s17b-btn-back"
-              aria-label={isSpanish ? "Atrás" : "Back"}
+              aria-label={isSpanish ? "Revisar respuestas" : "Review Responses"}
             >
-              {isSpanish ? "Atrás" : "Back"}
+              {isSpanish ? "Revisar respuestas" : "Review Responses"}
             </button>
             <button
               type="button"
@@ -823,9 +829,9 @@ export function Slide17bLikelihoodScreen({
               disabled={!isNextEnabled}
               aria-disabled={!isNextEnabled}
               className="s17b-btn-nav s17b-btn-next"
-              aria-label={isSpanish ? "Siguiente" : "Next"}
+              aria-label={isSpanish ? "Cerrar" : "Close"}
             >
-              {isSpanish ? "Siguiente" : "Next"}
+              {isSpanish ? "Cerrar" : "Close"}
             </button>
           </div>
 

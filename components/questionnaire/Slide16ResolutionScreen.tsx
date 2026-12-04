@@ -449,6 +449,7 @@ const SLIDE16_CSS = `
   }
   .s16-modal17-card,
   .s16-modal18-card {
+    position: relative;
     background-color: #fffef2;
     border: 2px solid #142724;
     border-radius: 24px;
@@ -463,6 +464,28 @@ const SLIDE16_CSS = `
     gap: 1.35rem;
     animation: s16FadeIn 0.18s ease-out;
   }
+  .s16-modal-close-x {
+    position: absolute;
+    top: 1rem;
+    right: 1.25rem;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: none;
+    background: transparent;
+    color: rgba(20, 39, 36, 0.7);
+    font-size: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .s16-modal-close-x:hover {
+    background-color: rgba(0, 0, 0, 0.06);
+    color: #142724;
+  }
   @keyframes s16FadeIn {
     from { opacity: 0; transform: scale(0.96); }
     to { opacity: 1; transform: scale(1); }
@@ -473,6 +496,7 @@ const SLIDE16_CSS = `
     line-height: 1.3;
     color: #142724;
     margin: 0;
+    padding: 0 2rem;
     text-align: center;
     outline: none;
   }
@@ -501,8 +525,26 @@ const SLIDE16_CSS = `
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 0.65rem;
     white-space: pre-line;
     font-family: inherit;
+  }
+  .s16-checkbox-square {
+    width: 18px;
+    height: 18px;
+    border-radius: 3px;
+    border: 1.8px solid #236f7a;
+    background-color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .s16-med-btn--selected .s16-checkbox-square {
+    background-color: #1c5249;
+    border-color: #142724;
+    color: #ffffff;
   }
   .s16-med-btn:hover,
   .s16-route-btn:hover {
@@ -519,9 +561,13 @@ const SLIDE16_CSS = `
   .s16-modal17-footer {
     display: flex;
     justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
     margin-top: 0.25rem;
   }
-  .s16-more-questions-btn {
+  .s16-more-questions-btn,
+  .s16-done-btn {
     background-color: #f9fa9a;
     border: 1.6px solid #2b7a85;
     border-radius: 9999px;
@@ -532,7 +578,11 @@ const SLIDE16_CSS = `
     cursor: pointer;
     transition: background-color 0.15s ease;
   }
-  .s16-more-questions-btn:hover { background-color: #f5f77a; }
+  .s16-more-questions-btn {
+    background-color: #c6dce0;
+  }
+  .s16-more-questions-btn:hover { background-color: #b4d1d6; }
+  .s16-done-btn:hover { background-color: #f5f77a; }
 
   .s16-modal18-row {
     display: flex;
@@ -1033,6 +1083,17 @@ export function Slide16ResolutionScreen({
           }}
         >
           <div className="s16-modal17-card" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              onClick={() => {
+                if (handleMedicines) handleMedicines(activeMeds);
+                setModal17Open(false);
+              }}
+              className="s16-modal-close-x"
+              aria-label={isSpanish ? "Cerrar" : "Close"}
+            >
+              ✕
+            </button>
             <h2
               id="modal-17-heading"
               ref={modal17HeadingRef}
@@ -1058,7 +1119,14 @@ export function Slide16ResolutionScreen({
                     onClick={() => toggleMed(opt.value)}
                     className={`s16-med-btn${isChecked ? " s16-med-btn--selected" : ""}`}
                   >
-                    {label}
+                    <span className="s16-checkbox-square" aria-hidden="true">
+                      {isChecked && (
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
+                          <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                      )}
+                    </span>
+                    <span>{label}</span>
                   </button>
                 );
               })}
@@ -1074,6 +1142,16 @@ export function Slide16ResolutionScreen({
                 className="s16-more-questions-btn"
               >
                 <span>{isSpanish ? "Más preguntas >>" : "More Questions >>"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  if (handleMedicines) handleMedicines(activeMeds);
+                  setModal17Open(false);
+                }}
+                className="s16-done-btn"
+              >
+                {isSpanish ? "Listo" : "Done"}
               </button>
             </div>
           </div>
@@ -1093,6 +1171,17 @@ export function Slide16ResolutionScreen({
           }}
         >
           <div className="s16-modal18-card" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              onClick={() => {
+                if (activeRoute && handleRoute) handleRoute(activeRoute);
+                setModal18Open(false);
+              }}
+              className="s16-modal-close-x"
+              aria-label={isSpanish ? "Cerrar" : "Close"}
+            >
+              ✕
+            </button>
             <h2
               id="modal-18-heading"
               ref={modal18HeadingRef}
@@ -1122,6 +1211,19 @@ export function Slide16ResolutionScreen({
                   </button>
                 );
               })}
+            </div>
+
+            <div className="s16-modal17-footer">
+              <button
+                type="button"
+                onClick={() => {
+                  if (activeRoute && handleRoute) handleRoute(activeRoute);
+                  setModal18Open(false);
+                }}
+                className="s16-done-btn"
+              >
+                {isSpanish ? "Listo" : "Done"}
+              </button>
             </div>
           </div>
         </div>

@@ -1246,7 +1246,7 @@ export default function PenpalIntervention() {
                       onNext={(explicitAnswer?: string) =>
                         handleNext(explicitAnswer || answers["slide17b_likelihood"] || answers["likelihood"])
                       }
-                      onBack={handleBack}
+                      onBack={() => handleEditStepFromSummary("screen7_summary")}
                       loading={loading}
                       audioSrc={locale === "es" ? currentStep.audioEs : currentStep.audioEn}
                       stepId={currentStep.id}

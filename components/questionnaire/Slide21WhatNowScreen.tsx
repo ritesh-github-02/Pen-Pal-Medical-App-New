@@ -57,7 +57,7 @@ const mobileLayoutCSS = (scope: string) => `
     align-items: center !important;
     justify-content: space-between !important;
     padding: 14px 16px calc(10px + env(safe-area-inset-bottom, 0px)) 16px !important;
-    gap: 12px !important;
+    gap: 16px !important;
     box-sizing: border-box !important;
     overflow: visible !important;
     background-color: transparent !important;
@@ -77,6 +77,11 @@ const mobileLayoutCSS = (scope: string) => `
     width: 100% !important;
     max-width: 360px !important;
     margin: 0 auto !important;
+    gap: 12px !important;
+  }
+  ${scope} .s21-bullets {
+    gap: 12px !important;
+    margin-top: 2px !important;
   }
   ${scope} .s21-heading{
   font-size: 18px !important;
@@ -176,17 +181,17 @@ const SLIDE21_CSS = `
   .s21-copy-block {
     position: absolute;
     left: 72px;
-    top: 118px;
+    top: 108px;
     width: 616px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 14px;
     z-index: 5;
   }
   .s21-heading,
   .s21-bullet {
     font-size: 19.5px;
-    line-height: 1.38;
+    line-height: 1.42;
     font-weight: 500;
     color: #1d2423;
     letter-spacing: -0.01em;
@@ -201,7 +206,7 @@ const SLIDE21_CSS = `
     list-style: disc;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 14px;
   }
   .s21-bullet::marker {
     color: #1d2423;
@@ -211,9 +216,9 @@ const SLIDE21_CSS = `
   .s21-figure {
     position: absolute;
     left: 192px;
-    top: 270px;
+    top: 288px;
     width: 376px;
-    height: 186px;
+    height: 176px;
     margin: 0;
     z-index: 5;
     user-select: none;
