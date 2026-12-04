@@ -639,11 +639,6 @@ export function Slide17bLikelihoodScreen({
     stopAudio();
     if (onNext) onNext(localSelected);
     else navProps?.onNext(localSelected);
-    if (typeof window !== "undefined") {
-      try {
-        window.close();
-      } catch {}
-    }
   };
 
   const handleBack = () => {
@@ -829,9 +824,9 @@ export function Slide17bLikelihoodScreen({
               disabled={!isNextEnabled}
               aria-disabled={!isNextEnabled}
               className="s17b-btn-nav s17b-btn-next"
-              aria-label={isSpanish ? "Cerrar" : "Close"}
+              aria-label={isSpanish ? "Finalizar Encuesta" : "Finish Survey"}
             >
-              {isSpanish ? "Cerrar" : "Close"}
+              {isSpanish ? "Finalizar Encuesta" : "Finish Survey"}
             </button>
           </div>
 

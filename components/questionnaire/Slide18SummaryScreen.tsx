@@ -514,8 +514,8 @@ const SLIDE18_CSS = `
       display: flex !important;
       flex-direction: row !important;
       justify-content: space-between !important;
-      align-items: flex-start !important;
-      gap: 24px !important;
+      align-items: flex-end !important;
+      gap: 20px !important;
       border-bottom: 2px solid #142724 !important;
       padding-bottom: 8px !important;
       margin-bottom: 14px !important;
@@ -566,7 +566,7 @@ const SLIDE18_CSS = `
       gap: 3px !important;
       flex: 0 0 auto !important;
       min-width: 0 !important;
-      max-width: 40% !important;
+      max-width: 44% !important;
     }
     .s18-print-doc-type {
       display: block !important;
@@ -678,7 +678,7 @@ const SLIDE18_CSS = `
     .s18-root.is-auto .s18-print-footer,
     .s18-root:not(.is-desktop) .s18-print-footer {
       display: flex !important;
-      justify-content: space-between !important;
+      justify-content: flex-start !important;
       align-items: center !important;
       width: 100% !important;
       max-width: 100% !important;
@@ -687,9 +687,9 @@ const SLIDE18_CSS = `
       margin-top: 12px !important;
       font-size: 8.5pt !important;
       color: #3b5a54 !important;
+      text-align: left !important;
     }
-    .s18-print-footer-text { margin: 0 !important; }
-    .s18-print-footer-tag { font-weight: 700 !important; color: #142724 !important; }
+    .s18-print-footer-text { margin: 0 !important; width: 100% !important; text-align: left !important; }
   }
 `;
 
@@ -919,13 +919,6 @@ export function Slide18SummaryScreen({
               <span className="s18-print-doc-type">
                 {isSpanish ? "Guía de Discusión Médica y Resumen" : "Doctor Discussion Guide & Summary"}
               </span>
-              <span className="s18-print-date">
-                {new Date().toLocaleDateString(isSpanish ? "es-US" : "en-US", {
-                  year: "numeric",
-                  month: "long",
-                  day: "numeric",
-                })}
-              </span>
             </div>
           </div>
 
@@ -1018,7 +1011,6 @@ export function Slide18SummaryScreen({
                 ? "Entregue esta hoja a su pediatra o médico para evaluar el historial de alergia a la penicilina."
                 : "Please bring this sheet to your child's pediatrician or doctor to discuss penicillin allergy evaluation."}
             </p>
-            <span className="s18-print-footer-tag">PEN-PAL Medical Study</span>
           </div>
 
           {/* Captions Drawer */}

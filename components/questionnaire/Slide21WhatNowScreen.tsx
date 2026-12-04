@@ -216,7 +216,7 @@ const SLIDE21_CSS = `
   .s21-figure {
     position: absolute;
     left: 192px;
-    top: 288px;
+    top: 256px;
     width: 376px;
     height: 176px;
     margin: 0;
