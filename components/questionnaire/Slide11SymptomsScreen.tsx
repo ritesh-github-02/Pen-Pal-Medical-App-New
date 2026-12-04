@@ -1374,7 +1374,7 @@ export function Slide11SymptomsScreen({
       </div>
 
 
-      {/* MODALS moved outside the scaled canvas so they cover the whole screen perfectly */}
+      {/* MODALS: Only closeable via X button, Done button, or Escape key */}
       {rashModalOpen && (
         <div
           role="dialog"
@@ -1382,14 +1382,9 @@ export function Slide11SymptomsScreen({
           aria-labelledby="rash-modal-heading"
           aria-describedby="rash-modal-desc"
           className="fixed inset-0 z-50 flex items-center justify-center pt-16 pb-4 px-4 sm:p-4 bg-black/45 backdrop-blur-[2px]"
-          onClick={() => {
-            setRashModalOpen(false);
-            modalTriggerRef.current?.focus();
-          }}
         >
           <div
             className="relative bg-[#fffef2] rounded-[22px] sm:rounded-[28px] p-7 sm:p-10 md:p-12 max-w-[760px] max-h-[calc(100dvh-5.5rem)] sm:max-h-[90dvh] overflow-y-auto w-full shadow-2xl border-[2px] border-[#142724] flex flex-col gap-5 sm:gap-6 animate-in fade-in zoom-in-95 duration-200"
-            onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
@@ -1423,10 +1418,13 @@ export function Slide11SymptomsScreen({
                   const checked = activeRashDetails.includes(opt);
                   return (
                     <button
+                      type="button"
                       key={opt}
                       ref={opt === "Hives" ? rashFirstBtnRef : null}
+                      role="checkbox"
+                      aria-checked={checked}
                       onClick={() => toggleRashDetail(opt)}
-                      className={`inline-flex items-center gap-2.5 px-6 py-3.5 rounded-md border-[2px] font-bold text-[17px] transition-all ${
+                      className={`inline-flex items-center gap-2.5 px-6 py-3.5 rounded-md border-[2px] font-bold text-[17px] transition-all cursor-pointer ${
                         checked
                           ? "bg-[#ffd41d] border-[#1c5249] shadow-inner"
                           : "bg-white border-[#236f7a] hover:bg-[#f3f8f6] shadow-sm hover:translate-y-[-1px]"
@@ -1443,9 +1441,12 @@ export function Slide11SymptomsScreen({
                   const checked = activeRashDetails.includes(opt);
                   return (
                     <button
+                      type="button"
                       key={opt}
+                      role="checkbox"
+                      aria-checked={checked}
                       onClick={() => toggleRashDetail(opt)}
-                      className={`inline-flex items-center gap-2.5 px-6 py-3.5 rounded-md border-[2px] font-bold text-[17px] transition-all ${
+                      className={`inline-flex items-center gap-2.5 px-6 py-3.5 rounded-md border-[2px] font-bold text-[17px] transition-all cursor-pointer ${
                         checked
                           ? "bg-[#ffd41d] border-[#1c5249] shadow-inner"
                           : "bg-white border-[#236f7a] hover:bg-[#f3f8f6] shadow-sm hover:translate-y-[-1px]"
@@ -1459,8 +1460,11 @@ export function Slide11SymptomsScreen({
              </div>
              <div className="flex flex-wrap gap-5 mt-2">
                <button
+                 type="button"
+                 role="checkbox"
+                 aria-checked={activeRashDetails.includes("Unsure")}
                  onClick={() => toggleRashDetail("Unsure")}
-                 className={`inline-flex items-center gap-2.5 px-7 py-3.5 rounded-md border-[2px] font-bold text-[17px] transition-all ${
+                 className={`inline-flex items-center gap-2.5 px-7 py-3.5 rounded-md border-[2px] font-bold text-[17px] transition-all cursor-pointer ${
                    activeRashDetails.includes("Unsure")
                      ? "bg-[#ffd41d] border-[#1c5249] shadow-inner"
                      : "bg-white border-[#236f7a] hover:bg-[#f3f8f6] shadow-sm hover:translate-y-[-1px]"
@@ -1507,14 +1511,9 @@ export function Slide11SymptomsScreen({
           aria-labelledby="swelling-modal-heading"
           aria-describedby="swelling-modal-desc"
           className="fixed inset-0 z-50 flex items-center justify-center pt-16 pb-4 px-4 sm:p-4 bg-black/50 backdrop-blur-[2px]"
-          onClick={() => {
-            setSwellingModalOpen(false);
-            swellingTriggerRef.current?.focus();
-          }}
         >
           <div
             className="relative bg-[#fffef2] rounded-[22px] sm:rounded-[28px] p-7 sm:p-10 md:p-12 max-w-[760px] max-h-[calc(100dvh-5.5rem)] sm:max-h-[90dvh] overflow-y-auto w-full shadow-2xl border-[2px] border-[#142724] flex flex-col gap-5 sm:gap-6 animate-in fade-in zoom-in-95 duration-200"
-            onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
@@ -1548,10 +1547,13 @@ export function Slide11SymptomsScreen({
                   const checked = activeSwellingDetails.includes(opt);
                   return (
                     <button
+                      type="button"
                       key={opt}
                       ref={opt === "Face swelling" ? swellingFirstBtnRef : null}
+                      role="checkbox"
+                      aria-checked={checked}
                       onClick={() => toggleSwellingDetail(opt)}
-                      className={`flex-1 min-w-[140px] inline-flex items-center justify-center gap-2.5 px-4 py-3 sm:px-5 sm:py-3.5 rounded-md border-[2px] font-bold text-sm sm:text-[15.5px] transition-all ${
+                      className={`flex-1 min-w-[140px] inline-flex items-center justify-center gap-2.5 px-4 py-3 sm:px-5 sm:py-3.5 rounded-md border-[2px] font-bold text-sm sm:text-[15.5px] transition-all cursor-pointer ${
                         checked
                           ? "bg-[#ffd41d] border-[#1c5249] shadow-inner"
                           : "bg-white border-[#236f7a] hover:bg-[#f3f8f6] shadow-sm hover:translate-y-[-1px]"
@@ -1568,9 +1570,12 @@ export function Slide11SymptomsScreen({
                   const checked = activeSwellingDetails.includes(opt);
                   return (
                     <button
+                      type="button"
                       key={opt}
+                      role="checkbox"
+                      aria-checked={checked}
                       onClick={() => toggleSwellingDetail(opt)}
-                      className={`flex-1 min-w-[140px] inline-flex items-center justify-center gap-2.5 px-4 py-3 sm:px-5 sm:py-3.5 rounded-md border-[2px] font-bold text-sm sm:text-[15.5px] transition-all ${
+                      className={`flex-1 min-w-[140px] inline-flex items-center justify-center gap-2.5 px-4 py-3 sm:px-5 sm:py-3.5 rounded-md border-[2px] font-bold text-sm sm:text-[15.5px] transition-all cursor-pointer ${
                         checked
                           ? "bg-[#ffd41d] border-[#1c5249] shadow-inner"
                           : "bg-white border-[#236f7a] hover:bg-[#f3f8f6] shadow-sm hover:translate-y-[-1px]"
@@ -1584,8 +1589,11 @@ export function Slide11SymptomsScreen({
              </div>
              <div className="flex flex-wrap gap-5">
                <button
+                 type="button"
+                 role="checkbox"
+                 aria-checked={activeSwellingDetails.includes("Unsure")}
                  onClick={() => toggleSwellingDetail("Unsure")}
-                 className={`inline-flex items-center gap-2.5 px-5 py-3 sm:px-6 sm:py-3.5 rounded-md border-[2px] font-bold text-sm sm:text-[15.5px] transition-all ${
+                 className={`inline-flex items-center gap-2.5 px-5 py-3 sm:px-6 sm:py-3.5 rounded-md border-[2px] font-bold text-sm sm:text-[15.5px] transition-all cursor-pointer ${
                    activeSwellingDetails.includes("Unsure")
                      ? "bg-[#ffd41d] border-[#1c5249] shadow-inner"
                      : "bg-white border-[#236f7a] hover:bg-[#f3f8f6] shadow-sm hover:translate-y-[-1px]"
@@ -1628,10 +1636,3 @@ export function Slide11SymptomsScreen({
 
 
 export default Slide11SymptomsScreen;
-
-
-
-
- 
-
-

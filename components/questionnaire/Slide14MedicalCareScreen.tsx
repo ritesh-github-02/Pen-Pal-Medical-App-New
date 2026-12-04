@@ -877,9 +877,6 @@ export function Slide14MedicalCareScreen({
           aria-modal="true"
           aria-labelledby="modal-15-heading"
           className="s14-modal-overlay"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setModalOpen(false);
-          }}
         >
           <div className="s14-modal-card">
             <button
@@ -906,7 +903,6 @@ export function Slide14MedicalCareScreen({
                     type="button"
                     onClick={() => {
                       onLocationSelect(loc.value);
-                      setModalOpen(false);
                     }}
                     className={`s14-modal-btn${isLocChecked ? " s14-modal-btn--selected" : ""}`}
                   >

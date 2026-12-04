@@ -947,9 +947,6 @@ export function Slide19RepeatUseScreen({
           aria-modal="true"
           aria-labelledby="modal-20-heading"
           className="s19-modal-overlay"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setModalOpen(false);
-          }}
         >
           <div className="s19-modal-card">
             <button
@@ -981,7 +978,6 @@ export function Slide19RepeatUseScreen({
                     type="button"
                     onClick={() => {
                       onReactionDetailSelect(opt1.value);
-                      setModalOpen(false);
                     }}
                     className={`s19-modal-btn s19-modal-btn--full${isChecked1 ? " s19-modal-btn--selected" : ""}`}
                   >
@@ -1001,7 +997,6 @@ export function Slide19RepeatUseScreen({
                       type="button"
                       onClick={() => {
                         onReactionDetailSelect(opt.value);
-                        setModalOpen(false);
                       }}
                       className={`s19-modal-btn s19-modal-btn--half${isChecked ? " s19-modal-btn--selected" : ""}`}
                     >

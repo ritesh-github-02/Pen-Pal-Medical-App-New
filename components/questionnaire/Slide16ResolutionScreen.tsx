@@ -812,7 +812,6 @@ export function Slide16ResolutionScreen({
   const handleRouteSelect = (val: string) => {
     setActiveRoute(val);
     if (handleRoute) handleRoute(val);
-    setModal18Open(false);
   };
 
   const handleNextClick = () => {
@@ -1077,10 +1076,6 @@ export function Slide16ResolutionScreen({
           aria-modal="true"
           aria-labelledby="modal-17-heading"
           className="s16-modal-overlay"
-          onClick={() => {
-            if (handleMedicines) handleMedicines(activeMeds);
-            setModal17Open(false);
-          }}
         >
           <div className="s16-modal17-card" onClick={(e) => e.stopPropagation()}>
             <button
@@ -1165,10 +1160,6 @@ export function Slide16ResolutionScreen({
           aria-modal="true"
           aria-labelledby="modal-18-heading"
           className="s16-modal-overlay"
-          onClick={() => {
-            if (activeRoute && handleRoute) handleRoute(activeRoute);
-            setModal18Open(false);
-          }}
         >
           <div className="s16-modal18-card" onClick={(e) => e.stopPropagation()}>
             <button
