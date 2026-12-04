@@ -26,13 +26,13 @@ export function SuccessScreen({ locale, onSwitchLanguage }: SuccessScreenProps) 
 
   return (
     <div
-      className='min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 bg-[#6dc1c1] relative font-["Plus_Jakarta_Sans",sans-serif]'
+      className='min-h-[100dvh] flex flex-col items-center justify-center p-5 sm:p-6 bg-[#6dc1c1] relative font-["Plus_Jakarta_Sans",sans-serif]'
     >
       {/* Language Switcher in Top-Right Corner */}
       {onSwitchLanguage && (
         <aside
           aria-label={isSpanish ? "Seleccionar idioma" : "Language selection"}
-          className="absolute top-6 right-6 z-20"
+          className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20"
         >
           <div
             className="flex items-center gap-1 bg-white/90 border border-slate-200/90 shadow-2xs rounded-full p-1"
@@ -70,17 +70,17 @@ export function SuccessScreen({ locale, onSwitchLanguage }: SuccessScreenProps) 
 
       {/* Main Thank You Card */}
       <main
-        id="main-content"
-        className="max-w-md w-full bg-[#fafdf3] border-[1.5px] border-[#236f7a] px-7 py-10 sm:px-10 sm:py-12 rounded-3xl shadow-[0_12px_32px_rgba(20,39,36,0.12)] flex flex-col items-center justify-center text-center gap-5 animate-in fade-in duration-150"
+        aria-labelledby="success-title"
+        className="max-w-md sm:max-w-2xl w-full bg-[#fafdf3] border-[1.5px] border-[#236f7a] px-6 py-8 sm:px-14 sm:py-16 rounded-3xl shadow-[0_12px_32px_rgba(20,39,36,0.12)] flex flex-col items-center justify-center text-center gap-5 sm:gap-7 animate-in fade-in duration-150"
       >
         {/* App-matched Checkmark Icon */}
         <div
-          className="w-16 h-16 bg-[#e6f3f2] border-[1.5px] border-[#236f7a] text-[#236f7a] flex items-center justify-center rounded-full shadow-2xs select-none"
+          className="w-20 h-20 sm:w-24 sm:h-24 bg-[#e6f3f2] border-[1.5px] border-[#236f7a] text-[#236f7a] flex items-center justify-center rounded-full shadow-2xs select-none"
           aria-hidden="true"
         >
           <svg
-            width="28"
-            height="28"
+            width="36"
+            height="36"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -93,16 +93,16 @@ export function SuccessScreen({ locale, onSwitchLanguage }: SuccessScreenProps) 
         </div>
 
         {/* Title & Body Copy */}
-        <div className="flex flex-col items-center gap-2.5">
+        <div className="flex flex-col items-center gap-3">
           <h1
             ref={headingRef}
             tabIndex={-1}
             id="success-title"
-            className="text-2xl sm:text-[28px] font-bold text-[#142724] tracking-tight outline-none"
+            className="text-3xl sm:text-4xl font-bold text-[#142724] tracking-tight outline-none"
           >
             {isSpanish ? "¡Gracias!" : "Thank You!"}
           </h1>
-          <p className="text-base text-[#142724] leading-relaxed font-medium">
+          <p className="text-lg sm:text-xl text-[#142724] leading-relaxed font-medium max-w-lg">
             {isSpanish
               ? "Sus respuestas han sido registradas. Gracias por participar en el estudio PEN-PAL."
               : "Your responses have been recorded. Thank you for participating in the PEN-PAL study."}
@@ -110,8 +110,8 @@ export function SuccessScreen({ locale, onSwitchLanguage }: SuccessScreenProps) 
         </div>
 
         {/* Safe-to-close footnote */}
-        <div className="w-full pt-4 border-t border-[#236f7a]/20">
-          <p className="text-sm text-[#142724]/80 font-semibold leading-snug">
+        <div className="w-full pt-5 border-t border-[#236f7a]/20">
+          <p className="text-base sm:text-lg text-[#142724]/80 font-semibold leading-snug">
             {isSpanish
               ? "Ahora puede cerrar esta ventana de forma segura."
               : "You may now safely close this window."}
