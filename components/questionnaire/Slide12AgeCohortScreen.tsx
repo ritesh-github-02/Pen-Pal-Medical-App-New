@@ -136,8 +136,11 @@ const mobileLayoutCSS = (scope: string) => `
     max-width: 47% !important;
   }
   ${scope} .s12-cohort-img-wrap {
-    height: 84px !important;
+    height: clamp(88px, 13vh, 108px) !important;
     margin-bottom: 6px !important;
+  }
+  ${scope} .s12-cohort-img {
+    max-height: clamp(88px, 13vh, 108px) !important;
   }
   ${scope} .s12-cohort-btn {
     min-height: 48px !important;

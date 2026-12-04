@@ -699,10 +699,10 @@ body::-webkit-scrollbar,
     max-width: 48% !important;
   }
   .s12-cohort-img-wrap {
-    height: clamp(52px, 8.5vh, 68px) !important;
+    height: clamp(88px, 13vh, 108px) !important;
   }
   .s12-cohort-img {
-    max-height: clamp(52px, 8.5vh, 68px) !important;
+    max-height: clamp(88px, 13vh, 108px) !important;
   }
   .s12-cohort-pill {
     padding: 0.25rem 0.25rem !important;
