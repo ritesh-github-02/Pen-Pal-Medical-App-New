@@ -906,6 +906,60 @@ body::-webkit-scrollbar,
   font-size: var(--penpal-button-size) !important;
 }
 
+@media (max-width: 767px) {
+  /* Mobile-only: 44px caption (CC) & play buttons across all slides */
+  #slide-content .s1-audio-wrapper button,
+  #slide-content .s2-audio-btn,
+  #slide-content .s3-audio-btn,
+  #slide-content .s4-audio-btn,
+  #slide-content .s5-audio-btn,
+  #slide-content .s6-audio-btn,
+  #slide-content .s8-audio-btn,
+  #slide-content .s9-audio-btn,
+  #slide-content .s10-audio-btn,
+  #slide-content .s10b-audio-btn,
+  #slide-content .s11-audio-btn,
+  #slide-content .s12-audio-btn,
+  #slide-content .s13-audio-btn,
+  #slide-content .s14-audio-btn,
+  #slide-content .s15-icon-btn,
+  #slide-content .s16-icon-btn,
+  #slide-content .s17b-icon-btn,
+  #slide-content .s18-icon-btn,
+  #slide-content .s19-icon-btn,
+  #slide-content .s21-icon-btn {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    padding: 4px !important;
+  }
+
+  #slide-content .s1-audio-wrapper button svg,
+  #slide-content .s2-audio-btn svg,
+  #slide-content .s3-audio-btn svg,
+  #slide-content .s4-audio-btn svg,
+  #slide-content .s5-audio-btn svg,
+  #slide-content .s6-audio-btn svg,
+  #slide-content .s8-audio-btn svg,
+  #slide-content .s9-audio-btn svg,
+  #slide-content .s10-audio-btn svg,
+  #slide-content .s10b-audio-btn svg,
+  #slide-content .s11-audio-btn svg,
+  #slide-content .s12-audio-btn svg,
+  #slide-content .s13-audio-btn svg,
+  #slide-content .s14-audio-btn svg,
+  #slide-content .s15-icon-btn svg,
+  #slide-content .s16-icon-btn svg,
+  #slide-content .s17b-icon-btn svg,
+  #slide-content .s18-icon-btn svg,
+  #slide-content .s19-icon-btn svg,
+  #slide-content .s21-icon-btn svg {
+    width: 36px !important;
+    height: 36px !important;
+  }
+}
+
 
 
 
