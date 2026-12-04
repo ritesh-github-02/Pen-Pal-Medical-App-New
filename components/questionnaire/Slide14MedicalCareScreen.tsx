@@ -397,6 +397,7 @@ const SLIDE14_CSS = `
     backdrop-filter: blur(2px);
   }
   .s14-modal-card {
+    position: relative;
     background-color: #fffef2;
     border: 2px solid #142724;
     border-radius: 24px;
@@ -410,12 +411,35 @@ const SLIDE14_CSS = `
     flex-direction: column;
     gap: 1.35rem;
   }
+  .s14-modal-close-x {
+    position: absolute;
+    top: 1rem;
+    right: 1.25rem;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: none;
+    background: transparent;
+    color: rgba(20, 39, 36, 0.7);
+    font-size: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .s14-modal-close-x:hover {
+    background-color: rgba(0, 0, 0, 0.06);
+    color: #142724;
+  }
   .s14-modal-heading {
     font-size: 1.5rem;
     font-weight: 700;
     line-height: 1.3;
     color: #142724;
     margin: 0;
+    padding: 0 2rem;
     text-align: center;
     outline: none;
   }
@@ -455,20 +479,18 @@ const SLIDE14_CSS = `
     color: #142724 !important;
   }
   .s14-modal-footer { display: flex; justify-content: flex-end; }
-  .s14-modal-close-btn {
-    background-color: #ffffff;
-    border: 1.5px solid #759c92;
-    border-radius: 8px;
-    width: 34px;
-    height: 34px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #3a5750;
+  .s14-done-btn {
+    background-color: #f9fa9a;
+    border: 1.6px solid #2b7a85;
+    border-radius: 9999px;
+    padding: 0.65rem 1.6rem;
     font-size: 1rem;
     font-weight: 700;
+    color: #142724;
     cursor: pointer;
+    transition: background-color 0.15s ease;
   }
+  .s14-done-btn:hover { background-color: #f5f77a; }
 
   @media (max-width: 767px) {
     .s14-modal-card {
@@ -860,6 +882,14 @@ export function Slide14MedicalCareScreen({
           }}
         >
           <div className="s14-modal-card">
+            <button
+              type="button"
+              onClick={() => setModalOpen(false)}
+              className="s14-modal-close-x"
+              aria-label={isEs ? "Cerrar" : "Close"}
+            >
+              ✕
+            </button>
             <h2 id="modal-15-heading" ref={modalHeadingRef} tabIndex={-1} className="s14-modal-heading">
               {isEs
                 ? "¿Dónde recibió atención médica para la reacción?"
@@ -890,10 +920,9 @@ export function Slide14MedicalCareScreen({
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                aria-label={isEs ? "Cerrar" : "Close"}
-                className="s14-modal-close-btn"
+                className="s14-done-btn"
               >
-                ✕
+                {isEs ? "Listo" : "Done"}
               </button>
             </div>
           </div>
