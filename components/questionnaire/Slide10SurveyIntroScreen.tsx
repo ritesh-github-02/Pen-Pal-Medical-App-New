@@ -73,7 +73,7 @@ const mobileLayoutCSS = (scope: string) => `
     overflow: visible !important;
     background-color: transparent !important;
   }
-  ${scope} .s10b-stage-body { min-height: 0 !important; }
+  ${scope} .s10b-stage-body { display: contents !important; min-height: 0 !important; }
   ${scope} .s10b-bubble {
     order: 1 !important;
     position: relative !important;

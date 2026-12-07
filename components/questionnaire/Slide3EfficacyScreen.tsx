@@ -106,7 +106,7 @@ const mobileLayoutCSS = (scope: string) => `
     overflow: visible !important;
     background-color: transparent !important;
   }
-  ${scope} .s3-stage-body { min-height: 0 !important; }
+  ${scope} .s3-stage-body { display: contents !important; min-height: 0 !important; }
   ${scope} .s3-left-col {
     position: static !important;
     left: auto !important;

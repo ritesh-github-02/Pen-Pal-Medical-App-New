@@ -52,7 +52,7 @@ const mobileLayoutCSS = (scope: string) => `
     overflow: visible !important;
     background-color: transparent !important;
   }
-  ${scope} .s5-stage-body { min-height: 0 !important; }
+  ${scope} .s5-stage-body { display: contents !important; min-height: 0 !important; }
   ${scope} .s5-badge {
     position: static !important;
     min-width: 190px !important;

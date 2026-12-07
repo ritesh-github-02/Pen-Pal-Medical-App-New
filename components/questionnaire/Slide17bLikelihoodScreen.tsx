@@ -102,7 +102,7 @@ const mobileLayoutCSS = (scope: string) => `
     overflow: visible !important;
     background-color: transparent !important;
   }
-  ${scope} .s17b-stage-body { min-height: 0 !important; }
+  ${scope} .s17b-stage-body { display: contents !important; min-height: 0 !important; }
   ${scope} .s17b-banner {
     position: static !important;
     left: auto !important;

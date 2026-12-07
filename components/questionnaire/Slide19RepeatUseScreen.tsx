@@ -113,7 +113,7 @@ const mobileLayoutCSS = (scope: string) => `
     overflow: visible !important;
     background-color: transparent !important;
   }
-  ${scope} .s19-stage-body { min-height: 0 !important; }
+  ${scope} .s19-stage-body { display: contents !important; min-height: 0 !important; }
   ${scope} .s19-heading {
     position: static !important;
     width: 100% !important;
@@ -121,7 +121,7 @@ const mobileLayoutCSS = (scope: string) => `
     font-size: 18px !important;
     line-height: 1.35 !important;
     text-align: center !important;
-    margin: 0 auto !important;
+    margin: 0 auto 14px auto !important;
   }
   ${scope} .s19-card {
     position: static !important;

@@ -83,7 +83,7 @@ const mobileLayoutCSS = (scope: string) => `
     overflow: visible !important;
     background-color: transparent !important;
   }
-  ${scope} .s9-stage-body { min-height: 0 !important; }
+  ${scope} .s9-stage-body { display: contents !important; min-height: 0 !important; }
   ${scope} .s9-badge {
     position: static !important;
     min-width: 220px !important;
