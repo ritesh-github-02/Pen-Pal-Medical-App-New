@@ -786,8 +786,8 @@ export default function PenpalIntervention() {
                       stepId={currentStep.id}
                       transcriptText={
                         locale === "es"
-                          ? "PEN-PAL. Padres Involucrados en Alergias a la Penicilina. ¡Hola! Soy la enfermera Anna. Hablemos sobre las alergias a la penicilina en los niños. ¡Comenzar!"
-                          : "PEN-PAL. Parents engaged in penicillin allergies. Hi, I'm Nurse Anna. Let's talk about penicillin allergies in kids. Get started."
+                          ? "PEN-PAL. Padres Involucrados en Alergias a la Penicilina. ¡Hola! Soy la enfermera Anna. Hablemos sobre las alergias a la penicilina en los niños."
+                          : "PEN-PAL. Parents engaged in penicillin allergies. Hi, I'm Nurse Anna. Let's talk about penicillin allergies in kids."
                       }
                     />
                   ) : currentStep.id === "slide2_naming" ? (
