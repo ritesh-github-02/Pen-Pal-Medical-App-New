@@ -811,12 +811,6 @@ export default function PenpalIntervention() {
                       audioSrc={locale === "es" ? currentStep.audioEs : currentStep.audioEn}
                       stepId={currentStep.id}
                       locale={locale}
-                      transcriptText={
-                        (locale === "es"
-                          ? `${currentStep.titleEs || ""}${currentStep.descriptionEs ? ". " + currentStep.descriptionEs : ""}${currentStep.contentEs ? ". " + currentStep.contentEs : ""}`
-                          : `${currentStep.titleEn || ""}${currentStep.descriptionEn ? ". " + currentStep.descriptionEn : ""}${currentStep.contentEn ? ". " + currentStep.contentEn : ""}`
-                        ).replace(/\[name\]/gi, medicationName).trim()
-                      }
                     />
                   ) : currentStep.id === "slide3_efficacy" ? (
                     <Slide3EfficacyScreen
@@ -828,12 +822,6 @@ export default function PenpalIntervention() {
                       audioSrc={locale === "es" ? currentStep.audioEs : currentStep.audioEn}
                       stepId={currentStep.id}
                       locale={locale}
-                      transcriptText={
-                        (locale === "es"
-                          ? `${currentStep.titleEs || ""}${currentStep.descriptionEs ? ". " + currentStep.descriptionEs : ""}${currentStep.contentEs ? ". " + currentStep.contentEs : ""}`
-                          : `${currentStep.titleEn || ""}${currentStep.descriptionEn ? ". " + currentStep.descriptionEn : ""}${currentStep.contentEn ? ". " + currentStep.contentEn : ""}`
-                        ).replace(/\[name\]/gi, medicationName).trim()
-                      }
                     />
                   ) : currentStep.id === "slide4_barrier" ? (
                     <Slide4AllergyBarrierScreen
@@ -845,12 +833,6 @@ export default function PenpalIntervention() {
                       audioSrc={locale === "es" ? currentStep.audioEs : currentStep.audioEn}
                       stepId={currentStep.id}
                       locale={locale}
-                      transcriptText={
-                        (locale === "es"
-                          ? `${currentStep.titleEs || ""}${currentStep.descriptionEs ? ". " + currentStep.descriptionEs : ""}${currentStep.contentEs ? ". " + currentStep.contentEs : ""}`
-                          : `${currentStep.titleEn || ""}${currentStep.descriptionEn ? ". " + currentStep.descriptionEn : ""}${currentStep.contentEn ? ". " + currentStep.contentEn : ""}`
-                        ).replace(/\[name\]/gi, medicationName).trim()
-                      }
                     />
                   ) : currentStep.id === "slide5_prevalence" || currentStep.id === "screen2_statistics" ? (
                     <Slide5PrevalenceScreen
@@ -862,12 +844,6 @@ export default function PenpalIntervention() {
                       audioSrc={locale === "es" ? currentStep.audioEs : currentStep.audioEn}
                       stepId={currentStep.id}
                       locale={locale}
-                      transcriptText={
-                        (locale === "es"
-                          ? `${currentStep.titleEs || ""}${currentStep.descriptionEs ? ". " + currentStep.descriptionEs : ""}${currentStep.contentEs ? ". " + currentStep.contentEs : ""}`
-                          : `${currentStep.titleEn || ""}${currentStep.descriptionEn ? ". " + currentStep.descriptionEn : ""}${currentStep.contentEn ? ". " + currentStep.contentEn : ""}`
-                        ).replace(/\[name\]/gi, medicationName).trim()
-                      }
                     />
                   ) : currentStep.id === "slide6_myths" || currentStep.id === "screen3_5_knowledge_test" || currentStep.id === "screen3_6_all_correct" ? (
                     <Slide6MythTruthScreen
@@ -890,12 +866,6 @@ export default function PenpalIntervention() {
                       audioSrc={locale === "es" ? currentStep.audioEs : currentStep.audioEn}
                       stepId={currentStep.id}
                       locale={locale}
-                      transcriptText={
-                        (locale === "es"
-                          ? `${currentStep.titleEs || ""}${currentStep.descriptionEs ? ". " + currentStep.descriptionEs : ""}${currentStep.contentEs ? ". " + currentStep.contentEs : ""}`
-                          : `${currentStep.titleEn || ""}${currentStep.descriptionEn ? ". " + currentStep.descriptionEn : ""}${currentStep.contentEn ? ". " + currentStep.contentEn : ""}`
-                        ).replace(/\[name\]/gi, medicationName).trim()
-                      }
                     />
                   ) : currentStep.id === "slide8_milestone" ? (
                     <Slide8MilestoneScreen
