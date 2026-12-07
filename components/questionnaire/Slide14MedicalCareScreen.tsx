@@ -139,25 +139,35 @@ const SLIDE14_CSS = `
     position: relative;
     display: flex;
     flex: 1 1 0%;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     width: 100%;
     height: 100%;
     min-height: 0;
     background-color: transparent;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     color: #1d2423;
   }
 
   .s14-stage {
     position: relative;
     width: ${STAGE_W}px;
-    height: ${STAGE_H}px;
+    min-height: ${STAGE_H}px;
+    height: auto;
     flex: none;
     transform-origin: center center;
     background-color: transparent;
-    overflow: hidden;
+    margin: auto 0;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+  }
+  .s14-stage-body {
+    position: relative;
+    min-height: 446px;
+    flex: 1 0 auto;
   }
 
   /* ---- 1. Left-aligned Bold Heading ---- */
@@ -286,10 +296,10 @@ const SLIDE14_CSS = `
 
   /* ---- 4. Bottom Bar ---- */
   .s14-bottom-bar {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
+    position: relative;
+    width: 100%;
+    flex: none;
+    margin-top: 10px;
     height: 74px;
     display: flex;
     align-items: center;
@@ -357,10 +367,8 @@ const SLIDE14_CSS = `
   .s14-audio-btn:hover { transform: scale(1.08); opacity: 0.85; }
 
   .s14-captions-panel {
-    position: absolute;
-    bottom: 66px;
-    left: 52px;
-    right: 52px;
+    position: relative;
+    margin: 14px 52px 0;
     background: #143833;
     color: #fff;
     border: 1.5px solid #bddfd8;
@@ -756,8 +764,9 @@ export function Slide14MedicalCareScreen({
       {/* ── Scale-locked desktop stage ── */}
       <div
         className="s14-stage"
-        style={!isMobile ? { transform: `scale(${scale})` } : undefined}
+        style={!isMobile ? { zoom: scale } : undefined}
       >
+        <div className="s14-stage-body">
         <h1 ref={headingRef} tabIndex={-1} id="slide14-title" className="s14-heading">
           {isEs
             ? "¿Su hijo recibió atención médica por su reacción?"
@@ -804,6 +813,8 @@ export function Slide14MedicalCareScreen({
 
         <div className="s14-nurse" aria-hidden="true">
           <img src="/images/Slide14New.png?v=5" alt="" className="s14-nurse-img" draggable={false} />
+        </div>
+
         </div>
 
         {showCaptions && (

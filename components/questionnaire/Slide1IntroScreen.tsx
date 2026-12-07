@@ -36,7 +36,7 @@ const SLIDE1_COMPONENT_CSS = `
     position: relative;
     display: flex;
     flex: 1 1 0%;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     width: 100%;
     height: 100%;
@@ -550,7 +550,7 @@ export const Slide1IntroScreen = memo(function Slide1IntroScreen({
     >
       <style dangerouslySetInnerHTML={{ __html: SLIDE1_COMPONENT_CSS }} />
 
-      <div className="s1-stage" style={{ transform: `scale(${scale})` }}>
+      <div className="s1-stage" style={{ zoom: scale }}>
         <div className="s1-left-col">
           <h1
             id="slide1-primary-heading"

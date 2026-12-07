@@ -189,14 +189,15 @@ const SLIDE10_SURVEY_INTRO_CSS = `
     position: relative;
     display: flex;
     flex: 1 1 0%;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     width: 100%;
     height: 100%;
     min-height: 0;
     background-color: transparent;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     color: #1d2423;
   }
 
@@ -204,11 +205,20 @@ const SLIDE10_SURVEY_INTRO_CSS = `
   .s10b-stage {
     position: relative;
     width: ${STAGE_W}px;
-    height: ${STAGE_H}px;
+    min-height: ${STAGE_H}px;
+    height: auto;
     flex: none;
     transform-origin: center center;
     background-color: transparent;
-    overflow: hidden;
+    margin: auto 0;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+  }
+  .s10b-stage-body {
+    position: relative;
+    min-height: 446px;
+    flex: 1 0 auto;
   }
 
   /* ---- 1. Nurse Anna on Left gesturing right toward bubble ---- */
@@ -285,10 +295,10 @@ const SLIDE10_SURVEY_INTRO_CSS = `
 
   /* ---- 3. Bottom Bar (matches Slides 2–9 pixel-for-pixel) ---- */
   .s10b-bottom-bar {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
+    position: relative;
+    width: 100%;
+    flex: none;
+    margin-top: 10px;
     height: 74px;
     display: flex;
     align-items: center;
@@ -360,10 +370,8 @@ const SLIDE10_SURVEY_INTRO_CSS = `
 
   /* Closed Captions Panel */
   .s10b-captions-panel {
-    position: absolute;
-    bottom: 66px;
-    left: 52px;
-    right: 52px;
+    position: relative;
+    margin: 14px 52px 0;
     background: #143833;
     color: #fff;
     border: 1.5px solid #bddfd8;
@@ -592,8 +600,9 @@ export function Slide10SurveyIntroScreen({
       {/* ── Scale-locked desktop stage ── */}
       <div
         className="s10b-stage"
-        style={!isMobile ? { transform: `scale(${scale})` } : undefined}
+        style={!isMobile ? { zoom: scale } : undefined}
       >
+        <div className="s10b-stage-body">
         {/* 1. Nurse Anna on Left gesturing right toward bubble */}
         <div className="s10b-nurse" aria-hidden="true">
           <img
@@ -682,6 +691,8 @@ export function Slide10SurveyIntroScreen({
             </h1>
           </div>
         </figure>
+
+        </div>
 
         {/* Closed Captions Panel */}
         {showCaptions && (

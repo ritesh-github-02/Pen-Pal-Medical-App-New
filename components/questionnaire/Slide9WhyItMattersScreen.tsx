@@ -194,14 +194,15 @@ const SLIDE9_CSS = `
     position: relative;
     display: flex;
     flex: 1 1 0%;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     width: 100%;
     height: 100%;
     min-height: 0;
     background-color: transparent;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     color: #1d2423;
   }
 
@@ -209,11 +210,20 @@ const SLIDE9_CSS = `
   .s9-stage {
     position: relative;
     width: ${STAGE_W}px;
-    height: ${STAGE_H}px;
+    min-height: ${STAGE_H}px;
+    height: auto;
     flex: none;
+    margin: auto 0;
+    display: flex;
+    flex-direction: column;
     transform-origin: center center;
     background-color: transparent;
-    overflow: hidden;
+    overflow: visible;
+  }
+  .s9-stage-body {
+    position: relative;
+    min-height: 446px;
+    flex: 1 0 auto;
   }
 
   /* ---- 1. Yellow Pill Title Badge — top-left ---- */
@@ -315,11 +325,11 @@ const SLIDE9_CSS = `
 
   /* ---- 4. Bottom Bar (matches Slides 2–7 pixel-for-pixel) ---- */
   .s9-bottom-bar {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
+    position: relative;
+    width: 100%;
+    flex: none;
     height: 74px;
+    margin-top: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -390,15 +400,13 @@ const SLIDE9_CSS = `
 
   /* Closed Captions Panel */
   .s9-captions-panel {
-    position: absolute;
-    bottom: 66px;
-    left: 52px;
-    right: 52px;
+    position: relative;
+    margin: 14px 52px 0;
     background: #143833;
     color: #fff;
     border: 1.5px solid #bddfd8;
     border-radius: 12px;
-    padding: 8px 14px;
+    padding: 10px 14px;
     display: flex;
     align-items: flex-start;
     gap: 10px;
@@ -631,9 +639,10 @@ export function Slide9WhyItMattersScreen({
       {/* ── Scale-locked desktop stage ── */}
       <div
         className="s9-stage"
-        style={!isMobile ? { transform: `scale(${scale})` } : undefined}
+        style={!isMobile ? { zoom: scale } : undefined}
       >
-        {/* 1. Yellow Pill Title Badge */}
+        <div className="s9-stage-body">
+          {/* 1. Yellow Pill Title Badge */}
         <div className="s9-badge">
           <h1 id="s9-heading" ref={headingRef} tabIndex={-1} className="s9-heading">
             {title}
@@ -662,6 +671,7 @@ export function Slide9WhyItMattersScreen({
               </li>
             ))}
           </ul>
+          </div>
         </div>
 
         {/* Closed Captions Panel */}

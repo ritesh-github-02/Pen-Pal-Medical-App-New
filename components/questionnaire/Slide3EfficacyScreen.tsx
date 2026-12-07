@@ -236,14 +236,15 @@ const SLIDE3_CSS = `
     position: relative;
     display: flex;
     flex: 1 1 0%;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     width: 100%;
     height: 100%;
     min-height: 0;
     background-color: transparent;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     color: #1d2423;
   }
 
@@ -251,11 +252,20 @@ const SLIDE3_CSS = `
   .s3-stage {
     position: relative;
     width: ${STAGE_W}px;
-    height: ${STAGE_H}px;
+    min-height: ${STAGE_H}px;
+    height: auto;
     flex: none;
     transform-origin: center center;
     background-color: transparent;
-    overflow: hidden;
+    margin: auto 0;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+  }
+  .s3-stage-body {
+    position: relative;
+    min-height: 446px;
+    flex: 1 0 auto;
   }
 
   /* ---- 1. Top Statement Text ---- */
@@ -346,10 +356,10 @@ const SLIDE3_CSS = `
 
   /* ---- 4. Bottom Bar (matches Slide 2 pixel-for-pixel) ---- */
   .s3-bottom-bar {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
+    position: relative;
+    width: 100%;
+    flex: none;
+    margin-top: 10px;
     height: 74px;
     display: flex;
     align-items: center;
@@ -421,10 +431,8 @@ const SLIDE3_CSS = `
 
   /* Closed Captions Panel */
   .s3-captions-panel {
-    position: absolute;
-    bottom: 66px;
-    left: 52px;
-    right: 52px;
+    position: relative;
+    margin: 14px 52px 0;
     background: #143833;
     color: #fff;
     border: 1.5px solid #bddfd8;
@@ -668,8 +676,9 @@ export function Slide3EfficacyScreen({
       {/* ── Scale-locked desktop stage ── */}
       <div
         className="s3-stage"
-        style={!isMobile ? { transform: `scale(${scale})` } : undefined}
+        style={!isMobile ? { zoom: scale } : undefined}
       >
+        <div className="s3-stage-body">
         {/* 1. Statement Heading */}
         <div className="s3-left-col">
           <h1
@@ -733,6 +742,8 @@ export function Slide3EfficacyScreen({
             className="s3-nurse-img"
             draggable={false}
           />
+        </div>
+
         </div>
 
         {/* Closed Captions Panel */}

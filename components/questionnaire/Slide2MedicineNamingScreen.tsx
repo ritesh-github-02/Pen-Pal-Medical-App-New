@@ -177,13 +177,14 @@ const CSS = `
     position: relative;
     display: flex;
     flex: 1 1 0%;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     width: 100%;
     height: 100%;
     background-color: transparent;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     box-sizing: border-box;
   }
 
@@ -191,11 +192,20 @@ const CSS = `
   .s2-stage {
     position: relative;
     width: ${STAGE_W}px;
-    height: ${STAGE_H}px;
+    min-height: ${STAGE_H}px;
+    height: auto;
     flex: none;
     transform-origin: center center;
     background-color: transparent;
-    overflow: hidden;
+    margin: auto 0;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+  }
+  .s2-stage-body {
+    position: relative;
+    min-height: 446px;
+    flex: 1 0 auto;
   }
 
   /* ---- Yellow banner (top-left, rounded rectangle) ---- */
@@ -327,10 +337,10 @@ const CSS = `
 
   /* ---- Bottom bar ---- */
   .s2-bottom-bar {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
+    position: relative;
+    width: 100%;
+    flex: none;
+    margin-top: 10px;
     height: 74px;
     display: flex;
     align-items: center;
@@ -401,10 +411,8 @@ const CSS = `
 
   /* Captions panel */
   .s2-captions-panel {
-    position: absolute;
-    bottom: 66px;
-    left: 52px;
-    right: 52px;
+    position: relative;
+    margin: 14px 52px 0;
     background: #143833;
     color: #fff;
     border: 1.5px solid #bddfd8;
@@ -651,8 +659,9 @@ export function Slide2MedicineNamingScreen({
       {/* ── Scale-locked stage ── */}
       <div
         className="s2-stage"
-        style={!isMobile ? { transform: `scale(${scale})` } : undefined}
+        style={!isMobile ? { zoom: scale } : undefined}
       >
+        <div className="s2-stage-body">
         {/* 1. Yellow banner — top-left rounded rectangle */}
         <div className="s2-banner">
           <h1 id="slide2-heading" ref={headingRef} tabIndex={-1} className="s2-heading">
@@ -722,6 +731,8 @@ export function Slide2MedicineNamingScreen({
         </div>
 
         {/* Captions panel */}
+        </div>
+
         {showCaptions && (
           <div
             className="s2-captions-panel"

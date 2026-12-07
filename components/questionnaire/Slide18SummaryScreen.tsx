@@ -135,7 +135,7 @@ const mobileLayoutCSS = (scope: string) => `
     font-size: clamp(12.5px, 3.4vw, 14px) !important;
     padding: 0 16px !important;
   }
-  ${scope} .s18-captions-panel { position: static !important; width: 100% !important; max-width: 360px !important; bottom: auto !important; }
+  ${scope} .s18-captions-panel { position: static !important; width: 100% !important; max-width: 360px !important; margin: 0 auto !important; bottom: auto !important; }
 `;
 
 const SLIDE18_CSS = `
@@ -152,31 +152,42 @@ const SLIDE18_CSS = `
     position: relative;
     display: flex;
     flex: 1 1 0%;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     width: 100%;
     height: 100%;
     min-height: 0;
     background-color: transparent;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     color: #1d2423;
   }
 
   .s18-stage {
     position: relative;
     width: ${STAGE_W}px;
-    height: ${STAGE_H}px;
+    min-height: ${STAGE_H}px;
+    height: auto;
     flex: none;
     transform-origin: center center;
     background-color: transparent;
-    overflow: hidden;
+    margin: auto 0;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+  }
+  .s18-stage-body {
+    position: relative;
+    min-height: 446px;
+    flex: 1 0 auto;
   }
 
   .s18-capture-surface {
     position: relative;
     width: 100%;
-    height: 100%;
+    min-height: 446px;
+    height: auto;
     background-color: transparent;
   }
 
@@ -334,29 +345,38 @@ const SLIDE18_CSS = `
 
   /* ---- Captions Drawer ---- */
   .s18-captions-panel {
-    position: absolute;
-    bottom: 66px;
-    left: 52px;
-    right: 52px;
-    z-index: 25;
-    background-color: #ffffff;
-    border: 1.5px solid #2b7a85;
-    border-radius: 10px;
+    position: relative;
+    margin: 14px 52px 0;
+    background: #143833;
+    color: #fff;
+    border: 1.5px solid #bddfd8;
+    border-radius: 12px;
     padding: 10px 14px;
-    box-shadow: 0 4px 12px rgba(20, 56, 51, 0.14);
-    font-size: 13.5px;
-    line-height: 1.45;
-    color: #1a2322;
-    max-height: 108px;
-    overflow-y: auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    z-index: 30;
   }
+  .s18-captions-tag {
+    background: #fdee8e;
+    color: #1a2624;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    letter-spacing: 0.05em;
+  }
+  .s18-captions-text { font-size: 13.5px; line-height: 1.4; margin: 0; font-weight: 500; color: #fff; }
 
   /* ---- 4. Bottom Bar: Print + Save as Picture + CC/Play ---- */
   .s18-bottom-bar {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    position: relative;
+    width: 100%;
+    flex: none;
+    margin-top: 10px;
     height: 74px;
     z-index: 20;
     display: flex;
@@ -440,7 +460,7 @@ const SLIDE18_CSS = `
   }
   .s18-icon-btn:hover { opacity: 0.82; transform: scale(1.04); }
   .s18-icon-btn:active { transform: scale(0.95); }
-  .s18-icon-btn[aria-pressed="true"] { background-color: rgba(43, 122, 133, 0.12); }
+  .s18-icon-btn[aria-pressed="true"] { background-color: transparent; }
 
   ${mobileLayoutCSS(".s18-root.is-mobile")}
   @media (max-width: 767px) {
@@ -902,8 +922,9 @@ export function Slide18SummaryScreen({
 
       <div
         className="s18-stage"
-        style={variant === "mobile" ? undefined : { transform: `scale(${scale})` }}
+        style={variant === "mobile" ? undefined : { zoom: scale }}
       >
+        <div className="s18-stage-body">
         <div className="s18-capture-surface" ref={cardRef}>
           {/* Printable Clinical Header (Visible ONLY when printing) */}
           <div className="s18-print-header" aria-hidden="true">
@@ -1014,14 +1035,17 @@ export function Slide18SummaryScreen({
           </div>
 
           {/* Captions Drawer */}
-          {captionsOpen && (
+          </div>
+
+        {captionsOpen && (
             <div
               className="s18-captions-panel no-print"
               role="region"
               aria-label={isSpanish ? "Subtítulos de audio" : "Audio captions"}
             >
-              {effectiveTranscript}
-            </div>
+            <span className="s18-captions-tag" aria-hidden="true">CC</span>
+            <p className="s18-captions-text">{effectiveTranscript}</p>
+          </div>
           )}
 
           {/* 4. Bottom Bar: Print + Save as Picture + Finish + CC / Play */}
@@ -1092,12 +1116,13 @@ export function Slide18SummaryScreen({
                     stroke="currentColor"
                     strokeWidth="2.4"
                     strokeLinejoin="round"
+                  fill={captionsOpen ? "currentColor" : "none"}
                   />
                   <text
                     x="21"
                     y="23"
                     textAnchor="middle"
-                    fill="currentColor"
+                    fill={captionsOpen ? "#ffffff" : "currentColor"}
                     fontSize="14.5"
                     fontWeight="600"
                     fontFamily="Plus Jakarta Sans, Inter, sans-serif"

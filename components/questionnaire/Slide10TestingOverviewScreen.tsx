@@ -197,14 +197,15 @@ const SLIDE10_CSS = `
     position: relative;
     display: flex;
     flex: 1 1 0%;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     width: 100%;
     height: 100%;
     min-height: 0;
     background-color: transparent;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     color: #1d2423;
   }
 
@@ -212,11 +213,20 @@ const SLIDE10_CSS = `
   .s10-stage {
     position: relative;
     width: ${STAGE_W}px;
-    height: ${STAGE_H}px;
+    min-height: ${STAGE_H}px;
+    height: auto;
     flex: none;
     transform-origin: center center;
     background-color: transparent;
-    overflow: hidden;
+    margin: auto 0;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+  }
+  .s10-stage-body {
+    position: relative;
+    min-height: 446px;
+    flex: 1 0 auto;
   }
 
   /* ---- 1. Yellow Pill Banner — top-left ---- */
@@ -330,10 +340,10 @@ const SLIDE10_CSS = `
 
   /* ---- 4. Bottom Bar (matches Slides 2–8 pixel-for-pixel) ---- */
   .s10-bottom-bar {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
+    position: relative;
+    width: 100%;
+    flex: none;
+    margin-top: 10px;
     height: 74px;
     display: flex;
     align-items: center;
@@ -405,10 +415,8 @@ const SLIDE10_CSS = `
 
   /* Closed Captions Panel */
   .s10-captions-panel {
-    position: absolute;
-    bottom: 66px;
-    left: 52px;
-    right: 52px;
+    position: relative;
+    margin: 14px 52px 0;
     background: #143833;
     color: #fff;
     border: 1.5px solid #bddfd8;
@@ -644,8 +652,9 @@ export function Slide10TestingOverviewScreen({
       {/* ── Scale-locked desktop stage ── */}
       <div
         className="s10-stage"
-        style={!isMobile ? { transform: `scale(${scale})` } : undefined}
+        style={!isMobile ? { zoom: scale } : undefined}
       >
+        <div className="s10-stage-body">
         {/* 1. Yellow Pill Banner — top-left */}
         <div className="s10-badge">
           <h1 id="s10-heading" ref={headingRef} tabIndex={-1} className="s10-heading">
@@ -676,6 +685,8 @@ export function Slide10TestingOverviewScreen({
             className="s10-nurse-img"
             draggable={false}
           />
+        </div>
+
         </div>
 
         {/* Closed Captions Panel */}

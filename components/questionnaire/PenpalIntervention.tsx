@@ -894,8 +894,8 @@ export default function PenpalIntervention() {
                       locale={locale}
                       transcriptText={
                         (locale === "es"
-                          ? `${currentStep.titleEs || ""}${currentStep.descriptionEs ? ". " + currentStep.descriptionEs : ""}`
-                          : `${currentStep.titleEn || ""}${currentStep.descriptionEn ? ". " + currentStep.descriptionEn : ""}`
+                          ? `${currentStep.titleEs || ""}${currentStep.descriptionEs ? " " + currentStep.descriptionEs : ""}`
+                          : `${currentStep.titleEn || ""}${currentStep.descriptionEn ? " " + currentStep.descriptionEn : ""}`
                         ).replace(/\[name\]/gi, medicationName).trim()
                       }
                     />
@@ -911,8 +911,8 @@ export default function PenpalIntervention() {
                       locale={locale}
                       transcriptText={
                         (locale === "es"
-                          ? `${currentStep.titleEs || ""}${currentStep.descriptionEs ? ". " + currentStep.descriptionEs : ""}`
-                          : `${currentStep.titleEn || ""}${currentStep.descriptionEn ? ". " + currentStep.descriptionEn : ""}`
+                          ? `${currentStep.titleEs || ""}${currentStep.descriptionEs ? " " + currentStep.descriptionEs : ""}`
+                          : `${currentStep.titleEn || ""}${currentStep.descriptionEn ? " " + currentStep.descriptionEn : ""}`
                         ).replace(/\[name\]/gi, medicationName).trim()
                       }
                     />
@@ -927,8 +927,8 @@ export default function PenpalIntervention() {
                       locale={locale}
                       transcriptText={
                         (locale === "es"
-                          ? `${currentStep.titleEs || ""}${currentStep.descriptionEs ? ". " + currentStep.descriptionEs : ""}`
-                          : `${currentStep.titleEn || ""}${currentStep.descriptionEn ? ". " + currentStep.descriptionEn : ""}`
+                          ? `${currentStep.titleEs || ""}${currentStep.descriptionEs ? " " + currentStep.descriptionEs : ""}`
+                          : `${currentStep.titleEn || ""}${currentStep.descriptionEn ? " " + currentStep.descriptionEn : ""}`
                         ).replace(/\[name\]/gi, medicationName).trim()
                       }
                     />
@@ -1192,8 +1192,8 @@ export default function PenpalIntervention() {
                       locale={locale}
                       transcriptText={
                         (locale === "es"
-                          ? `${currentStep.titleEs || ""}${currentStep.descriptionEs ? ". " + currentStep.descriptionEs : ""}`
-                          : `${currentStep.titleEn || ""}${currentStep.descriptionEn ? ". " + currentStep.descriptionEn : ""}`
+                          ? `${currentStep.titleEs || ""}${currentStep.descriptionEs ? " " + currentStep.descriptionEs : ""}`
+                          : `${currentStep.titleEn || ""}${currentStep.descriptionEn ? " " + currentStep.descriptionEn : ""}`
                         ).replace(/\[name\]/gi, medicationName).trim()
                       }
                       navProps={baseProps}
@@ -1223,8 +1223,8 @@ export default function PenpalIntervention() {
                       locale={locale}
                       transcriptText={
                         (locale === "es"
-                          ? `${currentStep.titleEs || ""}${currentStep.descriptionEs ? ". " + currentStep.descriptionEs : ""}`
-                          : `${currentStep.titleEn || ""}${currentStep.descriptionEn ? ". " + currentStep.descriptionEn : ""}`
+                          ? `${currentStep.titleEs || ""}${currentStep.descriptionEs ? " " + currentStep.descriptionEs : ""}`
+                          : `${currentStep.titleEn || ""}${currentStep.descriptionEn ? " " + currentStep.descriptionEn : ""}`
                         ).replace(/\[name\]/gi, medicationName).trim()
                       }
                       navProps={baseProps}

@@ -154,14 +154,15 @@ const SLIDE5_CSS = `
     position: relative;
     display: flex;
     flex: 1 1 0%;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     width: 100%;
     height: 100%;
     min-height: 0;
     background-color: transparent;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     color: #1d2423;
   }
 
@@ -169,11 +170,20 @@ const SLIDE5_CSS = `
   .s5-stage {
     position: relative;
     width: ${STAGE_W}px;
-    height: ${STAGE_H}px;
+    min-height: ${STAGE_H}px;
+    height: auto;
     flex: none;
     transform-origin: center center;
     background-color: transparent;
-    overflow: hidden;
+    margin: auto 0;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+  }
+  .s5-stage-body {
+    position: relative;
+    min-height: 446px;
+    flex: 1 0 auto;
   }
 
   /* ---- 1. "Did You Know?" Yellow Pill Badge — top-left ---- */
@@ -257,10 +267,10 @@ const SLIDE5_CSS = `
 
   /* ---- 4. Bottom Bar (matches Slides 2, 3 & 4 pixel-for-pixel) ---- */
   .s5-bottom-bar {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
+    position: relative;
+    width: 100%;
+    flex: none;
+    margin-top: 10px;
     height: 74px;
     display: flex;
     align-items: center;
@@ -332,10 +342,8 @@ const SLIDE5_CSS = `
 
   /* Closed Captions Panel */
   .s5-captions-panel {
-    position: absolute;
-    bottom: 66px;
-    left: 52px;
-    right: 52px;
+    position: relative;
+    margin: 14px 52px 0;
     background: #143833;
     color: #fff;
     border: 1.5px solid #bddfd8;
@@ -588,8 +596,9 @@ export function Slide5PrevalenceScreen({
       {/* ── Scale-locked desktop stage ── */}
       <div
         className="s5-stage"
-        style={!isMobile ? { transform: `scale(${scale})` } : undefined}
+        style={!isMobile ? { zoom: scale } : undefined}
       >
+        <div className="s5-stage-body">
         {/* 1. "Did You Know?" Yellow Pill Badge */}
         <div className="s5-badge" aria-hidden="true">
           <span className="s5-badge-title">
@@ -620,6 +629,8 @@ export function Slide5PrevalenceScreen({
             className="s5-nurse-img"
             draggable={false}
           />
+        </div>
+
         </div>
 
         {/* Closed Captions Panel */}

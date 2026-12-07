@@ -20,9 +20,10 @@ const SLIDE11_CSS = `
   width: 100%;
   height: 100%;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   background-color: transparent;
 }
 
@@ -38,17 +39,19 @@ const SLIDE11_CSS = `
 .s11-root {
   position: relative;
   width: ${STAGE_W}px;
-  height: ${STAGE_H}px;
+  min-height: ${STAGE_H}px;
+  height: auto;
   flex: none;
+  margin: auto 0;
   transform-origin: center center;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
   border-radius: 24px;
-  padding: 2.1rem 2.75rem 5rem 5rem;
-  overflow: hidden;
-  gap: 1.55rem;
+  padding: 2.1rem 2.75rem 0 5rem;
+  overflow: visible;
+  gap: 1.25rem;
 }
 
 
@@ -318,10 +321,10 @@ const SLIDE11_CSS = `
 
 /* ---- Bottom Bar (scaled 1.18× to compensate for 896×620 vs 760×530 stage) ---- */
 .s11-bottom-bar {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  position: relative;
+  width: 100%;
+  flex: none;
+  margin-top: auto;
   height: 76px;
   display: flex;
   align-items: center;
@@ -425,10 +428,10 @@ const SLIDE11_CSS = `
 
 /* Closed Captions Panel (scaled 1.18×) */
 .s11-captions-panel {
-  position: absolute;
-  bottom: 78px;
-  left: 61px;
-  right: 61px;
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
   background: #143833;
   color: #fff;
   border: 1.8px solid #bddfd8;
@@ -1143,7 +1146,7 @@ export function Slide11SymptomsScreen({
         aria-hidden="true"
       />
 
-      <div id="slide-content" className="s11-root" style={{ transform: `scale(${scale})` }}>
+      <div id="slide-content" className="s11-root" style={{ zoom: scale }}>
 
 
         <div className="s11-top-section">

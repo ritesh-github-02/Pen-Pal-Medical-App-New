@@ -214,14 +214,15 @@ const SLIDE12_CSS = `
     position: relative;
     display: flex;
     flex: 1 1 0%;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     width: 100%;
     height: 100%;
     min-height: 0;
     background-color: transparent;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     color: #1d2423;
   }
 
@@ -229,11 +230,20 @@ const SLIDE12_CSS = `
   .s12-stage {
     position: relative;
     width: ${STAGE_W}px;
-    height: ${STAGE_H}px;
+    min-height: ${STAGE_H}px;
+    height: auto;
     flex: none;
     transform-origin: center center;
     background-color: transparent;
-    overflow: hidden;
+    margin: auto 0;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+  }
+  .s12-stage-body {
+    position: relative;
+    min-height: 446px;
+    flex: 1 0 auto;
   }
 
   /* ---- 1. Left-aligned Bold Heading ---- */
@@ -353,10 +363,10 @@ const SLIDE12_CSS = `
 
   /* ---- 3. Bottom Bar ---- */
   .s12-bottom-bar {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
+    position: relative;
+    width: 100%;
+    flex: none;
+    margin-top: 10px;
     height: 74px;
     display: flex;
     align-items: center;
@@ -424,10 +434,8 @@ const SLIDE12_CSS = `
   .s12-audio-btn:hover { transform: scale(1.08); opacity: 0.85; }
 
   .s12-captions-panel {
-    position: absolute;
-    bottom: 66px;
-    left: 52px;
-    right: 52px;
+    position: relative;
+    margin: 14px 52px 0;
     background: #143833;
     color: #fff;
     border: 1.5px solid #bddfd8;
@@ -686,8 +694,9 @@ export function Slide12AgeCohortScreen({
       {/* ── Scale-locked desktop stage ── */}
       <div
         className="s12-stage"
-        style={!isMobile ? { transform: `scale(${scale})` } : undefined}
+        style={!isMobile ? { zoom: scale } : undefined}
       >
+        <div className="s12-stage-body">
         <h1 ref={slideTitleRef} tabIndex={-1} id="slide12-title" className="s12-heading">
           {titleText}
         </h1>
@@ -733,6 +742,8 @@ export function Slide12AgeCohortScreen({
               </div>
             );
           })}
+        </div>
+
         </div>
 
         {showCaptions && (

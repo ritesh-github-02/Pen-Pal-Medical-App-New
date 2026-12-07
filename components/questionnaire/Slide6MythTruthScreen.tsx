@@ -226,7 +226,7 @@ const SLIDE6_CSS = `
   position: relative;
   display: flex;
   flex: 1 1 0%;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   width: 100%;
   height: 100%;
@@ -387,6 +387,7 @@ const SLIDE6_CSS = `
   /* ---- 4. Bottom Bar (matches Slides 2, 3, 4, 5, 8 pixel-for-pixel) ---- */
   .s6-bottom-bar {
     position: relative;
+    width: 100%;
     flex: none;
     height: 74px;
     margin-top: 10px;
@@ -716,7 +717,7 @@ export function Slide6MythTruthScreen({
         aria-hidden="true"
       />
 
-      <div className="s6-stage" style={!isMobile ? { transform: `scale(${scale})` } : undefined}>
+      <div className="s6-stage" style={!isMobile ? { zoom: scale } : undefined}>
         <div className="s6-content-wrap">
           <h1 id="s6-heading" ref={headingRef} tabIndex={-1} className="s6-heading">
             {title}

@@ -123,7 +123,7 @@ const SLIDE15_CSS = `
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   background-color: #fafdf3;
   padding: clamp(14px, 2.2vh, 24px) clamp(16px, 3.5vw, 40px) 16px clamp(16px, 3.5vw, 40px);
   overflow-y: auto;
