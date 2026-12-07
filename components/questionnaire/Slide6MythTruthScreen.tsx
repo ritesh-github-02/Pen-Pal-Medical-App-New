@@ -233,7 +233,8 @@ const SLIDE6_CSS = `
   min-height: 0;
   background-color: transparent;
   font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   color: #1d2423;
 }
 
@@ -260,20 +261,22 @@ const SLIDE6_CSS = `
 .s6-stage {
   position: relative;
   width: ${STAGE_W}px;
-  height: ${STAGE_H}px;
+  min-height: ${STAGE_H}px;
+  height: auto;
   flex: none;
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
   transform-origin: center center;
   background-color: transparent;
-  overflow: hidden;
+  overflow: visible;
 }
 
 /* Content wrapper keeps heading and cards perfectly clear of bottom bar */
 .s6-content-wrap {
-  position: absolute;
-  left: 52px;
-  right: 52px;
-  top: 36px;
-  bottom: 74px;
+  position: relative;
+  padding: 36px 52px 0;
+  flex: 1 0 auto;
   display: flex;
   flex-direction: column;
   overflow: visible;
@@ -383,11 +386,10 @@ const SLIDE6_CSS = `
 
   /* ---- 4. Bottom Bar (matches Slides 2, 3, 4, 5, 8 pixel-for-pixel) ---- */
   .s6-bottom-bar {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
+    position: relative;
+    flex: none;
     height: 74px;
+    margin-top: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -458,15 +460,13 @@ const SLIDE6_CSS = `
 
   /* Closed Captions Panel */
   .s6-captions-panel {
-    position: absolute;
-    bottom: 66px;
-    left: 52px;
-    right: 52px;
+    position: relative;
+    margin: 14px 52px 0;
     background: #143833;
     color: #fff;
     border: 1.5px solid #bddfd8;
     border-radius: 12px;
-    padding: 8px 14px;
+    padding: 10px 14px;
     display: flex;
     align-items: flex-start;
     gap: 10px;
