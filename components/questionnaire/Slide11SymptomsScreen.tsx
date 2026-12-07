@@ -488,6 +488,7 @@ const SLIDE11_CSS = `
     min-height: 100% !important;
     border-radius: 0 !important;
     transform: none !important;
+    zoom: 1 !important;
     overflow: visible !important;
     padding: 14px 16px calc(16px + env(safe-area-inset-bottom, 0px)) 16px !important;
     justify-content: space-between !important;
@@ -620,6 +621,7 @@ const SLIDE11_CSS = `
     bottom: auto !important;
     order: 2 !important;
     transform: none !important;
+    zoom: 1 !important;
     width: 100% !important;
     gap: 14px !important;
     justify-content: space-between !important;

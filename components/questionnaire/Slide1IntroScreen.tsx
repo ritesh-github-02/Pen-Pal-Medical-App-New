@@ -238,6 +238,7 @@ const SLIDE1_COMPONENT_CSS = `
       height: auto !important;
       min-height: 100% !important;
       transform: none !important;
+    zoom: 1 !important;
       display: flex !important;
       flex-direction: column !important;
       justify-content: center !important;
@@ -335,6 +336,7 @@ const SLIDE1_COMPONENT_CSS = `
     height: auto !important;
     min-height: 100% !important;
     transform: none !important;
+    zoom: 1 !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: center !important;

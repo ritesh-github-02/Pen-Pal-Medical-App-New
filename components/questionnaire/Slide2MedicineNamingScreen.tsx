@@ -44,6 +44,7 @@ const mobileLayoutCSS = (scope: string) => `
     min-height: 100% !important;
     border-radius: 0 !important;
     transform: none !important;
+    zoom: 1 !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -54,6 +55,7 @@ const mobileLayoutCSS = (scope: string) => `
     overflow: visible !important;
     background-color: transparent !important;
   }
+  ${scope} .s2-stage-body { min-height: 0 !important; }
   ${scope} .s2-banner {
     position: static !important;
     width: 100% !important;
@@ -137,6 +139,7 @@ const mobileLayoutCSS = (scope: string) => `
     position: static !important;
     order: 2 !important;
     transform: none !important;
+    zoom: 1 !important;
     width: 100% !important;
     gap: 14px !important;
     justify-content: space-between !important;

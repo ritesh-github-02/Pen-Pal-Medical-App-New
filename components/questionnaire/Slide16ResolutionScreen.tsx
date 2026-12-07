@@ -109,6 +109,7 @@ const mobileLayoutCSS = (scope: string) => `
     min-height: 100% !important;
     border-radius: 0 !important;
     transform: none !important;
+    zoom: 1 !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -119,6 +120,7 @@ const mobileLayoutCSS = (scope: string) => `
     overflow: visible !important;
     background-color: transparent !important;
   }
+  ${scope} .s16-stage-body { min-height: 0 !important; }
   ${scope} .s16-heading {
     position: static !important;
     width: 100% !important;
@@ -171,7 +173,8 @@ const mobileLayoutCSS = (scope: string) => `
     max-width: 360px !important;
   }
   ${scope} .s16-audio-controls { position: static !important; order: 1 !important; margin: 0 auto !important; }
-  ${scope} .s16-nav-center { position: static !important; order: 2 !important; transform: none !important; width: 100% !important; gap: 14px !important; justify-content: space-between !important; }
+  ${scope} .s16-nav-center { position: static !important; order: 2 !important; transform: none !important;
+    zoom: 1 !important; width: 100% !important; gap: 14px !important; justify-content: space-between !important; }
   ${scope} .s16-btn-nav { flex: 1 1 0% !important; height: 44px !important; min-height: 44px !important; font-size: 16px !important; }
   ${scope} .s16-captions-panel { position: static !important; width: 100% !important; max-width: 360px !important; margin: 0 auto !important; bottom: auto !important; }
 `;

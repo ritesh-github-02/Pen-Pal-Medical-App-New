@@ -98,6 +98,7 @@ const mobileLayout = (scope: string) => `
     min-height: 100% !important;
     border-radius: 0 !important;
     transform: none !important;
+    zoom: 1 !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -154,6 +155,7 @@ const mobileLayout = (scope: string) => `
   }
   ${scope} .s6-card:hover {
     transform: none !important;
+    zoom: 1 !important;
   }
   ${scope} .s6-card:active {
     transform: translateY(0) !important;
@@ -193,6 +195,7 @@ const mobileLayout = (scope: string) => `
     bottom: auto !important;
     order: 2 !important;
     transform: none !important;
+    zoom: 1 !important;
     width: 100% !important;
     gap: 14px !important;
     justify-content: space-between !important;

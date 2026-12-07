@@ -91,6 +91,7 @@ const mobileLayoutCSS = (scope: string) => `
     min-height: 100% !important;
     border-radius: 0 !important;
     transform: none !important;
+    zoom: 1 !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -101,11 +102,13 @@ const mobileLayoutCSS = (scope: string) => `
     overflow: visible !important;
     background-color: transparent !important;
   }
+  ${scope} .s17b-stage-body { min-height: 0 !important; }
   ${scope} .s17b-banner {
     position: static !important;
     left: auto !important;
     top: auto !important;
     transform: none !important;
+    zoom: 1 !important;
     width: 100% !important;
     max-width: 360px !important;
     min-height: auto !important;
@@ -202,7 +205,8 @@ const mobileLayoutCSS = (scope: string) => `
     flex-shrink: 0 !important;
   }
   ${scope} .s17b-audio-controls { position: static !important; right: auto !important; bottom: auto !important; order: 1 !important; margin: 0 auto !important; }
-  ${scope} .s17b-nav-center { position: static !important; left: auto !important; bottom: auto !important; order: 2 !important; transform: none !important; width: 100% !important; gap: 12px !important; justify-content: center !important; flex-wrap: wrap !important; }
+  ${scope} .s17b-nav-center { position: static !important; left: auto !important; bottom: auto !important; order: 2 !important; transform: none !important;
+    zoom: 1 !important; width: 100% !important; gap: 12px !important; justify-content: center !important; flex-wrap: wrap !important; }
   ${scope} .s17b-btn-nav { flex: 0 1 auto !important; height: 44px !important; min-height: 44px !important; padding: 0 18px !important; white-space: nowrap !important; }
   ${scope} .s17b-captions-panel { position: static !important; width: 100% !important; max-width: 360px !important; margin: 0 auto !important; bottom: auto !important; }
 `;

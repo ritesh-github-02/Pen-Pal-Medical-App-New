@@ -44,9 +44,11 @@ const mobileLayoutCSS = (scope: string) => `
     min-height: 100% !important;
     border-radius: 0 !important;
     transform: none !important;
+    zoom: 1 !important;
     overflow: visible !important;
     background-color: transparent !important;
   }
+  ${scope} .s18-stage-body { min-height: 0 !important; }
   ${scope} .s18-capture-surface {
     position: static !important;
     width: 100% !important;
@@ -112,6 +114,7 @@ const mobileLayoutCSS = (scope: string) => `
     right: auto !important;
     bottom: auto !important;
     transform: none !important;
+    zoom: 1 !important;
     width: 100% !important;
     display: flex !important;
     flex-wrap: wrap !important;
@@ -493,6 +496,7 @@ const SLIDE18_CSS = `
       background: #ffffff !important;
       overflow: visible !important;
       transform: none !important;
+    zoom: 1 !important;
       margin: 0 !important;
       padding: 0 !important;
     }
@@ -507,6 +511,7 @@ const SLIDE18_CSS = `
       height: auto !important;
       min-height: 0 !important;
       transform: none !important;
+    zoom: 1 !important;
       overflow: visible !important;
       margin: 0 !important;
       padding: 0 !important;
