@@ -226,7 +226,7 @@ const SLIDE4_CSS = `
     position: absolute;
     left: 54px;
     top: 148px;
-    width: 158px;
+    width: 144px;
     height: 320px;
     pointer-events: none;
     z-index: 5;
@@ -248,7 +248,7 @@ const SLIDE4_CSS = `
   .s4-bubble {
     position: absolute;
     left: 240px;
-    top: 52px;
+    top: 66px;
     width: 446px;
     height: 286px;
     margin: 0;

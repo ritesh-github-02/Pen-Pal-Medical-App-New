@@ -419,7 +419,7 @@ const SLIDE10_CSS = `
   /* Closed Captions Panel */
   .s10-captions-panel {
     position: relative;
-    margin: 14px 52px 0;
+    margin: 23px 52px 0;
     background: #143833;
     color: #fff;
     border: 1.5px solid #bddfd8;
