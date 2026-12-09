@@ -94,11 +94,24 @@ const mobileLayoutCSS = (scope: string) => `
     line-height: 1.4 !important;
   }
   ${scope} .s21-figure {
-    position: static !important;
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
     width: 100% !important;
     max-width: 320px !important;
     height: 168px !important;
     margin: 0 auto !important;
+  }
+  ${scope} .s21-bottle-label {
+    left: 82.6%;
+    top: 71.3%;
+    width: 9.5%;
+    height: 10%;
+    font-size: 4.5px;
+  }
+  ${scope} .s21-bottle-label.is-long {
+    font-size: 4px;
+    line-height: 1.05;
   }
   ${scope} .s21-bottom-bar {
     position: static !important;
@@ -242,6 +255,34 @@ const SLIDE21_CSS = `
     height: 100%;
     object-fit: contain;
     display: block;
+  }
+  .s21-bottle-label {
+   position: absolute;
+    left: 78.2%;
+    top: 74.3%;
+    width: 8.5%;
+    height: 10%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1px;
+    background: #fcebe4;
+    border-radius: 2px;
+    color: #2b2b2b;
+    font-size: 5.5px;
+    font-weight: 700;
+    line-height: 1.05;
+    text-align: center;
+    white-space: normal;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+  }
+  .s21-bottle-label.is-long {
+    font-size: 5px;
+    line-height: 1.05;
   }
 
   /* ---- Captions Drawer ---- */
@@ -410,6 +451,7 @@ export function Slide21WhatNowScreen({
     : "If your child was given formal [name] allergy testing, here are two reasons to consider allergy testing now.";
 
   const titleText = resolveMedicineToken(rawTitle, medicationName, isSpanish);
+  const bottleLabelText = resolveMedicineToken("[name]", medicationName, isSpanish);
 
   const effectiveAudioSrc =
     audioSrc ||
@@ -539,6 +581,9 @@ export function Slide21WhatNowScreen({
             className="s21-image"
             draggable={false}
           />
+          <span className={`s21-bottle-label${bottleLabelText.length > 12 ? " is-long" : ""}`}>
+            {bottleLabelText}
+          </span>
         </figure>
 
         {/* Captions Drawer */}

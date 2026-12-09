@@ -152,18 +152,53 @@ const SLIDE17_CSS = `
   flex: 0 0 auto;
 }
 
+.s17-illustration-stage {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+  container-type: inline-size;
+}
+
 .s17-illustration-img {
-  width: 100%;
-  max-width: 420px;
+  width: auto;
+  max-width: min(100%, 420px);
   height: auto;
   max-height: clamp(220px, 38vh, 300px);
-  object-fit: contain;
   display: block;
   user-select: none;
   background: transparent;
   mix-blend-mode: multiply;
   box-shadow: none;
   filter: none;
+}
+
+.s17-bottle-label {
+  position: absolute;
+  left: 81.8%;
+  top: 72.5%;
+  width: 10.4%;
+  height: 11%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 2px;
+  background: #ede9e0;
+  border-radius: 2px;
+  color: #2b2b2b;
+  font-size: clamp(5.5px, 1.9cqw, 9px);
+  font-weight: 700;
+  line-height: 1.05;
+  text-align: center;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.s17-bottle-label.is-long {
+  font-size: clamp(4.5px, 1.45cqw, 7px);
 }
 
 /* ---------- Captions ---------- */
@@ -369,6 +404,7 @@ export function Slide17WhatNowScreen({
   ];
 
   const titleText = resolveMedicineToken(rawTitle, medicationName, isEs);
+  const bottleLabelText = resolveMedicineToken("[name]", medicationName, isEs);
 
   const effectiveAudioSrc =
     audioSrc ||
@@ -509,16 +545,21 @@ export function Slide17WhatNowScreen({
         </div>
 
         <div className="s17-illustration-wrap" aria-hidden="true">
-          <img
-            src="/images/doctor-consultation.png"
-            alt={
-              isEs
-                ? "Madre e hija consultando con la pediatra sobre las pruebas de alergia"
-                : "Mother and daughter consulting with pediatrician about allergy testing"
-            }
-            className="s17-illustration-img"
-            draggable={false}
-          />
+          <div className="s17-illustration-stage">
+            <img
+              src="/images/doctor-consultation.png"
+              alt={
+                isEs
+                  ? "Madre e hija consultando con la pediatra sobre las pruebas de alergia"
+                  : "Mother and daughter consulting with pediatrician about allergy testing"
+              }
+              className="s17-illustration-img"
+              draggable={false}
+            />
+            <span className={`s17-bottle-label${bottleLabelText.length > 12 ? " is-long" : ""}`}>
+              {bottleLabelText}
+            </span>
+          </div>
         </div>
       </main>
 
