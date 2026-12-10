@@ -144,13 +144,13 @@ const mobileLayoutCSS = (scope: string) => `
     z-index: 2 !important;
   }
   ${scope} .s3-bubble-text {
-    font-size: clamp(13.5px, 4.3cqw, 16px) !important;
-    line-height: 1.2 !important;
+    font-size: clamp(16px, 5cqw, 19px) !important;
+    line-height: 1.25 !important;
     text-wrap: balance !important;
   }
   ${scope} .s3-bubble-text--long {
-    font-size: clamp(11.5px, 3.6cqw, 13.8px) !important;
-    line-height: 1.2 !important;
+    font-size: clamp(13.5px, 4.2cqw, 16px) !important;
+    line-height: 1.22 !important;
   }
   ${scope} .s3-nurse {
     position: relative !important;
@@ -326,8 +326,8 @@ const SLIDE3_CSS = `
   .s3-bubble-text {
     margin: 0;
     padding: 0;
-    font-size: 16px;
-    line-height: 1.48;
+    font-size: 20px;
+    line-height: 1.38;
     font-weight: 500;
     color: #1d2423;
     text-align: center;
