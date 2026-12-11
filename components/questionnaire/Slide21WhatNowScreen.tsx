@@ -447,8 +447,8 @@ export function Slide21WhatNowScreen({
   }, []);
 
   const rawTitle = isSpanish
-    ? "Si a su hijo se le ofreció una prueba formal de alergia a [name], aquí hay dos razones para considerar la prueba de alergia ahora."
-    : "If your child was given formal [name] allergy testing, here are two reasons to consider allergy testing now.";
+    ? "Si a su hijo no se le ofreció una prueba formal de alergia a [name], aquí hay dos razones para considerar la prueba de alergia ahora."
+    : "If your child was not given formal [name] allergy testing, here are two reasons to consider allergy testing now.";
 
   const titleText = resolveMedicineToken(rawTitle, medicationName, isSpanish);
   const bottleLabelText = resolveMedicineToken("[name]", medicationName, isSpanish);

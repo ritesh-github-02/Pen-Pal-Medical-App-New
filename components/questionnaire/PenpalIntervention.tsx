@@ -2705,12 +2705,15 @@ function SurveySingleChoice({
             {/* Modal 7-4-1 Heading */}
             <h3
               id="medicine-modal-title"
-              className="text-base sm:text-lg font-black text-[#2d221b] text-center mb-4 leading-snug"
+              className="text-base sm:text-lg font-black text-[#2d221b] text-center mb-1 leading-snug"
             >
               {isSpanish
                 ? "¿Qué medicamento le dieron a su hijo para tratar la reacción alérgica?"
                 : "What medicine was given to your child for the reaction?"}
             </h3>
+            <p className="text-xs sm:text-sm font-medium text-[#4a6b65] text-center mb-4">
+              {isSpanish ? "Seleccione todo lo que corresponda" : "Select all that apply"}
+            </p>
 
             {/* 4 Options Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5 mb-4">

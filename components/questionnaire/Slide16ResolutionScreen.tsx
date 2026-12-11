@@ -1125,6 +1125,9 @@ export function Slide16ResolutionScreen({
               {isSpanish
                 ? "¿Qué medicamento le dieron a su hijo para la reacción?"
                 : "What medicine was given to your child for the reaction?"}
+              <span style={{ display: "block", fontSize: "13px", fontWeight: 500, color: "#4a6b65", marginTop: "4px" }}>
+                {isSpanish ? "Seleccione todo lo que corresponda" : "Select all that apply"}
+              </span>
             </h2>
 
             <div className="s16-modal17-grid">

@@ -1593,6 +1593,9 @@ export function Slide15ResolutionScreen({
                 {isEs
                   ? "¿Qué medicamento le dieron a su hijo para la reacción?"
                   : "What medicine was given to your child for the reaction?"}
+                <span style={{ display: "block", fontSize: "13px", fontWeight: 500, color: "#4a6b65", marginTop: "2px" }}>
+                  {isEs ? "Seleccione todo lo que corresponda" : "Select all that apply"}
+                </span>
               </h2>
               <button
                 type="button"
