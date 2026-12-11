@@ -1165,6 +1165,7 @@ export function Slide16ResolutionScreen({
                   setTimeout(() => setModal18Open(true), 150);
                 }}
                 className="s16-more-questions-btn"
+                style={{ background: "#2b7a85", color: "#ffffff", borderColor: "#1f5f68" }}
               >
                 <span>{isSpanish ? "Más preguntas >>" : "More Questions >>"}</span>
               </button>

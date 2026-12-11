@@ -543,7 +543,7 @@ const SLIDE11_CSS = `
 
   .s11-chip {
     padding: 7px 11px !important;
-    font-size: 13.5px !important;
+    font-size: 19px !important;
     line-height: 1.25 !important;
     white-space: normal !important;
     flex-shrink: 1 !important;
@@ -565,11 +565,11 @@ const SLIDE11_CSS = `
   }
 
   .s11-other-label {
-    font-size: 13.5px !important;
+    font-size: 19px !important;
   }
 
   .s11-other-input {
-    font-size: 14px !important;
+    font-size: 19px !important;
     padding: 8px 10px !important;
   }
 
@@ -643,7 +643,7 @@ const SLIDE11_CSS = `
     max-width: 360px !important;
     margin: 0 auto !important;
     padding: 8px 12px !important;
-    font-size: 13.5px !important;
+    font-size: 19px !important;
   }
 }
 `;
