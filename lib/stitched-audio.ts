@@ -6,31 +6,32 @@
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
-export function getMedicineAudioFile(medicationName?: string): string {
+export function getMedicineAudioFile(medicationName?: string, isEs = false): string {
   const normalized = (medicationName || "penicillin")
     .trim()
     .toLowerCase()
     .replace(/["']/g, "");
+  const lang = isEs ? "es" : "en";
 
   if (normalized.includes("clavulanate") || normalized.includes("clavulanato")) {
-    return "med_amoxicillin_clavulanate_en.mp3";
+    return `med_amoxicillin_clavulanate_${lang}.mp3`;
   }
   if (normalized.includes("augmentin")) {
-    return "med_augmentin_en.mp3";
+    return `med_augmentin_${lang}.mp3`;
   }
   if (normalized.includes("amoxicillin") || normalized.includes("amoxicilina")) {
-    return "med_amoxicillin_en.mp3";
+    return `med_amoxicillin_${lang}.mp3`;
   }
   if (normalized.includes("pink") || normalized.includes("rosa")) {
-    return "med_pink_medicine_en.mp3";
+    return `med_pink_medicine_${lang}.mp3`;
   }
-  return "med_penicillin_en.mp3";
+  return `med_penicillin_${lang}.mp3`;
 }
 
 export function getSlide3Clips(medicationName?: string, isEs = false): string[] {
-  const medFile = getMedicineAudioFile(medicationName);
-  const medPath = `${BASE_PATH}/audio/en/medicines/${medFile}`;
   const lang = isEs ? "es" : "en";
+  const medFile = getMedicineAudioFile(medicationName, isEs);
+  const medPath = `${BASE_PATH}/audio/${lang}/medicines/${medFile}`;
   return [
     `${BASE_PATH}/audio/${lang}/slides/slide3_part1_${lang}.mp3`,
     medPath,
