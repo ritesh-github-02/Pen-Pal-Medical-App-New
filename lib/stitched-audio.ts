@@ -1,0 +1,106 @@
+/**
+ * Web Audio API helper for stitching multiple MP3 clips into one seamless track.
+ * Trims leading/trailing silent padding from each decoded MP3 buffer so there
+ * are no choppy gaps between dynamic medicine clips and static slide parts.
+ */
+
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+export function getMedicineAudioFile(medicationName?: string): string {
+  const normalized = (medicationName || "penicillin")
+    .trim()
+    .toLowerCase()
+    .replace(/["']/g, "");
+
+  if (normalized.includes("clavulanate") || normalized.includes("clavulanato")) {
+    return "med_amoxicillin_clavulanate_en.mp3";
+  }
+  if (normalized.includes("augmentin")) {
+    return "med_augmentin_en.mp3";
+  }
+  if (normalized.includes("amoxicillin") || normalized.includes("amoxicilina")) {
+    return "med_amoxicillin_en.mp3";
+  }
+  if (normalized.includes("pink") || normalized.includes("rosa")) {
+    return "med_pink_medicine_en.mp3";
+  }
+  return "med_penicillin_en.mp3";
+}
+
+export function getSlide3EnglishClips(medicationName?: string): string[] {
+  const medFile = getMedicineAudioFile(medicationName);
+  const medPath = `${BASE_PATH}/audio/en/medicines/${medFile}`;
+  return [
+    `${BASE_PATH}/audio/en/slides/slide3_part1_en.mp3`,
+    medPath,
+    `${BASE_PATH}/audio/en/slides/slide3_part2_en.mp3`,
+    medPath,
+    `${BASE_PATH}/audio/en/slides/slide3_part3_en.mp3`,
+  ];
+}
+
+function findTrimBounds(buffer: AudioBuffer, threshold = 0.004): { start: number; end: number } {
+  const { numberOfChannels, length } = buffer;
+  let start = 0;
+  let end = length;
+
+  // Find first non-silent sample
+  outerStart: for (let i = 0; i < length; i++) {
+    for (let ch = 0; ch < numberOfChannels; ch++) {
+      if (Math.abs(buffer.getChannelData(ch)[i]) > threshold) {
+        start = Math.max(0, i - 120); // keep ~2.5ms lead-in
+        break outerStart;
+      }
+    }
+  }
+
+  // Find last non-silent sample
+  outerEnd: for (let i = length - 1; i >= start; i--) {
+    for (let ch = 0; ch < numberOfChannels; ch++) {
+      if (Math.abs(buffer.getChannelData(ch)[i]) > threshold) {
+        end = Math.min(length, i + 240); // keep ~5ms tail
+        break outerEnd;
+      }
+    }
+  }
+
+  return { start, end: Math.max(start, end) };
+}
+
+export async function buildStitchedBuffer(
+  ctx: AudioContext,
+  urls: string[]
+): Promise<AudioBuffer> {
+  const decoded = await Promise.all(
+    urls.map(async (url) => {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`Failed to fetch audio: ${url}`);
+      const arr = await res.arrayBuffer();
+      return ctx.decodeAudioData(arr);
+    })
+  );
+
+  const trimmed = decoded.map((buf) => ({
+    buf,
+    ...findTrimBounds(buf),
+  }));
+
+  const sampleRate = decoded[0].sampleRate;
+  const channels = Math.max(...decoded.map((b) => b.numberOfChannels));
+  const totalLength = trimmed.reduce((sum, t) => sum + (t.end - t.start), 0);
+
+  const output = ctx.createBuffer(channels, Math.max(1, totalLength), sampleRate);
+  let offset = 0;
+
+  for (const { buf, start, end } of trimmed) {
+    const sliceLen = end - start;
+    for (let ch = 0; ch < channels; ch++) {
+      const srcCh = buf.getChannelData(Math.min(ch, buf.numberOfChannels - 1));
+      const dstCh = output.getChannelData(ch);
+      dstCh.set(srcCh.subarray(start, end), offset);
+    }
+    offset += sliceLen;
+  }
+
+  return output;
+}
