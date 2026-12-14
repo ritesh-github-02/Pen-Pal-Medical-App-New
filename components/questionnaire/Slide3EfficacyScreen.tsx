@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { resolveMedicineToken as engineResolveMedicineToken } from "@/lib/token-engine";
-import { buildStitchedBuffer, getSlide3EnglishClips } from "@/lib/stitched-audio";
+import { buildStitchedBuffer, getSlide3Clips } from "@/lib/stitched-audio";
 
 // ============================================================================
 // Types & Interfaces
@@ -631,54 +631,42 @@ export function Slide3EfficacyScreen({
         : isEs ? "Narración de audio pausada" : "Audio narration paused"
     );
 
-    if (!isEs) {
-      if (willPlay) {
-        try {
-          const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-          if (!audioCtxRef.current) {
-            audioCtxRef.current = new AudioCtx();
-          }
-          const ctx = audioCtxRef.current;
-          if (ctx.state === "suspended") {
-            await ctx.resume();
-          }
-          if (!stitchedBufferRef.current) {
-            const clips = getSlide3EnglishClips(medicationName);
-            stitchedBufferRef.current = await buildStitchedBuffer(ctx, clips);
-          }
-          stopWebAudio();
-          const source = ctx.createBufferSource();
-          source.buffer = stitchedBufferRef.current;
-          source.connect(ctx.destination);
-          const offset = pauseOffsetRef.current;
-          source.onended = () => {
-            sourceNodeRef.current = null;
-            pauseOffsetRef.current = 0;
-            setAudioPlaying(false);
-          };
-          startedAtRef.current = ctx.currentTime - offset;
-          source.start(0, offset);
-          sourceNodeRef.current = source;
-          setAudioPlaying(true);
-        } catch {
-          setAudioPlaying(false);
+    if (willPlay) {
+      try {
+        const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        if (!audioCtxRef.current) {
+          audioCtxRef.current = new AudioCtx();
         }
-      } else {
-        if (audioCtxRef.current && sourceNodeRef.current) {
-          pauseOffsetRef.current = Math.max(0, audioCtxRef.current.currentTime - startedAtRef.current);
+        const ctx = audioCtxRef.current;
+        if (ctx.state === "suspended") {
+          await ctx.resume();
+        }
+        if (!stitchedBufferRef.current) {
+          const clips = getSlide3Clips(medicationName, isEs);
+          stitchedBufferRef.current = await buildStitchedBuffer(ctx, clips);
         }
         stopWebAudio();
+        const source = ctx.createBufferSource();
+        source.buffer = stitchedBufferRef.current;
+        source.connect(ctx.destination);
+        const offset = pauseOffsetRef.current;
+        source.onended = () => {
+          sourceNodeRef.current = null;
+          pauseOffsetRef.current = 0;
+          setAudioPlaying(false);
+        };
+        startedAtRef.current = ctx.currentTime - offset;
+        source.start(0, offset);
+        sourceNodeRef.current = source;
+        setAudioPlaying(true);
+      } catch {
         setAudioPlaying(false);
       }
-      return;
-    }
-
-    if (willPlay) {
-      if (el && el.src && !el.src.endsWith(".undefined")) {
-        el.play().catch(() => setAudioPlaying(false));
-      }
     } else {
-      el?.pause();
+      if (audioCtxRef.current && sourceNodeRef.current) {
+        pauseOffsetRef.current = Math.max(0, audioCtxRef.current.currentTime - startedAtRef.current);
+      }
+      stopWebAudio();
       setAudioPlaying(false);
     }
   };

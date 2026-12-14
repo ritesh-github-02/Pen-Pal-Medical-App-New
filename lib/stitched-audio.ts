@@ -27,16 +27,21 @@ export function getMedicineAudioFile(medicationName?: string): string {
   return "med_penicillin_en.mp3";
 }
 
-export function getSlide3EnglishClips(medicationName?: string): string[] {
+export function getSlide3Clips(medicationName?: string, isEs = false): string[] {
   const medFile = getMedicineAudioFile(medicationName);
   const medPath = `${BASE_PATH}/audio/en/medicines/${medFile}`;
+  const lang = isEs ? "es" : "en";
   return [
-    `${BASE_PATH}/audio/en/slides/slide3_part1_en.mp3`,
+    `${BASE_PATH}/audio/${lang}/slides/slide3_part1_${lang}.mp3`,
     medPath,
-    `${BASE_PATH}/audio/en/slides/slide3_part2_en.mp3`,
+    `${BASE_PATH}/audio/${lang}/slides/slide3_part2_${lang}.mp3`,
     medPath,
-    `${BASE_PATH}/audio/en/slides/slide3_part3_en.mp3`,
+    `${BASE_PATH}/audio/${lang}/slides/slide3_part3_${lang}.mp3`,
   ];
+}
+
+export function getSlide3EnglishClips(medicationName?: string): string[] {
+  return getSlide3Clips(medicationName, false);
 }
 
 function findTrimBounds(buffer: AudioBuffer, threshold = 0.004): { start: number; end: number } {
