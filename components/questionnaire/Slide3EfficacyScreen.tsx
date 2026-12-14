@@ -144,12 +144,12 @@ const mobileLayoutCSS = (scope: string) => `
     z-index: 2 !important;
   }
   ${scope} .s3-bubble-text {
-    font-size: clamp(14.5px, 4.1cqw, 16.5px) !important;
+    font-size: clamp(12px, 4.1cqw, 16.5px) !important;
     line-height: 1.22 !important;
     text-wrap: balance !important;
   }
   ${scope} .s3-bubble-text--long {
-    font-size: clamp(13px, 3.6cqw, 14.8px) !important;
+    font-size: clamp(12px, 3.6cqw, 14.8px) !important;
     line-height: 1.2 !important;
   }
   ${scope} .s3-nurse {
