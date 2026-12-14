@@ -19,7 +19,7 @@ export const LIKELIHOOD_OPTIONS: LikelihoodOption[] = [
   {
     value: "extremely_likely",
     labelEn: "Extremely likely",
-    labelEs: "Extremadamente probable",
+    labelEs: "Muy probable",
   },
   {
     value: "likely",
@@ -34,12 +34,12 @@ export const LIKELIHOOD_OPTIONS: LikelihoodOption[] = [
   {
     value: "unlikely",
     labelEn: "Unlikely",
-    labelEs: "Poco probable",
+    labelEs: "Improbable",
   },
   {
     value: "extremely_unlikely",
     labelEn: "Extremely unlikely",
-    labelEs: "Extremadamente improbable",
+    labelEs: "Muy improbable",
   },
 ];
 
@@ -597,7 +597,7 @@ export function Slide17bLikelihoodScreen({
   }, []);
 
   const rawQuestion = isSpanish
-    ? "¿Qué tan probable es que hable con el médico de su hijo sobre la prueba de alergia a [name]?"
+    ? "¿Qué tan probable es que hable con el médico de su hijo sobre las pruebas de alergia a [name]?"
     : "How likely are you to speak to your child's doctor about [name] allergy testing?";
 
   const questionTitle = resolveMedicineToken(rawQuestion, medicationName, isSpanish);
@@ -611,7 +611,7 @@ export function Slide17bLikelihoodScreen({
   const effectiveTranscript =
     transcriptText ||
     (isSpanish
-      ? `${questionTitle}. Extremadamente probable, Probable, Inseguro, Poco probable, Extremadamente improbable. Gracias por completar PEN-PAL.`
+      ? `${questionTitle}. Muy probable, Probable, No estoy seguro/a, Improbable, Muy improbable. Gracias por completar PEN-PAL.`
       : `${questionTitle}. Extremely likely, Likely, Unsure, Unlikely, Extremely unlikely. Thank you for completing PEN-PAL.`);
 
   const stopAudio = () => {

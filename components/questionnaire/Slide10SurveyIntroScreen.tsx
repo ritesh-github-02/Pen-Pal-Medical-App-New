@@ -499,7 +499,7 @@ export function Slide10SurveyIntroScreen({
   const effectiveTranscript =
     transcriptText ||
     (isEs
-      ? "El siguiente conjunto de preguntas puede ayudarlo a usted y al médico a decidir qué es lo mejor para su hijo."
+      ? "El siguiente grupo de preguntas puede ayudarle a usted y al médico a determinar qué es lo mejor para su hijo."
       : "The next set of questions can help you and the doctor see what\u2019s best for your child.");
 
   // Sync audio element events & clean up on unmount / step change
@@ -680,9 +680,9 @@ export function Slide10SurveyIntroScreen({
             <h1 id="s10b-heading" ref={headingRef} tabIndex={-1} className="s10b-bubble-text">
               {isEs ? (
                 <>
-                  <span className="s10b-bubble-line">El siguiente conjunto de preguntas</span>{" "}
-                  <span className="s10b-bubble-line">puede ayudarlo a usted y al médico</span>{" "}
-                  <span className="s10b-bubble-line">a decidir qué es mejor para su hijo.</span>
+                  <span className="s10b-bubble-line">El siguiente grupo de preguntas</span>{" "}
+                  <span className="s10b-bubble-line">puede ayudarle a usted y al médico</span>{" "}
+                  <span className="s10b-bubble-line">a determinar qué es lo mejor para su hijo.</span>
                 </>
               ) : (
                 <>

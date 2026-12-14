@@ -32,24 +32,24 @@ const COPY = {
   },
   intro: {
     en: "There is a test that can determine if your child can safely take penicillin.",
-    es: "Existe una prueba que puede determinar si su hijo puede tomar penicilina de manera segura.",
+    es: "Existe una prueba que puede determinar si su hijo puede tomar penicilina de forma segura.",
   },
   subtitle: {
     en: "Testing is safe and done in the office",
-    es: "Las pruebas son seguras y se realizan en el consultorio",
+    es: "La prueba es segura y se realiza en el consultorio",
   },
   bullets: [
     {
       en: "For the test, kids take [name] by mouth and are monitored in a doctor\u2019s office for about an hour.",
-      es: "Para la prueba, los niños toman [name] por vía oral y se les monitorea en el consultorio médico durante aproximadamente una hora.",
+      es: "Para la prueba, los niños toman [name] por vía oral y se les mantiene bajo observación en el consultorio del médico durante aproximadamente una hora.",
     },
     {
       en: "Your child can help decide whether they want to take [name] as a liquid or chewable tablet.",
-      es: "Su hijo puede ayudar a decidir si quiere tomar [name] en forma líquida o en tabletas masticables.",
+      es: "Su hijo puede ayudar a decidir si quiere tomar [name] en forma líquida o en comprimidos masticables.",
     },
     {
       en: "Fortunately, kids tend to like the way [name] tastes!",
-      es: "¡Afortunadamente, a los niños les suele gustar el sabor de [name]!",
+      es: "¡Afortunadamente, a los niños suele gustarles el sabor de [name]!",
     },
   ],
 } as const;

@@ -482,16 +482,16 @@ export function Slide5PrevalenceScreen({
 
   const titleSpanish = (
     <>
-      La mayoría de las personas que piensan que son alérgicas a la penicilina pueden tomarla de manera segura. De cada{" "}
-      <strong className="s5-bold">100</strong> niños con una alergia a {medName},{" "}
-      <strong className="s5-bold">95</strong> pueden tomar {medName} sin tener una reacción.
+      La mayoría de las personas que creen que son alérgicas a la penicilina pueden tomarla sin problemas. De cada{" "}
+      <strong className="s5-bold">100</strong> niños con alergia a {medName},{" "}
+      <strong className="s5-bold">95</strong> pueden tomarla sin tener una reacción.
     </>
   );
 
   const effectiveTranscript =
     transcriptText ||
     (isEs
-      ? `¿Sabías que...? La mayoría de las personas que piensan que son alérgicas a la penicilina pueden tomarla de manera segura. De cada 100 niños con una alergia a ${medName}, 95 pueden tomar ${medName} sin tener una reacción.`
+      ? `¿Sabía que? La mayoría de las personas que creen que son alérgicas a la penicilina pueden tomarla sin problemas. De cada 100 niños con alergia a ${medName}, 95 pueden tomarla sin tener una reacción.`
       : `Did You Know? Most people who think they are allergic to penicillin can safely take it. Out of 100 kids with ${article} ${medName} allergy, 95 can take ${medName} without having a reaction.`);
 
   const effectiveAudioSrc =
@@ -605,7 +605,7 @@ export function Slide5PrevalenceScreen({
         {/* 1. "Did You Know?" Yellow Pill Badge */}
         <div className="s5-badge" aria-hidden="true">
           <span className="s5-badge-title">
-            {isEs ? "¿Sabías que...?" : "Did You Know?"}
+            {isEs ? "¿Sabía que?" : "Did You Know?"}
           </span>
         </div>
 

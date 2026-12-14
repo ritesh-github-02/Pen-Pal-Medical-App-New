@@ -28,16 +28,16 @@ const STAGE_H = 530;
 const COPY = {
   title: {
     en: "Why does this matter?",
-    es: "¿Por qué es importante esto?",
+    es: "¿Por qué esto es importante?",
   },
   intro: {
     en: "When a child needs antibiotics and is believed to have an allergy to [name], they receive different antibiotics that...",
-    es: "Cuando un niño necesita antibióticos y se cree que tiene alergia a [name], recibe diferentes antibióticos que...",
+    es: "Cuando un niño necesita antibióticos y se cree que tiene alergia a [name], recibe antibióticos diferentes que...",
   },
   bullets: [
     {
       en: "Are more likely to cause diarrhea or other side effects",
-      es: "Tienen más probabilidades de causar diarrea u otros efectos secundarios",
+      es: "Tienen mayor probabilidad de causar diarrea u otros efectos secundarios.",
     },
     {
       en: "Cost more than [name]",
@@ -49,7 +49,7 @@ const COPY = {
     },
     {
       en: "May make an infection harder to treat in the future",
-      es: "Pueden hacer que una infección sea más difícil de tratar en el futuro",
+      es: "Pueden provocar que una infección sea más difícil de tratar en el futuro",
     },
   ],
 } as const;

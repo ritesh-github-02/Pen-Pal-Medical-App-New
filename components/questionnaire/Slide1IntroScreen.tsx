@@ -487,13 +487,13 @@ export const Slide1IntroScreen = memo(function Slide1IntroScreen({
   const introSubtitle =
     description ||
     (isSpanish
-      ? "Padres Involucrados en Alergias a la Penicilina"
+      ? "Padres informados e involucrados en el tema de las alergias a la penicilina"
       : "Parents Engaged in Penicillin Allergies");
 
   const rawCopy =
     content ||
     (isSpanish
-      ? "¡Hola! Soy la enfermera Anna. Hablemos sobre las alergias a la penicilina en los niños."
+      ? "¡Hola! Soy la enfermera Anna. Hablemos de las alergias a la penicilina en los niños."
       : "Hi! I'm nurse Anna. Let's talk about penicillin allergies in kids.");
 
   const mainCopy = rawCopy.replace(/\s*(Get started\.?|¡Comenzar!?)\s*$/i, "").trim();
@@ -507,7 +507,7 @@ export const Slide1IntroScreen = memo(function Slide1IntroScreen({
   const effectiveTranscript =
     transcriptText ||
     (isSpanish
-      ? "PEN-PAL. Padres Involucrados en Alergias a la Penicilina. ¡Hola! Soy la enfermera Anna. Hablemos sobre las alergias a la penicilina en los niños."
+      ? "PEN-PAL. Padres informados e involucrados en el tema de las alergias a la penicilina. ¡Hola! Soy la enfermera Anna. Hablemos de las alergias a la penicilina en los niños."
       : "PEN-PAL. Parents Engaged in Penicillin Allergies. Hi! I'm nurse Anna. Let's talk about penicillin allergies in kids.");
 
   const handleStart = useCallback(() => {

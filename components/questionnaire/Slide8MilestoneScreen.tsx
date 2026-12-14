@@ -497,7 +497,7 @@ export function Slide8MilestoneScreen({
   const effectiveTranscript =
     transcriptText ||
     (isEs
-      ? "¡Buen trabajo! ¡Ahora ya sabe lo que es verdad sobre las alergias a la penicilina!"
+      ? "¡Buen trabajo! ¡Ahora ya sabe lo que es cierto sobre las alergias a la penicilina!"
       : "Great job! Now you know what is true about penicillin allergies!");
 
   // Sync audio element events & clean up on unmount / step change

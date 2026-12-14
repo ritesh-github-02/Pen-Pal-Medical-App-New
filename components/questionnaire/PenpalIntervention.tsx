@@ -142,12 +142,6 @@ export default function PenpalIntervention() {
         }
         const targetUrl = `/${targetLocale}${currentPath}?${searchParams.toString()}`;
         window.history.replaceState(null, "", targetUrl);
-        // Cleanly update Next.js router locale
-        try {
-          router.replace(`${currentPath}?${searchParams.toString()}`, { locale: targetLocale });
-        } catch {
-          // fallback
-        }
       }
     } catch (e) {
       console.warn("URL update warning:", e);
@@ -736,7 +730,7 @@ export default function PenpalIntervention() {
                       <div
                         className="inline-block bg-[#82bdad] text-[#193630] font-bold py-2.5 px-8 rounded-full text-xs sm:text-sm shadow-sm border border-[#71ad9d] select-none cursor-default"
                       >
-                        {locale === "es" ? "Puede cerrar esta ventana" : "You can close this window"}
+                        {locale === "es" ? "Ahora puede cerrar esta ventana de forma segura." : "You can close this window"}
                       </div>
                     </div>
                   </div>

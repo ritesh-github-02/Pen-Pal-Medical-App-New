@@ -18,7 +18,7 @@ export interface OnsetOption {
 export const ONSET_OPTIONS: OnsetOption[] = [
   { value: "less_than_1_hour", labelEn: "<1 hour", labelEs: "<1 hora" },
   { value: "1_to_24_hours", labelEn: "1-24 hours", labelEs: "1-24 horas" },
-  { value: "more_than_24_hours", labelEn: "24+ hours", labelEs: "24+ horas" },
+  { value: "more_than_24_hours", labelEn: "24+ hours", labelEs: "Más de 24 horas" },
   { value: "unsure", labelEn: "Unsure/I don\u2019t know", labelEs: "No estoy seguro" },
 ];
 

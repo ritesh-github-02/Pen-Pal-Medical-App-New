@@ -555,7 +555,7 @@ export function Slide2MedicineNamingScreen({
   const effectiveTranscript =
     transcriptText ||
     (isEs
-      ? "Seleccione cómo llama a la penicilina. Tiene muchos nombres diferentes."
+      ? "Seleccione cómo le llama a la penicilina. ¡Tiene muchos nombres diferentes!"
       : "Select what you call penicillin. It has lots of different names!");
 
   const effectiveAudioSrc =
@@ -669,7 +669,7 @@ export function Slide2MedicineNamingScreen({
         <div className="s2-banner">
           <h1 id="slide2-heading" ref={headingRef} tabIndex={-1} className="s2-heading">
             {isEs
-              ? "Seleccione cómo llama a la penicilina. ¡Tiene muchos nombres diferentes!"
+              ? "Seleccione cómo le llama a la penicilina. ¡Tiene muchos nombres diferentes!"
               : "Select what you call penicillin. It has lots of different names!"}
           </h1>
         </div>

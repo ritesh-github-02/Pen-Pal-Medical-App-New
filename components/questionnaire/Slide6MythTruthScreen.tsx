@@ -36,41 +36,41 @@ const MYTHS: MythTruthItem[] = [
     mythEn:
       "Myth 1 - If a child gets a rash when taking [name], it means they are allergic to [name].",
     mythEs:
-      "Mito 1 - Si un niño tiene sarpullido al tomar [name], significa que es alérgico a [name].",
+      "Mito 1: Si a un niño le sale un sarpullido al tomar [name], significa que es alérgico a [name].",
     truthEn:
       "Truth - A rash does not always mean an allergy. Rashes are common in kids, especially when they are sick. The underlying illness may have caused the rash.",
     truthEs:
-      "Verdad - Un sarpullido no siempre significa alergia. Los sarpullidos son comunes en los niños, especialmente cuando están enfermos. La enfermedad subyacente puede haber causado el sarpullido.",
+      "Verdadero: Una erupción no siempre significa una alergia. Las erupciones son comunes en los niños, especialmente cuando están enfermos. La enfermedad subyacente puede haber causado el sarpullido.",
   },
   {
     id: 2,
     mythEn:
       "Myth 2 - If a child gets a belly ache or has diarrhea while taking [name], it means they are allergic to [name].",
     mythEs:
-      "Mito 2 - Si un niño tiene dolor de estómago o diarrea mientras toma [name], significa que es alérgico a [name].",
+      "Mito 2: Si un niño tiene dolor de estómago o diarrea mientras toma [name], significa que es alérgico a [name].",
     truthEn: "Truth - Belly aches and diarrhea are common side effects of antibiotics.",
-    truthEs: "Verdad - Los dolores de estómago y la diarrea son efectos secundarios comunes de los antibióticos.",
+    truthEs: "Verdadero: Los dolores de estómago y la diarrea son efectos secundarios comunes de los antibióticos.",
   },
   {
     id: 3,
     mythEn: "Myth 3 - If a parent is allergic to penicillin, their child will be too.",
-    mythEs: "Mito 3 - Si uno de los padres es alérgico a la penicilina, su hijo también lo será.",
+    mythEs: "Mito 3: Si uno de los padres es alérgico a la penicilina, su hijo también lo será.",
     truthEn: "Truth - A penicillin allergy is not passed down from a parent to child.",
-    truthEs: "Verdad - La alergia a la penicilina no se transmite de padres a hijos.",
+    truthEs: "Verdadero: La alergia a la penicilina no se hereda de padres a hijos.",
   },
   {
     id: 4,
     mythEn: "Myth 4 - If a child has a [name] allergy, they will always have it.",
-    mythEs: "Mito 4 - Si un niño tiene alergia a [name], siempre la tendrá.",
+    mythEs: "Mito 4: Si un niño es alérgico a [name], lo será para siempre.",
     truthEn: "Truth - A child may outgrow their allergy to [name].",
-    truthEs: "Verdad - Un niño puede superar su alergia a [name].",
+    truthEs: "Verdadero: La alergia a [name] puede desaparecer a medida que el niño crece.",
   },
 ];
 
 const TITLE_EN =
   "Why are so many kids thought to have a penicillin allergy when they don't? Click each box to reveal the truth!";
 const TITLE_ES =
-  "¿Por qué se piensa que tantos niños tienen alergia a la penicilina cuando no es así? ¡Haga clic en cada cuadro para revelar la verdad!";
+  "¿Por qué se cree que tantos niños tienen alergia a la penicilina cuando no la tienen? ¡Haga clic en cada casilla para descubrir la verdad!";
 
 /** The "Myth 1 -" / "Truth -" prefixes are already shown by the status tag. */
 const stripPrefix = (text: string) =>

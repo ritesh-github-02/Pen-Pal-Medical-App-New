@@ -487,7 +487,7 @@ export function Slide4AllergyBarrierScreen({
   }, [showCaptions, isEs]);
 
   const rawText = isEs
-    ? "[Name] es uno de los mejores antibióticos. Pero muchos niños no lo reciben porque se cree que son alérgicos a él."
+    ? "[Name] es uno de los mejores antibióticos. Sin embargo muchos niños no reciben este medicamento porque se cree que tienen alergia."
     : "[Name] is one of the best antibiotics. But many kids do not get it because they are believed to be allergic to it.";
 
   const resolvedName =

@@ -564,12 +564,12 @@ export function Slide3EfficacyScreen({
   const rawHeadingEn =
     "Many kids have had [name] because it's the best for treating common ear, sinus and throat infections. It is also one of the best antibiotics in adults, too.";
   const rawHeadingEs =
-    "Muchos niños han tomado [name] porque es el mejor para tratar infecciones comunes de oído, senos paranasales y garganta. También es uno de los mejores antibióticos para adultos.";
+    "Muchos niños han tomado [name] porque es lo mejor para tratar las infecciones comunes de oído, sinusitis y garganta. También es uno de los mejores antibióticos para adultos.";
 
   const headingText = resolveMedicineToken(isEs ? rawHeadingEs : rawHeadingEn, rawMed, isEs);
 
   const bubbleText = isEs
-    ? `${capMed} es un medicamento maravilloso, pero como todos los antibióticos no funciona bien para los resfriados comunes o la gripe.`
+    ? `${capMed} es un medicamento milagroso, pero, como todos los antibióticos, no funciona bien para los resfriados comunes ni para la gripe.`
     : `${capMed} is a wonder drug, but like all antibiotics it doesn't work well for common colds or the flu.`;
 
   const effectiveTranscript = transcriptText || `${headingText} ${bubbleText}`;
