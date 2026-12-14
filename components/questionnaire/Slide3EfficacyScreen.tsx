@@ -128,7 +128,7 @@ const mobileLayoutCSS = (scope: string) => `
     top: auto !important;
     width: 100% !important;
     max-width: 374px !important;
-    aspect-ratio: 490 / 175 !important;
+    aspect-ratio: 490 / 215 !important;
     height: auto !important;
     margin: 0 auto !important;
     padding: 0 !important;
@@ -140,17 +140,17 @@ const mobileLayoutCSS = (scope: string) => `
     top: 48.5% !important;
     left: 46.7% !important;
     transform: translate(-50%, -50%) !important;
-    width: 68% !important;
+    width: 74% !important;
     z-index: 2 !important;
   }
   ${scope} .s3-bubble-text {
-    font-size: clamp(16px, 5cqw, 19px) !important;
-    line-height: 1.25 !important;
+    font-size: clamp(14.5px, 4.1cqw, 16.5px) !important;
+    line-height: 1.22 !important;
     text-wrap: balance !important;
   }
   ${scope} .s3-bubble-text--long {
-    font-size: clamp(13.5px, 4.2cqw, 16px) !important;
-    line-height: 1.22 !important;
+    font-size: clamp(13px, 3.6cqw, 14.8px) !important;
+    line-height: 1.2 !important;
   }
   ${scope} .s3-nurse {
     position: relative !important;
