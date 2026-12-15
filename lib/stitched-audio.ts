@@ -82,6 +82,51 @@ export function getSlide5Clips(medicationName?: string, isEs = false): string[] 
   ];
 }
 
+export function getSlide6Clips(medicationName?: string, isEs = false): string[] {
+  const lang = isEs ? "es" : "en";
+  const medFile = getMedicineAudioFile(medicationName, isEs);
+  const medPath = `${BASE_PATH}/audio/${lang}/medicines/${medFile}`;
+
+  if (isEs) {
+    return [
+      `${BASE_PATH}/audio/es/slides/slide6_part1_es.mp3`,
+      medPath,
+      `${BASE_PATH}/audio/es/slides/slide6_part2_es.mp3`,
+      medPath,
+      `${BASE_PATH}/audio/es/slides/slide6_part3_es.mp3`,
+      medPath,
+      `${BASE_PATH}/audio/es/slides/slide6_part2_es.mp3`,
+      medPath,
+      `${BASE_PATH}/audio/es/slides/slide6_part4_es.mp3`,
+      medPath,
+      `${BASE_PATH}/audio/es/slides/slide6_part5_es.mp3`,
+      medPath,
+      `${BASE_PATH}/audio/es/slides/slide6_part6_es.mp3`,
+    ];
+  }
+
+  const usesAn =
+    medFile === "med_amoxicillin_en.mp3" ||
+    medFile === "med_amoxicillin_clavulanate_en.mp3" ||
+    medFile === "med_augmentin_en.mp3";
+  const part4 = usesAn ? "slide6_part4_an_en.mp3" : "slide6_part4_a_en.mp3";
+
+  return [
+    `${BASE_PATH}/audio/en/slides/slide6_part1_en.mp3`,
+    medPath,
+    `${BASE_PATH}/audio/en/slides/slide6_part2_en.mp3`,
+    medPath,
+    `${BASE_PATH}/audio/en/slides/slide6_part3_en.mp3`,
+    medPath,
+    `${BASE_PATH}/audio/en/slides/slide6_part2_en.mp3`,
+    medPath,
+    `${BASE_PATH}/audio/en/slides/${part4}`,
+    medPath,
+    `${BASE_PATH}/audio/en/slides/slide6_part5_en.mp3`,
+    medPath,
+  ];
+}
+
 function findTrimBounds(buffer: AudioBuffer, threshold = 0.004): { start: number; end: number } {
   const { numberOfChannels, length } = buffer;
   let start = 0;

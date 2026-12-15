@@ -490,9 +490,10 @@ export function Slide8MilestoneScreen({
     return () => window.removeEventListener("keydown", handleKey);
   }, [showCaptions, isEs]);
 
-  const effectiveAudioSrc =
-    audioSrc ||
-    (isEs ? "/audio/exported/slide8_milestone_es.mp3" : "/audio/exported/slide8_milestone_en.mp3");
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+  const effectiveAudioSrc = isEs
+    ? `${basePath}/audio/es/slides/slide7_es.mp3`
+    : `${basePath}/audio/en/slides/slide7_en.mp3`;
 
   const effectiveTranscript =
     transcriptText ||
@@ -515,9 +516,6 @@ export function Slide8MilestoneScreen({
       el.removeEventListener("pause", onPause);
       el.removeEventListener("ended", onEnded);
       el.pause();
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
     };
   }, [effectiveAudioSrc, stepId]);
 
@@ -531,33 +529,10 @@ export function Slide8MilestoneScreen({
     );
     if (willPlay) {
       if (el && el.src && !el.src.endsWith(".undefined")) {
-        el.play().catch(() => {
-          if (typeof window !== "undefined" && "speechSynthesis" in window) {
-            const utt = new SpeechSynthesisUtterance(effectiveTranscript);
-            utt.lang = isEs ? "es-US" : "en-US";
-            utt.rate = 0.95;
-            utt.onstart = () => setAudioPlaying(true);
-            utt.onend = () => setAudioPlaying(false);
-            utt.onerror = () => setAudioPlaying(false);
-            window.speechSynthesis.cancel();
-            window.speechSynthesis.speak(utt);
-          }
-        });
-      } else if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        const utt = new SpeechSynthesisUtterance(effectiveTranscript);
-        utt.lang = isEs ? "es-US" : "en-US";
-        utt.rate = 0.95;
-        utt.onstart = () => setAudioPlaying(true);
-        utt.onend = () => setAudioPlaying(false);
-        utt.onerror = () => setAudioPlaying(false);
-        window.speechSynthesis.cancel();
-        window.speechSynthesis.speak(utt);
+        el.play().catch(() => setAudioPlaying(false));
       }
     } else {
       el?.pause();
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
       setAudioPlaying(false);
     }
   };

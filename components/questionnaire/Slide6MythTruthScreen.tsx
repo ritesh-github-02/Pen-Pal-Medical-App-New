@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { resolveMedicineToken } from "@/lib/token-engine";
+import { buildStitchedBuffer, getSlide6Clips } from "@/lib/stitched-audio";
 
 export interface Slide6MythTruthScreenProps {
   isSpanish?: boolean;
@@ -76,7 +77,7 @@ const TITLE_ES =
 const stripPrefix = (text: string) =>
   text
     .replace(/^(myth|mito)\s*\d+\s*[-–—:]\s*/i, "")
-    .replace(/^(truth|verdad)\s*[-–—:]\s*/i, "");
+    .replace(/^(truth|verdadero|verdad)\s*[-–—:]\s*/i, "");
 
 /**
  * Stacked phone layout. Declared once and reused for both the media query and
@@ -594,15 +595,41 @@ export function Slide6MythTruthScreen({
 
   const plainTranscript =
     transcriptText ||
-    `${title} ${MYTHS.map((item) =>
-      `${text(isEs ? item.mythEs : item.mythEn)} ${text(isEs ? item.truthEs : item.truthEn)}`
-    ).join(" ")}`;
+    `${title} ${MYTHS.map((item) => {
+      const mLabel = isEs ? `Mito ${item.id} – ` : `Myth ${item.id} – `;
+      const tLabel = isEs ? "Verdadero – " : "Truth – ";
+      return `${mLabel}${text(isEs ? item.mythEs : item.mythEn)} ${tLabel}${text(isEs ? item.truthEs : item.truthEn)}`;
+    }).join(" ")}`;
 
   const effectiveAudioSrc =
     audioSrc ||
     (isEs
       ? "/audio/exported/screen3_5_knowledge_test_es.mp3"
       : "/audio/exported/screen3_5_knowledge_test_en.mp3");
+
+  const audioCtxRef = useRef<AudioContext | null>(null);
+  const sourceNodeRef = useRef<AudioBufferSourceNode | null>(null);
+  const stitchedBufferRef = useRef<AudioBuffer | null>(null);
+  const pauseOffsetRef = useRef(0);
+  const startedAtRef = useRef(0);
+
+  const stopWebAudio = () => {
+    try {
+      if (sourceNodeRef.current) {
+        sourceNodeRef.current.onended = null;
+        sourceNodeRef.current.stop();
+        sourceNodeRef.current.disconnect();
+        sourceNodeRef.current = null;
+      }
+    } catch {}
+  };
+
+  useEffect(() => {
+    stitchedBufferRef.current = null;
+    pauseOffsetRef.current = 0;
+    stopWebAudio();
+    setAudioPlaying(false);
+  }, [medicationName, isEs]);
 
   // Sync HTML5 audio events & cleanup
   useEffect(() => {
@@ -619,14 +646,11 @@ export function Slide6MythTruthScreen({
       el.removeEventListener("pause", onPause);
       el.removeEventListener("ended", onEnded);
       el.pause();
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
+      stopWebAudio();
     };
   }, [effectiveAudioSrc, stepId]);
 
-  const toggleAudio = () => {
-    const el = audioRef.current;
+  const toggleAudio = async () => {
     const willPlay = !audioPlaying;
     setAnnouncement(
       willPlay
@@ -634,34 +658,41 @@ export function Slide6MythTruthScreen({
         : isEs ? "Narración de audio pausada" : "Audio narration paused"
     );
     if (willPlay) {
-      if (el && el.src && !el.src.endsWith(".undefined")) {
-        el.play().catch(() => {
-          if (typeof window !== "undefined" && "speechSynthesis" in window) {
-            const utt = new SpeechSynthesisUtterance(plainTranscript);
-            utt.lang = isEs ? "es-US" : "en-US";
-            utt.rate = 0.95;
-            utt.onstart = () => setAudioPlaying(true);
-            utt.onend = () => setAudioPlaying(false);
-            utt.onerror = () => setAudioPlaying(false);
-            window.speechSynthesis.cancel();
-            window.speechSynthesis.speak(utt);
-          }
-        });
-      } else if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        const utt = new SpeechSynthesisUtterance(plainTranscript);
-        utt.lang = isEs ? "es-US" : "en-US";
-        utt.rate = 0.95;
-        utt.onstart = () => setAudioPlaying(true);
-        utt.onend = () => setAudioPlaying(false);
-        utt.onerror = () => setAudioPlaying(false);
-        window.speechSynthesis.cancel();
-        window.speechSynthesis.speak(utt);
+      try {
+        const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        if (!audioCtxRef.current) {
+          audioCtxRef.current = new AudioCtx();
+        }
+        const ctx = audioCtxRef.current;
+        if (ctx.state === "suspended") {
+          await ctx.resume();
+        }
+        if (!stitchedBufferRef.current) {
+          const clips = getSlide6Clips(medicationName, isEs);
+          stitchedBufferRef.current = await buildStitchedBuffer(ctx, clips);
+        }
+        stopWebAudio();
+        const source = ctx.createBufferSource();
+        source.buffer = stitchedBufferRef.current;
+        source.connect(ctx.destination);
+        const offset = pauseOffsetRef.current;
+        source.onended = () => {
+          sourceNodeRef.current = null;
+          pauseOffsetRef.current = 0;
+          setAudioPlaying(false);
+        };
+        startedAtRef.current = ctx.currentTime - offset;
+        source.start(0, offset);
+        sourceNodeRef.current = source;
+        setAudioPlaying(true);
+      } catch {
+        setAudioPlaying(false);
       }
     } else {
-      el?.pause();
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
+      if (audioCtxRef.current && sourceNodeRef.current) {
+        pauseOffsetRef.current = Math.max(0, audioCtxRef.current.currentTime - startedAtRef.current);
       }
+      stopWebAudio();
       setAudioPlaying(false);
     }
   };
@@ -738,11 +769,11 @@ export function Slide6MythTruthScreen({
               const resolvedTruth = resolveMedicineToken(isEs ? item.truthEs : item.truthEn, medName || (isEs ? "la amoxicilina" : "amoxicillin"), isEs);
               // Strip only the leading label prefix so we can render it bold inline
               const mythBody = resolvedMyth.replace(/^(myth|mito)\s*\d+\s*[-–—:]\s*/i, "");
-              const truthBody = resolvedTruth.replace(/^(truth|verdad)\s*[-–—:]\s*/i, "");
+              const truthBody = resolvedTruth.replace(/^(truth|verdadero|verdad)\s*[-–—:]\s*/i, "");
               const statement = isOpen ? truthBody : mythBody;
-              const typeLabel = isEs ? (isOpen ? "Verdad" : `Mito ${item.id}`) : isOpen ? "Truth" : `Myth ${item.id}`;
+              const typeLabel = isEs ? (isOpen ? "Verdadero" : `Mito ${item.id}`) : isOpen ? "Truth" : `Myth ${item.id}`;
               const inlinePrefix = isOpen
-                ? (isEs ? "Verdad – " : "Truth – ")
+                ? (isEs ? "Verdadero – " : "Truth – ")
                 : (isEs ? `Mito ${item.id} – ` : `Myth ${item.id} – `);
 
               return (

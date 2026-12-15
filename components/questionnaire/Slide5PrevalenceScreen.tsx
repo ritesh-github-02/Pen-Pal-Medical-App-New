@@ -647,7 +647,7 @@ export function Slide5PrevalenceScreen({
             tabIndex={-1}
           >
             <span className="s5-sr-only">
-              {isEs ? "¿Sabías que...? " : "Did You Know? "}
+              {isEs ? "¿Sabía que? " : "Did You Know? "}
             </span>
             {isEs ? titleSpanish : titleEnglish}
           </h1>
@@ -656,7 +656,7 @@ export function Slide5PrevalenceScreen({
         {/* 3. Nurse Anna holding pink bottle */}
         <div className="s5-nurse" aria-hidden="true">
           <img
-            src="/images/Slide5anna.png"
+            src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/Slide5anna.png`}
             alt=""
             className="s5-nurse-img"
             draggable={false}
