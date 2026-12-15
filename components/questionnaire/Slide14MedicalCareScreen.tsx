@@ -22,11 +22,11 @@ export const CARE_OPTIONS: CareOption[] = [
 
 export const LOCATION_OPTIONS = [
   { value: "emergency_room", labelEn: "Emergency room\n(ER)", labelEs: "Sala de emergencias\n(ER)" },
-  { value: "urgent_care", labelEn: "Urgent care", labelEs: "Centro de urgencias" },
+  { value: "urgent_care", labelEn: "Urgent care", labelEs: "Atención de urgencias" },
   { value: "primary_care_doctor", labelEn: "Primary care doctor", labelEs: "Médico de atención primaria" },
   { value: "hospital", labelEn: "Hospital", labelEs: "Hospital" },
-  { value: "phone_call", labelEn: "Phone call with doctor", labelEs: "Llamada con el médico" },
-  { value: "unsure", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro" },
+  { value: "phone_call", labelEn: "Phone call with doctor", labelEs: "Llamada telefónica con el médico" },
+  { value: "unsure", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro/No lo sé" },
 ];
 
 function isCareSelected(optValue: string, currentSelected?: string): boolean {
