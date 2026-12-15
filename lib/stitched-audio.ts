@@ -180,6 +180,28 @@ export function getSlide11Clips(medicationName?: string, isEs = false): string[]
   ];
 }
 
+export function getSlide12Clips(medicationName?: string, isEs = false): string[] {
+  const lang = isEs ? "es" : "en";
+  const medFile = getMedicineAudioFile(medicationName, isEs);
+  const medPath = `${BASE_PATH}/audio/${lang}/medicines/${medFile}`;
+  return [
+    `${BASE_PATH}/audio/${lang}/slides/slide12_part1_${lang}.mp3`,
+    medPath,
+    `${BASE_PATH}/audio/${lang}/slides/slide12_part2_${lang}.mp3`,
+  ];
+}
+
+export function getSlide13Clips(medicationName?: string, isEs = false): string[] {
+  const lang = isEs ? "es" : "en";
+  const medFile = getMedicineAudioFile(medicationName, isEs);
+  const medPath = `${BASE_PATH}/audio/${lang}/medicines/${medFile}`;
+  return [
+    `${BASE_PATH}/audio/${lang}/slides/slide13_part1_${lang}.mp3`,
+    medPath,
+    `${BASE_PATH}/audio/${lang}/slides/slide13_part2_${lang}.mp3`,
+  ];
+}
+
 function findTrimBounds(buffer: AudioBuffer, threshold = 0.004): { start: number; end: number } {
   const { numberOfChannels, length } = buffer;
   let start = 0;

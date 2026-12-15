@@ -4,6 +4,7 @@ import React, { useRef, useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { generateAssessmentPDF } from "@/lib/generate-pdf";
 import { formatAssessmentData } from "@/lib/format-assessment";
+import { localizeMedicineName } from "@/lib/token-engine";
 import { toPng } from "html-to-image";
 import { submitAnswer } from "./actions";
 
@@ -787,7 +788,7 @@ export function Slide18SummaryScreen({
   const medicalCareFormatted = formatted.medicalCare;
   const resolutionFormatted = formatted.resolution;
   const repeatUseFormatted = formatted.repeatUse;
-  const effectiveMedName = formatted.medicationName;
+  const effectiveMedName = localizeMedicineName(formatted.medicationName, isSpanish) || formatted.medicationName;
   const tableRows = formatted.summaryTableRows;
 
   const effectiveAudioSrc =
@@ -796,7 +797,7 @@ export function Slide18SummaryScreen({
   const effectiveTranscript =
     transcriptText ||
     (isSpanish
-      ? "Pasos a seguir para los padres. Hable con el médico de su hijo sobre la alergia en su próxima visita, comparta fotos de la reacción y entregue esta tabla al médico."
+      ? "Pasos que deben seguir los padres. Hable con el médico de su hijo sobre la alergia en su próxima visita, comparta imágenes de la reacción de su hijo con el médico y entregue la siguiente tabla al médico de su hijo."
       : "Action Steps for Parents. Talk to your child's doctor about the allergy at their next visit, share pictures of your child's reaction with the doctor, and give the table below to your child's doctor.");
 
   const stopAudio = () => {
@@ -895,7 +896,7 @@ export function Slide18SummaryScreen({
             ? "Hable con el médico de su hijo sobre la alergia en su próxima visita."
             : "Talk to your child's doctor about the allergy at their next visit.",
           isSpanish
-            ? "Comparta fotos de la reacción de su hijo con el médico."
+            ? "Comparta imágenes de la reacción de su hijo con el médico."
             : "Share pictures of your child's reaction with the doctor.",
           isSpanish
             ? `Entregue la siguiente tabla al médico de su hijo. Esto describe lo que ocurrió cuando su hijo tomó ${effectiveMedName}.`
@@ -956,7 +957,7 @@ export function Slide18SummaryScreen({
               id="slide18-title"
               className="s18-badge-title"
             >
-              {isSpanish ? "Pasos a seguir para los padres" : "Action Steps for Parents"}
+              {isSpanish ? "Pasos que deben seguir los padres" : "Action Steps for Parents"}
             </h1>
           </div>
 
@@ -971,20 +972,20 @@ export function Slide18SummaryScreen({
               {isSpanish ? "Esto es lo que puede decir: " : "Here’s what you can say: "}
               <span className="s18-quote-text">
                 {isSpanish
-                  ? "«Leí sobre las alergias a la penicilina en niños. ¿Podríamos hablar sobre verificar si mi hijo realmente tiene una alergia?»"
+                  ? "“He leído sobre las alergias a la penicilina en los niños. ¿Podríamos conversar sobre verificar si mi hijo realmente tiene una alergia?”"
                   : "“I read about penicillin allergies in kids. Could we talk about checking to see if my child really has an allergy?”"}
               </span>
             </p>
 
             <p className="s18-step-line">
               {isSpanish
-                ? "2. Comparta fotos de la reacción de su hijo con el médico."
+                ? "2. Comparta imágenes de la reacción de su hijo con el médico."
                 : "2. Share pictures of your child’s reaction with the doctor."}
             </p>
 
             <p className="s18-step-line s18-step-line--hanging">
               {isSpanish
-                ? `3. Entregue la siguiente tabla al médico de su hijo. Esto describe lo que ocurrió cuando su hijo tomó ${effectiveMedName}.`
+                ? `3. Entregue la siguiente tabla al médico de su hijo. Esto indica lo que sucedió cuando su hijo tomó ${effectiveMedName}.`
                 : `3. Give the table below to your child’s doctor. This says what happened when your child took ${effectiveMedName}.`}
             </p>
           </div>

@@ -11,6 +11,24 @@ export const MEDICINE_OPTIONS = [
   { value: "Augmentin", labelEn: "Augmentin", labelEs: "Augmentin" },
 ] as const;
 
+export function localizeMedicineName(
+  medicationName?: string,
+  isSpanish?: boolean
+): string {
+  const trimmed = medicationName?.trim() || "";
+  if (!trimmed) return "";
+  if (!isSpanish) return trimmed;
+
+  const lower = trimmed.toLowerCase().replace(/["']/g, "");
+  const match = MEDICINE_OPTIONS.find(
+    (opt) =>
+      opt.value.toLowerCase() === lower ||
+      opt.labelEn.toLowerCase().replace(/["']/g, "") === lower ||
+      opt.labelEs.toLowerCase().replace(/["']/g, "") === lower
+  );
+  return match ? match.labelEs.replace(/["']/g, "") : trimmed;
+}
+
 export function resolveMedicineToken(
   text: string | undefined | null,
   medicationName?: string,
@@ -18,7 +36,8 @@ export function resolveMedicineToken(
 ): string {
   if (!text) return "";
   const fallback = isSpanish ? "la penicilina" : "penicillin";
-  const chosen = medicationName && medicationName.trim() ? medicationName : fallback;
+  const localized = localizeMedicineName(medicationName, isSpanish);
+  const chosen = localized || fallback;
 
   // Replace [ name ], [name], [NAME], [Name]
   return text

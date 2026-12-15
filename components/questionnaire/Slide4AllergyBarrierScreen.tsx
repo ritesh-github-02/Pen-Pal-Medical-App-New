@@ -283,7 +283,7 @@ const SLIDE4_CSS = `
     margin: 0;
     padding: 0;
     width: 100%;
-    font-size: 23px;
+    font-size: 21px;
     line-height: 1.42;
     font-weight: 500;
     color: #1d2423;

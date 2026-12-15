@@ -29,7 +29,7 @@ export const LIKELIHOOD_OPTIONS: LikelihoodOption[] = [
   {
     value: "unsure",
     labelEn: "Unsure",
-    labelEs: "Inseguro",
+    labelEs: "No estoy seguro/a",
   },
   {
     value: "unlikely",
@@ -49,7 +49,7 @@ function isLikelihoodSelected(optValue: string, currentSelected?: string): boole
   if (s === optValue) return true;
   if (optValue === "extremely_likely" && (s === "extremely likely" || s === "extremadamente probable")) return true;
   if (optValue === "likely" && (s === "likely" || s === "probable")) return true;
-  if (optValue === "unsure" && (s === "unsure" || s === "inseguro")) return true;
+  if (optValue === "unsure" && (s === "unsure" || s === "No estoy seguro/a")) return true;
   if (optValue === "unlikely" && (s === "unlikely" || s === "poco probable")) return true;
   if (optValue === "extremely_unlikely" && (s === "extremely unlikely" || s === "extremadamente improbable")) return true;
   return false;

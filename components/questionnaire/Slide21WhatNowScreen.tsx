@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useEffect, useState } from "react";
-import { resolveMedicineToken } from "@/lib/token-engine";
+import { resolveMedicineToken, MEDICINE_OPTIONS } from "@/lib/token-engine";
 
 // ============================================================================
 // Constants (matches reference tablet aspect 827x577 = 1.433)
@@ -31,11 +31,11 @@ export interface Slide21WhatNowScreenProps {
 const BULLETS = [
   {
     en: "The test can help you learn the truth about your child’s past reaction.",
-    es: "La prueba puede ayudarle a conocer la verdad sobre la reacción pasada de su hijo.",
+    es: "La prueba puede ayudarlo a conocer la verdad sobre la reacción pasada de su hijo.",
   },
   {
     en: "The test may help your child get better medicine in the future.",
-    es: "La prueba puede ayudar a que su hijo reciba mejores medicamentos en el futuro.",
+    es: "La prueba puede ayudar a su hijo a recibir un mejor medicamento en el futuro.",
   },
 ];
 
@@ -446,12 +446,16 @@ export function Slide21WhatNowScreen({
     };
   }, []);
 
+  const localizedMedName = isSpanish && medicationName
+    ? (MEDICINE_OPTIONS.find((m) => m.value.toLowerCase() === medicationName.trim().toLowerCase())?.labelEs.replace(/"/g, "") || medicationName)
+    : medicationName;
+
   const rawTitle = isSpanish
-    ? "Si a su hijo no se le ofreció una prueba formal de alergia a [name], aquí hay dos razones para considerar la prueba de alergia ahora."
+    ? "Si su hijo se sometió a pruebas formales de alergia a [name], aquí tiene dos razones para considerar hacer las pruebas de alergia ahora."
     : "If your child was not given formal [name] allergy testing, here are two reasons to consider allergy testing now.";
 
-  const titleText = resolveMedicineToken(rawTitle, medicationName, isSpanish);
-  const bottleLabelText = resolveMedicineToken("[name]", medicationName, isSpanish);
+  const titleText = resolveMedicineToken(rawTitle, localizedMedName, isSpanish);
+  const bottleLabelText = resolveMedicineToken("[name]", localizedMedName, isSpanish);
 
   const effectiveAudioSrc =
     audioSrc ||
@@ -460,7 +464,7 @@ export function Slide21WhatNowScreen({
   const effectiveTranscript =
     transcriptText ||
     (isSpanish
-      ? `¿Qué sigue ahora? ${titleText}`
+      ? `¿Y ahora? ${titleText}`
       : `What Now? ${titleText}`);
 
   const stopAudio = () => {
@@ -545,7 +549,7 @@ export function Slide21WhatNowScreen({
             id="slide21-title"
             className="s21-badge-title"
           >
-            {isSpanish ? "¿Qué sigue ahora?" : "What Now?"}
+            {isSpanish ? "¿Y ahora?" : "What Now?"}
           </h2>
         </div>
 

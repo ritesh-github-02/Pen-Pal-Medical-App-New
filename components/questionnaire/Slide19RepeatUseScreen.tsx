@@ -790,7 +790,7 @@ export function Slide19RepeatUseScreen({
           className="s19-heading"
         >
           {isSpanish
-            ? "¿Ha recibido su hijo penicilina desde la reacción?"
+            ? "¿Su hijo volvió a tomar penicilina después de esa reacción?"
             : "Has your child received penicillin since the reaction?"}
         </h1>
 

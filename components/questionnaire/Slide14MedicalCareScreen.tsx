@@ -580,9 +580,10 @@ export function Slide14MedicalCareScreen({
   const isDesktop = variant === "desktop";
   const variantClass = isMobile ? " is-mobile" : isDesktop ? " is-desktop" : "";
 
-  const effectiveAudioSrc =
-    audioSrc ||
-    (isEs ? "/audio/exported/screen6_4_care_es.mp3" : "/audio/exported/screen6_4_care_en.mp3");
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+  const effectiveAudioSrc = isEs
+    ? `${basePath}/audio/es/slides/slide14_es.mp3`
+    : `${basePath}/audio/en/slides/slide14_en.mp3`;
 
   const effectiveTranscript =
     transcriptText ||
@@ -654,9 +655,6 @@ export function Slide14MedicalCareScreen({
       el.removeEventListener("pause", onPause);
       el.removeEventListener("ended", onEnded);
       el.pause();
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
     };
   }, [effectiveAudioSrc, stepId]);
 
@@ -666,33 +664,10 @@ export function Slide14MedicalCareScreen({
     setLiveAnnouncement(willPlay ? "Audio narration playing" : "Audio narration paused");
     if (willPlay) {
       if (el && el.src && !el.src.endsWith(".undefined")) {
-        el.play().catch(() => {
-          if (typeof window !== "undefined" && "speechSynthesis" in window) {
-            const utt = new SpeechSynthesisUtterance(effectiveTranscript);
-            utt.lang = isEs ? "es-US" : "en-US";
-            utt.rate = 0.95;
-            utt.onstart = () => setAudioPlaying(true);
-            utt.onend = () => setAudioPlaying(false);
-            utt.onerror = () => setAudioPlaying(false);
-            window.speechSynthesis.cancel();
-            window.speechSynthesis.speak(utt);
-          }
-        });
-      } else if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        const utt = new SpeechSynthesisUtterance(effectiveTranscript);
-        utt.lang = isEs ? "es-US" : "en-US";
-        utt.rate = 0.95;
-        utt.onstart = () => setAudioPlaying(true);
-        utt.onend = () => setAudioPlaying(false);
-        utt.onerror = () => setAudioPlaying(false);
-        window.speechSynthesis.cancel();
-        window.speechSynthesis.speak(utt);
+        el.play().catch(() => setAudioPlaying(false));
       }
     } else {
       el?.pause();
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
       setAudioPlaying(false);
     }
   };

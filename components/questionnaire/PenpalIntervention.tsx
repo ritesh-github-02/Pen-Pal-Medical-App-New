@@ -6,6 +6,7 @@ import { useParams } from "next/navigation";
 import { usePathname, useRouter } from "@/routing";
 import { questionnaireConfig, QuestionnaireStep, QuestionnaireOption } from "@/config/questionnaire";
 import { logInteraction } from "@/lib/tracking";
+import { localizeMedicineName } from "@/lib/token-engine";
 import {
   submitAnswer,
   completeQuestionnaire,
@@ -629,7 +630,8 @@ export default function PenpalIntervention() {
     );
   }
 
-  const medicationName = answers?.medicationName || answers?.screen2_naming || "";
+  const rawMedicationName = answers?.medicationName || answers?.screen2_naming || "";
+  const medicationName = localizeMedicineName(rawMedicationName, locale === "es");
   const content = locale === "es" ? currentStep.contentEs : currentStep.contentEn;
   const title = locale === "es" ? currentStep.titleEs : currentStep.titleEn;
   const description = locale === "es" ? currentStep.descriptionEs : currentStep.descriptionEn;
@@ -992,7 +994,7 @@ export default function PenpalIntervention() {
                     <Slide12AgeCohortScreen
                       isSpanish={locale === "es"}
                       selected={answers[currentStep.id] || answers["ageCohort"]}
-                      medicationName={answers["medicationName"] || answers["screen2_naming"]}
+                      medicationName={medicationName}
                       audioSrc={locale === "es" ? currentStep.audioEs : currentStep.audioEn}
                       stepId={currentStep.id}
                       locale={locale}

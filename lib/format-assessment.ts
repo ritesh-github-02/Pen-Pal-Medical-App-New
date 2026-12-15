@@ -513,19 +513,19 @@ export function formatAssessmentData(
     },
     {
       stepId: "screen6_2_timing",
-      label: isSpanish ? "Edad del niño al momento de la reacción" : "Age of child at the time of the reaction",
+      label: isSpanish ? "Edad del niño/a en el momento de la reacción" : "Age of child at the time of the reaction",
       value: ageFormatted,
     },
     {
       stepId: "screen6_3_onset",
       label: isSpanish
-        ? "Cuánto tiempo después de tomar penicilina ocurrió la reacción"
+        ? "Cuánto tiempo después de tomar penicilina se produjo la reacción"
         : "How long reaction happened after taking penicillin",
       value: onsetFormatted,
     },
     {
       stepId: "screen6_4_resolution",
-      label: isSpanish ? "Atención médica recibida" : "Medical care received for reaction",
+      label: isSpanish ? "Atención médica recibida por la reacción" : "Medical care received for reaction",
       value: medicalCareFormatted,
     },
     {
@@ -535,7 +535,7 @@ export function formatAssessmentData(
     },
     {
       stepId: "screen6_5_yetagain",
-      label: isSpanish ? "Uso repetido de penicilina" : "Repeat use of penicillin",
+      label: isSpanish ? "Volvió a tomar penicilina" : "Repeat use of penicillin",
       value: repeatUseFormatted,
     },
   ];
