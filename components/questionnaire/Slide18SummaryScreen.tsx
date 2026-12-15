@@ -5,6 +5,7 @@ import { Loader2 } from "lucide-react";
 import { generateAssessmentPDF } from "@/lib/generate-pdf";
 import { formatAssessmentData } from "@/lib/format-assessment";
 import { localizeMedicineName } from "@/lib/token-engine";
+import { buildStitchedBuffer, getSlide18Clips } from "@/lib/stitched-audio";
 import { toPng } from "html-to-image";
 import { submitAnswer } from "./actions";
 
@@ -800,40 +801,85 @@ export function Slide18SummaryScreen({
       ? "Pasos que deben seguir los padres. Hable con el médico de su hijo sobre la alergia en su próxima visita, comparta imágenes de la reacción de su hijo con el médico y entregue la siguiente tabla al médico de su hijo."
       : "Action Steps for Parents. Talk to your child's doctor about the allergy at their next visit, share pictures of your child's reaction with the doctor, and give the table below to your child's doctor.");
 
+  const audioCtxRef = useRef<AudioContext | null>(null);
+  const sourceNodeRef = useRef<AudioBufferSourceNode | null>(null);
+  const stitchedBufferRef = useRef<AudioBuffer | null>(null);
+  const pauseOffsetRef = useRef(0);
+  const startedAtRef = useRef(0);
+
+  const stopWebAudio = () => {
+    try {
+      if (sourceNodeRef.current) {
+        sourceNodeRef.current.onended = null;
+        sourceNodeRef.current.stop();
+        sourceNodeRef.current.disconnect();
+        sourceNodeRef.current = null;
+      }
+    } catch {}
+  };
+
+  useEffect(() => {
+    stitchedBufferRef.current = null;
+    pauseOffsetRef.current = 0;
+    stopWebAudio();
+    setIsPlaying(false);
+  }, [effectiveMedName, isSpanish]);
+
+  useEffect(() => {
+    return () => {
+      audioRef.current?.pause();
+      stopWebAudio();
+    };
+  }, []);
+
   const stopAudio = () => {
     if (audioRef.current) {
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
     }
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
+    pauseOffsetRef.current = 0;
+    stopWebAudio();
     setIsPlaying(false);
   };
 
-  const handleTogglePlay = () => {
+  const handleTogglePlay = async () => {
     if (isPlaying) {
-      stopAudio();
+      if (audioCtxRef.current && sourceNodeRef.current) {
+        pauseOffsetRef.current = Math.max(0, audioCtxRef.current.currentTime - startedAtRef.current);
+      }
+      stopWebAudio();
+      setIsPlaying(false);
       return;
     }
-    if (audioRef.current) {
-      audioRef.current.currentTime = 0;
-      const playPromise = audioRef.current.play();
-      if (playPromise) {
-        playPromise
-          .then(() => setIsPlaying(true))
-          .catch(() => {
-            if (typeof window !== "undefined" && "speechSynthesis" in window) {
-              window.speechSynthesis.cancel();
-              const u = new SpeechSynthesisUtterance(effectiveTranscript);
-              u.lang = (locale || (isSpanish ? "es" : "en")) === "es" ? "es-US" : "en-US";
-              u.onstart = () => setIsPlaying(true);
-              u.onend = () => setIsPlaying(false);
-              u.onerror = () => setIsPlaying(false);
-              window.speechSynthesis.speak(u);
-            }
-          });
+    try {
+      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      if (!audioCtxRef.current) {
+        audioCtxRef.current = new AudioCtx();
       }
+      const ctx = audioCtxRef.current;
+      if (ctx.state === "suspended") {
+        await ctx.resume();
+      }
+      if (!stitchedBufferRef.current) {
+        const clips = getSlide18Clips(effectiveMedName, isSpanish);
+        stitchedBufferRef.current = await buildStitchedBuffer(ctx, clips);
+      }
+      stopWebAudio();
+      const source = ctx.createBufferSource();
+      source.buffer = stitchedBufferRef.current;
+      source.connect(ctx.destination);
+      const offset = pauseOffsetRef.current;
+      source.onended = () => {
+        sourceNodeRef.current = null;
+        pauseOffsetRef.current = 0;
+        setIsPlaying(false);
+      };
+      startedAtRef.current = ctx.currentTime - offset;
+      source.start(0, offset);
+      sourceNodeRef.current = source;
+      setIsPlaying(true);
+    } catch {
+      setIsPlaying(false);
     }
   };
 
