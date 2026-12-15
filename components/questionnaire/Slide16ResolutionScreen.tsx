@@ -51,14 +51,14 @@ export const RESOLUTION_OPTIONS: ResolutionOption[] = [
 
 export const MEDICATION_OPTIONS = [
   { value: "allergy_medicine", labelEn: "Allergy medicine\n(Benadryl, Zyrtec)", labelEs: "Medicina para la alergia\n(Benadryl, Zyrtec)" },
-  { value: "steroid_medicine", labelEn: "Steroid medicine\n(Prednisone)", labelEs: "Medicina esteroidea\n(Prednisona)" },
+  { value: "steroid_medicine", labelEn: "Steroid medicine\n(Prednisone)", labelEs: "Medicamento esteroide\n(Prednisona)" },
   { value: "epinephrine", labelEn: "Epinephrine\n(EpiPen)", labelEs: "Epinefrina\n(EpiPen)" },
   { value: "unsure", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro/ No lo sé" },
 ];
 
 export const ROUTE_OPTIONS = [
-  { value: "mouth", labelEn: "Mouth", labelEs: "Por la boca" },
-  { value: "iv", labelEn: "IV", labelEs: "Vía intravenosa (IV)" },
+  { value: "mouth", labelEn: "Mouth", labelEs: "Vía oral" },
+  { value: "iv", labelEn: "IV", labelEs: "Intravenosa" },
   { value: "shot", labelEn: "Shot", labelEs: "Inyección" },
   { value: "unsure", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro/ No lo sé" },
 ];
@@ -1123,7 +1123,7 @@ export function Slide16ResolutionScreen({
               className="s16-modal-heading"
             >
               {isSpanish
-                ? "¿Qué medicamento le dieron a su hijo para la reacción?"
+                ? "¿Qué medicamento se le administró a su hijo por la reacción?"
                 : "What medicine was given to your child for the reaction?"}
               <span style={{ display: "block", fontSize: "13px", fontWeight: 500, color: "#4a6b65", marginTop: "4px" }}>
                 {isSpanish ? "Seleccione todo lo que corresponda" : "Select all that apply"}

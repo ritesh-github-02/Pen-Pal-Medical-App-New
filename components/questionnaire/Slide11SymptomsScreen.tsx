@@ -4,6 +4,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { NurseAnna } from "./NurseAnna";
 import { resolveMedicineToken } from "@/lib/token-engine";
+import { buildStitchedBuffer, getSlide11Clips } from "@/lib/stitched-audio";
 
 
 const STAGE_W = 896;
@@ -780,6 +781,30 @@ export function Slide11SymptomsScreen({
   }, [showCaptions, isSpanish]);
 
   // Sync audio element events & clean up on unmount / step change
+  const audioCtxRef = useRef<AudioContext | null>(null);
+  const sourceNodeRef = useRef<AudioBufferSourceNode | null>(null);
+  const stitchedBufferRef = useRef<AudioBuffer | null>(null);
+  const pauseOffsetRef = useRef(0);
+  const startedAtRef = useRef(0);
+
+  const stopWebAudio = () => {
+    try {
+      if (sourceNodeRef.current) {
+        sourceNodeRef.current.onended = null;
+        sourceNodeRef.current.stop();
+        sourceNodeRef.current.disconnect();
+        sourceNodeRef.current = null;
+      }
+    } catch {}
+  };
+
+  useEffect(() => {
+    stitchedBufferRef.current = null;
+    pauseOffsetRef.current = 0;
+    stopWebAudio();
+    setAudioPlaying(false);
+  }, [medicationName, isSpanish]);
+
   useEffect(() => {
     const el = audioRef.current;
     if (!el) return;
@@ -794,14 +819,11 @@ export function Slide11SymptomsScreen({
       el.removeEventListener("pause", onPause);
       el.removeEventListener("ended", onEnded);
       el.pause();
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
+      stopWebAudio();
     };
   }, [effectiveAudioSrc, stepId]);
 
-  const toggleAudio = () => {
-    const el = audioRef.current;
+  const toggleAudio = async () => {
     const willPlay = !audioPlaying;
     setLiveAnnouncement(
       willPlay
@@ -809,34 +831,41 @@ export function Slide11SymptomsScreen({
         : isSpanish ? "Narración de audio pausada" : "Audio narration paused"
     );
     if (willPlay) {
-      if (el && el.src && !el.src.endsWith(".undefined")) {
-        el.play().catch(() => {
-          if (typeof window !== "undefined" && "speechSynthesis" in window) {
-            const utt = new SpeechSynthesisUtterance(effectiveTranscript);
-            utt.lang = isSpanish ? "es-US" : "en-US";
-            utt.rate = 0.95;
-            utt.onstart = () => setAudioPlaying(true);
-            utt.onend = () => setAudioPlaying(false);
-            utt.onerror = () => setAudioPlaying(false);
-            window.speechSynthesis.cancel();
-            window.speechSynthesis.speak(utt);
-          }
-        });
-      } else if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        const utt = new SpeechSynthesisUtterance(effectiveTranscript);
-        utt.lang = isSpanish ? "es-US" : "en-US";
-        utt.rate = 0.95;
-        utt.onstart = () => setAudioPlaying(true);
-        utt.onend = () => setAudioPlaying(false);
-        utt.onerror = () => setAudioPlaying(false);
-        window.speechSynthesis.cancel();
-        window.speechSynthesis.speak(utt);
+      try {
+        const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        if (!audioCtxRef.current) {
+          audioCtxRef.current = new AudioCtx();
+        }
+        const ctx = audioCtxRef.current;
+        if (ctx.state === "suspended") {
+          await ctx.resume();
+        }
+        if (!stitchedBufferRef.current) {
+          const clips = getSlide11Clips(medicationName, isSpanish);
+          stitchedBufferRef.current = await buildStitchedBuffer(ctx, clips);
+        }
+        stopWebAudio();
+        const source = ctx.createBufferSource();
+        source.buffer = stitchedBufferRef.current;
+        source.connect(ctx.destination);
+        const offset = pauseOffsetRef.current;
+        source.onended = () => {
+          sourceNodeRef.current = null;
+          pauseOffsetRef.current = 0;
+          setAudioPlaying(false);
+        };
+        startedAtRef.current = ctx.currentTime - offset;
+        source.start(0, offset);
+        sourceNodeRef.current = source;
+        setAudioPlaying(true);
+      } catch {
+        setAudioPlaying(false);
       }
     } else {
-      el?.pause();
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
+      if (audioCtxRef.current && sourceNodeRef.current) {
+        pauseOffsetRef.current = Math.max(0, audioCtxRef.current.currentTime - startedAtRef.current);
       }
+      stopWebAudio();
       setAudioPlaying(false);
     }
   };
