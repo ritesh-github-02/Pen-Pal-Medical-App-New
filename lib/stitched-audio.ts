@@ -54,6 +54,34 @@ export function getSlide4Clips(medicationName?: string, isEs = false): string[] 
   ];
 }
 
+export function getSlide5Clips(medicationName?: string, isEs = false): string[] {
+  const lang = isEs ? "es" : "en";
+  const medFile = getMedicineAudioFile(medicationName, isEs);
+  const medPath = `${BASE_PATH}/audio/${lang}/medicines/${medFile}`;
+
+  if (isEs) {
+    return [
+      `${BASE_PATH}/audio/es/slides/slide5_part1_es.mp3`,
+      medPath,
+      `${BASE_PATH}/audio/es/slides/slide5_part2_es.mp3`,
+    ];
+  }
+
+  const usesAn =
+    medFile === "med_amoxicillin_en.mp3" ||
+    medFile === "med_amoxicillin_clavulanate_en.mp3" ||
+    medFile === "med_augmentin_en.mp3";
+  const part1 = usesAn ? "slide5_part1_an_en.mp3" : "slide5_part1_a_en.mp3";
+
+  return [
+    `${BASE_PATH}/audio/en/slides/${part1}`,
+    medPath,
+    `${BASE_PATH}/audio/en/slides/slide5_part2_en.mp3`,
+    medPath,
+    `${BASE_PATH}/audio/en/slides/slide5_part3_en.mp3`,
+  ];
+}
+
 function findTrimBounds(buffer: AudioBuffer, threshold = 0.004): { start: number; end: number } {
   const { numberOfChannels, length } = buffer;
   let start = 0;
