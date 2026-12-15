@@ -610,9 +610,10 @@ export function Slide19RepeatUseScreen({
   const [isPlaying, setIsPlaying] = useState(false);
   const [captionsOpen, setCaptionsOpen] = useState(false);
 
-  const effectiveAudioSrc =
-    audioSrc ||
-    (isSpanish ? "/audio/es/step-6-5.mp3" : "/audio/en/step-6-5.mp3");
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+  const effectiveAudioSrc = isSpanish
+    ? `${basePath}/audio/es/slides/slide16_es.mp3`
+    : `${basePath}/audio/en/slides/slide16_en.mp3`;
 
   const effectiveTranscript =
     transcriptText ||
@@ -649,9 +650,6 @@ export function Slide19RepeatUseScreen({
   useEffect(() => {
     return () => {
       audioRef.current?.pause();
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
     };
   }, []);
 
@@ -659,9 +657,6 @@ export function Slide19RepeatUseScreen({
     if (audioRef.current) {
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
-    }
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
     }
     setIsPlaying(false);
   };
@@ -677,17 +672,7 @@ export function Slide19RepeatUseScreen({
       if (playPromise) {
         playPromise
           .then(() => setIsPlaying(true))
-          .catch(() => {
-            if (typeof window !== "undefined" && "speechSynthesis" in window) {
-              window.speechSynthesis.cancel();
-              const u = new SpeechSynthesisUtterance(effectiveTranscript);
-              u.lang = (locale || (isSpanish ? "es" : "en")) === "es" ? "es-US" : "en-US";
-              u.onstart = () => setIsPlaying(true);
-              u.onend = () => setIsPlaying(false);
-              u.onerror = () => setIsPlaying(false);
-              window.speechSynthesis.speak(u);
-            }
-          });
+          .catch(() => setIsPlaying(false));
       }
     }
   };
