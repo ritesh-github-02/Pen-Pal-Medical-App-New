@@ -679,27 +679,27 @@ interface SymptomItem {
 
 const ROW_1: SymptomItem[] = [
   { value: "Rash", labelEn: "Rash (opens pop-up)", labelEs: "Sarpullido (abre ventana)" },
-  { value: "Swelling", labelEn: "Swelling (opens pop-up)", labelEs: "Inflamación (abre ventana)" },
+  { value: "Swelling", labelEn: "Swelling (opens pop-up)", labelEs: "Hinchazón (abre ventana)" },
   { value: "Fainting or dizziness", labelEn: "Fainting or dizziness", labelEs: "Desmayos o mareos" },
   { value: "Itchiness", labelEn: "Itchiness", labelEs: "Picazón" },
 ];
 
 
 const ROW_2: SymptomItem[] = [
-  { value: "Throat tightness", labelEn: "Throat tightness", labelEs: "Opresión en la garganta" },
-  { value: "Shortness of breath", labelEn: "Shortness of breath or hard time breathing", labelEs: "Dificultad para respirar" },
+  { value: "Throat tightness", labelEn: "Throat tightness", labelEs: "Sensación de garganta apretada" },
+  { value: "Shortness of breath", labelEn: "Shortness of breath or hard time breathing", labelEs: "Falta de aire o dificultad para respirar" },
 ];
 
 
 const ROW_3: SymptomItem[] = [
-  { value: "Fever", labelEn: "Fever (new fever or worse fever)", labelEs: "Fiebre (nueva o peor)" },
+  { value: "Fever", labelEn: "Fever (new fever or worse fever)", labelEs: "Fiebre (aparición de fiebre o empeoramiento de la fiebre)" },
   { value: "Belly pain", labelEn: "Belly pain", labelEs: "Dolor abdominal" },
   { value: "Diarrhea", labelEn: "Diarrhea", labelEs: "Diarrea" },
 ];
 
 
 const ROW_4: SymptomItem[] = [
-  { value: "Joint pain", labelEn: "Joint pain", labelEs: "Dolor articular" },
+  { value: "Joint pain", labelEn: "Joint pain", labelEs: "Dolor en articulaciones" },
   { value: "Vomiting", labelEn: "Wanted to throw up or threw up", labelEs: "Ganas de vomitar o vomitó" },
   { value: "Muscle aches", labelEn: "Muscle aches", labelEs: "Dolores musculares" },
 ];
@@ -1156,7 +1156,7 @@ export function Slide11SymptomsScreen({
             {titleText}
           </h1>
           <p className="s11-instruction">
-            {isSpanish ? "Seleccione todo lo que corresponda" : "Select all that apply"}
+            {isSpanish ? "Seleccione todas las opciones que correspondan" : "Select all that apply"}
           </p>
         </div>
 
@@ -1174,7 +1174,7 @@ export function Slide11SymptomsScreen({
             <div className="s11-row-bottom">
               <div className="s11-other-wrap">
                 <label htmlFor="symptoms-other-input" className="s11-other-label">
-                  {isSpanish ? "Otro: Describa" : "Other: Please describe"}
+                  {isSpanish ? "Otro: Por favor describa" : "Other: Please describe"}
                 </label>
                 <input
                   id="symptoms-other-input"
@@ -1414,7 +1414,7 @@ export function Slide11SymptomsScreen({
                 id="rash-modal-desc"
                 className="mt-1 text-sm sm:text-base font-medium text-[#142724]/80"
               >
-                {isSpanish ? "Seleccione todo lo que corresponda" : "Select all that apply"}
+                {isSpanish ? "Seleccione todas las opciones que correspondan" : "Select all that apply"}
               </p>
             </div>
 
@@ -1436,7 +1436,7 @@ export function Slide11SymptomsScreen({
                       }`}
                     >
                       {renderSquareCheckbox(checked)}
-                      <span>{isSpanish ? (opt === "Hives" ? "Ronchas" : opt === "Blisters" ? "Ampollas" : "Sarpullido rojo") : opt}</span>
+                      <span>{isSpanish ? (opt === "Hives" ? "Ronchas" : opt === "Blisters" ? "Ampollas" : "Erupción cutánea roja, leve o con pequeñas protuberancias.") : opt}</span>
                     </button>
                   );
                 })}
@@ -1458,7 +1458,7 @@ export function Slide11SymptomsScreen({
                       }`}
                     >
                       {renderSquareCheckbox(checked)}
-                      <span>{isSpanish ? (opt === "Flushing" ? "Enrojecimiento" : "Granos con pus") : opt}</span>
+                      <span>{isSpanish ? (opt === "Flushing" ? "Enrojecimiento de la piel" : "Granitos llenos de pus") : opt}</span>
                     </button>
                   );
                 })}
@@ -1482,7 +1482,7 @@ export function Slide11SymptomsScreen({
 
              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3.5 mt-2">
                <label className="text-sm sm:text-[15.5px] font-bold text-[#142724] whitespace-nowrap">
-                 {isSpanish ? "Otro: Describa" : "Other: Please describe"}
+                 {isSpanish ? "Otro: Por favor describa" : "Other: Please describe"}
                </label>
                <input
                  type="text"
@@ -1537,13 +1537,13 @@ export function Slide11SymptomsScreen({
                 id="swelling-modal-heading"
                 className="text-xl sm:text-2xl font-bold text-[#142724] leading-snug"
               >
-                {isSpanish ? "Seleccione el tipo de inflamación" : "Select the type of swelling"}
+                {isSpanish ? "Seleccione el tipo de hinchazón" : "Select the type of swelling"}
               </h2>
               <p
                 id="swelling-modal-desc"
                 className="mt-1 text-sm sm:text-base font-medium text-[#142724]/80"
               >
-                {isSpanish ? "Seleccione todo lo que corresponda" : "Select all that apply"}
+                {isSpanish ? "Seleccione todas las opciones que correspondan" : "Select all that apply"}
               </p>
             </div>
 
@@ -1565,7 +1565,7 @@ export function Slide11SymptomsScreen({
                       }`}
                     >
                       {renderSquareCheckbox(checked)}
-                      <span>{isSpanish ? (opt === "Face swelling" ? "Inflamación de la cara" : "Inflamación de la garganta") : opt}</span>
+                      <span>{isSpanish ? (opt === "Face swelling" ? "Hinchazón de la cara" : "Hinchazón de la garganta") : opt}</span>
                     </button>
                   );
                 })}
@@ -1587,7 +1587,7 @@ export function Slide11SymptomsScreen({
                       }`}
                     >
                       {renderSquareCheckbox(checked)}
-                      <span>{isSpanish ? (opt === "Lip swelling" ? "Inflamación de los labios" : "Inflamación de la lengua") : opt}</span>
+                      <span>{isSpanish ? (opt === "Lip swelling" ? "Hinchazón de los labios" : "Hinchazón de la lengua") : opt}</span>
                     </button>
                   );
                 })}
@@ -1610,7 +1610,7 @@ export function Slide11SymptomsScreen({
              </div>           
              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3.5 mt-2">
                <label className="text-sm sm:text-[15.5px] font-bold text-[#142724] whitespace-nowrap">
-                 {isSpanish ? "Otro: Describa" : "Other: Please describe"}
+                 {isSpanish ? "Otro: Por favor describa" : "Other: Please describe"}
                </label>
                <input
                  type="text"
