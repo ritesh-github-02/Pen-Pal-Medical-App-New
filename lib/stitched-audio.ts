@@ -45,6 +45,15 @@ export function getSlide3EnglishClips(medicationName?: string): string[] {
   return getSlide3Clips(medicationName, false);
 }
 
+export function getSlide4Clips(medicationName?: string, isEs = false): string[] {
+  const lang = isEs ? "es" : "en";
+  const medFile = getMedicineAudioFile(medicationName, isEs);
+  return [
+    `${BASE_PATH}/audio/${lang}/medicines/${medFile}`,
+    `${BASE_PATH}/audio/${lang}/slides/slide4_part1_${lang}.mp3`,
+  ];
+}
+
 function findTrimBounds(buffer: AudioBuffer, threshold = 0.004): { start: number; end: number } {
   const { numberOfChannels, length } = buffer;
   let start = 0;
