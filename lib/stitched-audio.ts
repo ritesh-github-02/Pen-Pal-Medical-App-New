@@ -127,6 +127,48 @@ export function getSlide6Clips(medicationName?: string, isEs = false): string[] 
   ];
 }
 
+export function getSlide8Clips(medicationName?: string, isEs = false): string[] {
+  const lang = isEs ? "es" : "en";
+  const medFile = getMedicineAudioFile(medicationName, isEs);
+  const medPath = `${BASE_PATH}/audio/${lang}/medicines/${medFile}`;
+  return [
+    `${BASE_PATH}/audio/${lang}/slides/slide8_part1_${lang}.mp3`,
+    medPath,
+    `${BASE_PATH}/audio/${lang}/slides/slide8_part2_${lang}.mp3`,
+    medPath,
+    `${BASE_PATH}/audio/${lang}/slides/slide8_part3_${lang}.mp3`,
+    medPath,
+    `${BASE_PATH}/audio/${lang}/slides/slide8_part4_${lang}.mp3`,
+  ];
+}
+
+export function getSlide9Clips(medicationName?: string, isEs = false): string[] {
+  const lang = isEs ? "es" : "en";
+  const medFile = getMedicineAudioFile(medicationName, isEs);
+  const medPath = `${BASE_PATH}/audio/${lang}/medicines/${medFile}`;
+
+  if (isEs) {
+    return [
+      `${BASE_PATH}/audio/es/slides/slide9_part1_es.mp3`,
+      medPath,
+      `${BASE_PATH}/audio/es/slides/slide9_part2_es.mp3`,
+      medPath,
+      `${BASE_PATH}/audio/es/slides/slide9_part3_es.mp3`,
+      medPath,
+    ];
+  }
+
+  return [
+    `${BASE_PATH}/audio/en/slides/slide9_part1_en.mp3`,
+    medPath,
+    `${BASE_PATH}/audio/en/slides/slide9_part2_en.mp3`,
+    medPath,
+    `${BASE_PATH}/audio/en/slides/slide9_part3_en.mp3`,
+    medPath,
+    `${BASE_PATH}/audio/en/slides/slide9_part4_en.mp3`,
+  ];
+}
+
 function findTrimBounds(buffer: AudioBuffer, threshold = 0.004): { start: number; end: number } {
   const { numberOfChannels, length } = buffer;
   let start = 0;
