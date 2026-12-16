@@ -333,6 +333,30 @@ export default function AudioPlayer({
       )}
 
       {/* 1. CC (Closed Caption / Transcript) Speech Bubble Button */}
+      {showTranscript && (
+        <div
+          id="audio-transcript-popover"
+          role="region"
+          aria-label={locale === 'es' ? 'Transcripción de audio' : 'Audio transcript'}
+          style={popoverStyle}
+          className="audio-transcript-popover absolute z-50 bg-[#143833] border-[1.5px] border-[#bddfd8] text-white px-3.5 py-2.5 rounded-xl shadow-lg animate-in fade-in duration-150 overflow-y-auto box-border pointer-events-auto"
+        >
+          <div className="flex items-start gap-2.5">
+            <span
+              className="bg-[#feff9f] text-[#143833] text-[10px] font-extrabold px-1.5 py-0.5 rounded shrink-0 mt-0.5"
+              aria-hidden="true"
+            >
+              CC
+            </span>
+            <p className="text-[13px] text-white leading-snug font-medium select-text whitespace-pre-line break-words flex-1">
+              {transcriptText ||
+                (locale === 'es'
+                  ? 'Transcripción de la grabación de audio.'
+                  : 'Recorded audio transcript.')}
+            </p>
+          </div>
+        </div>
+      )}
       <div className="relative inline-flex items-center justify-center" ref={transcriptPopoverRef}>
         <button
           type="button"
@@ -391,44 +415,6 @@ export default function AudioPlayer({
           </svg>
         </button>
 
-        {/* Captions / Transcript Dropdown Popover */}
-        {showTranscript && (
-          <div
-            id="audio-transcript-popover"
-            role="region"
-            aria-label={locale === 'es' ? 'Transcripción de audio' : 'Audio transcript'}
-            style={popoverStyle}
-            className="audio-transcript-popover absolute z-50 bg-white/95 backdrop-blur-md border border-slate-300 text-slate-800 p-3.5 rounded-2xl shadow-2xl space-y-2 animate-in fade-in duration-150 overflow-y-auto box-border pointer-events-auto"
-          >
-            <div className="flex items-center justify-between border-b border-slate-200 pb-1.5 gap-2">
-              <div className="flex items-center gap-1.5 min-w-0">
-                <span className="w-2 h-2 rounded-full bg-[#2a798a] shrink-0" aria-hidden="true"></span>
-                <span className="text-[11px] font-bold text-slate-900 uppercase tracking-wider truncate">
-                  {locale === 'es' ? 'Transcripción de Audio' : 'Audio Transcript'}
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowTranscript(false)}
-                className="text-slate-400 hover:text-slate-700 text-xs font-bold px-1.5 py-0.5 rounded cursor-pointer focus:outline-none shrink-0"
-                aria-label={locale === 'es' ? 'Cerrar transcripción' : 'Close transcript'}
-              >
-                ✕
-              </button>
-            </div>
-            <p className="text-xs text-slate-700 leading-relaxed font-medium select-text whitespace-pre-line break-words">
-              {transcriptText ||
-                (locale === 'es'
-                  ? 'Transcripción de la grabación de audio.'
-                  : 'Recorded audio transcript.')}
-            </p>
-            {duration > 0 && (
-              <div className="text-[10px] text-slate-400 font-mono text-right pt-1 border-t border-slate-100">
-                {formatTime(progress)} / {formatTime(duration)}
-              </div>
-            )}
-          </div>
-        )}
       </div>
 
       {/* 2. Play / Pause Button with Sound Waves matching exact UI */}

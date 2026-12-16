@@ -219,6 +219,18 @@ const SLIDE1_COMPONENT_CSS = `
   .s1-mobile-nav {
     display: none;
   }
+  .s1-mobile-nav .s1-audio-wrapper > div {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+  }
+  .s1-mobile-nav .audio-transcript-popover {
+    position: static !important;
+    flex-basis: 100% !important;
+    width: 100% !important;
+    max-width: 340px !important;
+    margin: 0 auto 10px auto !important;
+    transform: none !important;
+  }
 
   /* ---------------- Responsive Mobile Layout (< 768px) ---------------- */
   @media (max-width: 767px) {
