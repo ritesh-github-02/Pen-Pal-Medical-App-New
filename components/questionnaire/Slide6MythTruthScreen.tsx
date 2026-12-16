@@ -279,7 +279,7 @@ const SLIDE6_CSS = `
 /* Content wrapper keeps heading and cards perfectly clear of bottom bar */
 .s6-content-wrap {
   position: relative;
-  padding: 36px 52px 0;
+  
   flex: 1 0 auto;
   display: flex;
   flex-direction: column;
