@@ -120,7 +120,7 @@ const mobileLayoutCSS = (scope: string) => `
   }
   ${scope} .s3-heading {
     font-size: 17.5px !important;
-    line-height: 1.4 !important;
+    line-height: 1.2 !important;
     text-align: left !important;
   }
   ${scope} .s3-bubble {
