@@ -112,6 +112,7 @@ const mobileLayout = (scope: string) => `
   }
   ${scope} .s6-content-wrap {
     position: static !important;
+    padding: 0 !important;
     left: auto !important;
     right: auto !important;
     top: auto !important;
