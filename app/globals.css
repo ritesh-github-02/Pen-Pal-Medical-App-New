@@ -687,13 +687,8 @@ body::-webkit-scrollbar,
   }
   [class*="-audio-btn"] svg,
   [class*="-icon-btn"] svg {
-    width: 46px !important;
-    height: 40px !important;
-  }
-  [class*="-audio-btn"]:last-child svg,
-  [class*="-icon-btn"]:last-child svg {
-    width: 58px !important;
-    height: 40px !important;
+    width: 42px !important;
+    height: 34px !important;
   }
 
   /* Slide 2: Medicine naming self-contained responsive stage styles are scoped in Slide2MedicineNamingScreen.tsx */
