@@ -279,7 +279,8 @@ const SLIDE6_CSS = `
 /* Content wrapper keeps heading and cards perfectly clear of bottom bar */
 .s6-content-wrap {
   position: relative;
-  
+  padding: 28px 36px 0 36px;
+  box-sizing: border-box;
   flex: 1 0 auto;
   display: flex;
   flex-direction: column;
@@ -309,7 +310,7 @@ const SLIDE6_CSS = `
 .s6-cards {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 16px;
   width: 100%;
   min-height: 0;
   overflow: visible;
@@ -320,8 +321,8 @@ const SLIDE6_CSS = `
   align-items: center;
   gap: 12px;
   width: 100%;
-  min-height: 52px;
-  padding: 12px 20px;
+  min-height: 64px;
+  padding: 18px 26px;
   border: 1.5px solid #fdff9d;
   border-radius: 14px;
   background-color: #fdff9d;
@@ -330,7 +331,7 @@ const SLIDE6_CSS = `
   text-align: left;
   cursor: pointer;
   outline: none;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
   transition: background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
               border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
               transform 0.12s ease;

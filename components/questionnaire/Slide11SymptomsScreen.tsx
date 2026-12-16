@@ -133,7 +133,8 @@ const SLIDE11_CSS = `
 .s11-chip {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+  text-align: left;
   gap: 0.4rem;
   padding: 0.4rem 0.66rem;
   background-color: #ffffff;
@@ -158,6 +159,7 @@ const SLIDE11_CSS = `
   border: 1.8px solid #236f7a;
   background-color: #ffffff;
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
@@ -548,7 +550,8 @@ const SLIDE11_CSS = `
     line-height: 1.25 !important;
     white-space: normal !important;
     flex-shrink: 1 !important;
-    text-align: center !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
     max-width: 100% !important;
   }
 

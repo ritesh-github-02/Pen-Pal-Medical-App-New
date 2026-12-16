@@ -555,8 +555,8 @@ export function Slide2MedicineNamingScreen({
   const effectiveTranscript =
     transcriptText ||
     (isEs
-      ? "Seleccione cómo le llama a la penicilina. ¡Tiene muchos nombres diferentes!"
-      : "Select what you call penicillin. It has lots of different names!");
+      ? 'Seleccione cómo le llama a la penicilina. ¡Tiene muchos nombres diferentes! Penicilina, “Medicina rosa”, Amoxicilina, Amoxicilina clavulanato, Augmentin.'
+      : 'Select what you call penicillin. It has lots of different names! Penicillin, "Pink medicine", Amoxicillin, Amoxicillin Clavulanate, Augmentin.');
 
   const effectiveAudioSrc =
     audioSrc || (isEs ? "/audio/exported/slide2_naming_es.mp3" : "/audio/exported/slide2_naming_en.mp3");

@@ -621,7 +621,7 @@ export default function PenpalIntervention() {
     );
   }
 
-  if (showSuccess) {
+  if (showSuccess || currentStep?.id === "screen_end") {
     return (
       <SuccessScreen
         locale={locale}
