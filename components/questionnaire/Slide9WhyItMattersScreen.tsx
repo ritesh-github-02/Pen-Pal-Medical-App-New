@@ -87,15 +87,21 @@ const mobileLayoutCSS = (scope: string) => `
   ${scope} .s9-stage-body { display: contents !important; min-height: 0 !important; }
   ${scope} .s9-badge {
     position: static !important;
-    min-width: 220px !important;
-    height: 48px !important;
-    padding: 0 24px !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 44px !important;
+    padding: 8px 18px !important;
     border-radius: 9999px !important;
     margin: 0 auto !important;
     flex-shrink: 0 !important;
+    box-sizing: border-box !important;
   }
   ${scope} .s9-heading {
-    font-size: 20px !important;
+    font-size: 24px !important;
+    text-align: center !important;
+    white-space: normal !important;
   }
   ${scope} .s9-content {
     order: 2 !important;

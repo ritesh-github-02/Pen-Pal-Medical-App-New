@@ -65,13 +65,18 @@ const mobileLayoutCSS = (scope: string) => `
   }
   ${scope} .s18-badge {
     position: static !important;
-    min-width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    width: auto !important;
     height: auto !important;
     padding: 10px 22px !important;
     margin: 0 auto !important;
+    box-sizing: border-box !important;
   }
   ${scope} .s18-badge-title {
     font-size: 20px !important;
+    white-space: normal !important;
+    text-align: center !important;
   }
   ${scope} .s18-steps-list {
     position: static !important;
