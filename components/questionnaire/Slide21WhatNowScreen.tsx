@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useEffect, useState } from "react";
+import { SlideFooter } from "./SlideFooter";
 import { resolveMedicineToken, MEDICINE_OPTIONS } from "@/lib/token-engine";
 import { buildStitchedBuffer, getSlide17Clips } from "@/lib/stitched-audio";
 
@@ -642,7 +643,7 @@ export function Slide21WhatNowScreen({
         )}
 
         {/* 4. Unified Bottom Bar */}
-        <div className="s21-bottom-bar">
+        <div className="s21-bottom-bar" style={{ display: "none" }}>
           <div className="s21-nav-center">
             <button
               type="button"
@@ -738,6 +739,16 @@ export function Slide21WhatNowScreen({
           </div>
         </div>
       </div>
+      <SlideFooter
+        isSpanish={isSpanish}
+        showCaptions={captionsOpen}
+        audioPlaying={isPlaying}
+        onToggleCaptions={() => setCaptionsOpen((v) => !v)}
+        onToggleAudio={handleTogglePlay}
+        onBack={handleBack}
+        onNext={handleNext}
+        loading={isLoading}
+      />
     </div>
   );
 }

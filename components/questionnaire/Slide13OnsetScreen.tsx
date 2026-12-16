@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useEffect, useState } from "react";
+import { SlideFooter } from "./SlideFooter";
 import { resolveMedicineToken } from "@/lib/token-engine";
 import { buildStitchedBuffer, getSlide13Clips } from "@/lib/stitched-audio";
 
@@ -666,7 +667,7 @@ export function Slide13OnsetScreen({
           </div>
         )}
 
-        <footer className="s13-bottom-bar" role="toolbar" aria-label="Slide navigation and media controls">
+        <footer className="s13-bottom-bar" style={{ display: "none" }} role="toolbar" aria-label="Slide navigation and media controls">
           <nav className="s13-nav-center" aria-label="Slide pagination">
             <button type="button" onClick={handleBackClick} disabled={isLoading} className="s13-btn-nav s13-btn-back">
               {isEs ? "Atrás" : "Back"}
@@ -722,6 +723,16 @@ export function Slide13OnsetScreen({
           </div>
         </footer>
       </div>
+      <SlideFooter
+        isSpanish={isEs}
+        showCaptions={showCaptions}
+        audioPlaying={audioPlaying}
+        onToggleCaptions={toggleCaptions}
+        onToggleAudio={toggleAudio}
+        onBack={onBack}
+        onNext={onNext}
+        loading={loading}
+      />
     </div>
   );
 }

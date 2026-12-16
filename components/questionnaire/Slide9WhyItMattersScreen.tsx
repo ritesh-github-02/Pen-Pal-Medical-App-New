@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { SlideFooter } from "./SlideFooter";
 import { resolveMedicineToken } from "@/lib/token-engine";
 import { buildStitchedBuffer, getSlide8Clips } from "@/lib/stitched-audio";
 
@@ -727,6 +728,7 @@ export function Slide9WhyItMattersScreen({
         {/* 4. Bottom Navigation & Audio Controls */}
         <footer
           className="s9-bottom-bar"
+          style={{ display: "none" }}
           role="toolbar"
           aria-label={isEs ? "Controles de navegación y audio" : "Slide navigation and media controls"}
         >
@@ -877,6 +879,16 @@ export function Slide9WhyItMattersScreen({
           </div>
         </footer>
       </div>
+      <SlideFooter
+        isSpanish={isEs}
+        showCaptions={showCaptions}
+        audioPlaying={audioPlaying}
+        onToggleCaptions={toggleCaptions}
+        onToggleAudio={toggleAudio}
+        onBack={onBack}
+        onNext={onNext}
+        loading={loading}
+      />
     </div>
   );
 }

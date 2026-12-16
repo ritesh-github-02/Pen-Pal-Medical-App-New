@@ -674,6 +674,10 @@ body::-webkit-scrollbar,
   }
 
   /* Standardized mobile Back / Next & CC / Play button sizing across all slides */
+  [class*="-stage"] {
+    zoom: 1 !important;
+    transform: none !important;
+  }
   [class*="-btn-nav"] {
     height: 44px !important;
     min-height: 44px !important;

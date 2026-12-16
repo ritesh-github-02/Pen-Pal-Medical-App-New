@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
+import { SlideFooter } from "./SlideFooter";
 
 export interface Slide2MedicineNamingScreenProps {
   isSpanish?: boolean;
@@ -750,6 +751,7 @@ export function Slide2MedicineNamingScreen({
         {/* 4. Bottom bar */}
         <footer
           className="s2-bottom-bar"
+          style={{ display: "none" }}
           role="toolbar"
           aria-label={isEs ? "Controles de navegación y audio" : "Slide navigation and media controls"}
         >
@@ -901,6 +903,17 @@ export function Slide2MedicineNamingScreen({
           </div>
         </footer>
       </div>
+      <SlideFooter
+        isSpanish={isEs}
+        showCaptions={showCaptions}
+        audioPlaying={audioPlaying}
+        onToggleCaptions={toggleCaptions}
+        onToggleAudio={toggleAudio}
+        onBack={onBack}
+        onNext={onNext}
+        nextDisabled={!selected}
+        loading={loading}
+      />
     </div>
   );
 }

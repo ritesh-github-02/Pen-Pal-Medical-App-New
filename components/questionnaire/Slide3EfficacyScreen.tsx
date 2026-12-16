@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
+import { SlideFooter } from "./SlideFooter";
 import { resolveMedicineToken as engineResolveMedicineToken } from "@/lib/token-engine";
 import { buildStitchedBuffer, getSlide3Clips } from "@/lib/stitched-audio";
 
@@ -795,6 +796,7 @@ export function Slide3EfficacyScreen({
         {/* 4. Bottom Navigation & Audio Controls */}
         <footer
           className="s3-bottom-bar"
+          style={{ display: "none" }}
           role="toolbar"
           aria-label={isEs ? "Controles de navegación y audio" : "Slide navigation and media controls"}
         >
@@ -945,6 +947,16 @@ export function Slide3EfficacyScreen({
           </div>
         </footer>
       </div>
+      <SlideFooter
+        isSpanish={isEs}
+        showCaptions={showCaptions}
+        audioPlaying={audioPlaying}
+        onToggleCaptions={toggleCaptions}
+        onToggleAudio={toggleAudio}
+        onBack={onBack}
+        onNext={onNext}
+        loading={loading}
+      />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
+import { SlideFooter } from "./SlideFooter";
 
 // ============================================================================
 // Constants (matches reference tablet aspect 827x577 = 1.433)
@@ -802,7 +803,7 @@ export function Slide14MedicalCareScreen({
           </div>
         )}
 
-        <footer className="s14-bottom-bar" role="toolbar" aria-label="Slide navigation and media controls">
+        <footer className="s14-bottom-bar" style={{ display: "none" }} role="toolbar" aria-label="Slide navigation and media controls">
           <nav className="s14-nav-center" aria-label="Slide pagination">
             <button type="button" onClick={handleBackClick} disabled={isLoading} className="s14-btn-nav s14-btn-back">
               {isEs ? "Atrás" : "Back"}
@@ -858,6 +859,16 @@ export function Slide14MedicalCareScreen({
           </div>
         </footer>
       </div>
+      <SlideFooter
+        isSpanish={isEs}
+        showCaptions={showCaptions}
+        audioPlaying={audioPlaying}
+        onToggleCaptions={toggleCaptions}
+        onToggleAudio={toggleAudio}
+        onBack={onBack}
+        onNext={onNext}
+        loading={loading}
+      />
 
       {/* MODAL 15: Where did your child get medical care? */}
       {modalOpen && (

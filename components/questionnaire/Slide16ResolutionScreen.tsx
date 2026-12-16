@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
+import { SlideFooter } from "./SlideFooter";
 
 // ============================================================================
 // Constants (matches reference tablet aspect 827x577 = 1.433)
@@ -984,7 +985,7 @@ export function Slide16ResolutionScreen({
         )}
 
         {/* 4. Unified Bottom Bar */}
-        <div className="s16-bottom-bar">
+        <div className="s16-bottom-bar" style={{ display: "none" }}>
           <div className="s16-nav-center">
             <button
               type="button"
@@ -1080,6 +1081,16 @@ export function Slide16ResolutionScreen({
           </div>
         </div>
       </div>
+      <SlideFooter
+        isSpanish={isSpanish}
+        showCaptions={captionsOpen}
+        audioPlaying={isPlaying}
+        onToggleCaptions={() => setCaptionsOpen((v) => !v)}
+        onToggleAudio={handleTogglePlay}
+        onBack={onBack}
+        onNext={onNext}
+        loading={loading}
+      />
 
       {/* MODAL 17: Medication Selection */}
       {modal17Open && (

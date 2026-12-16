@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useEffect, useState } from "react";
+import { SlideFooter } from "./SlideFooter";
 
 // ============================================================================
 // Types & Interfaces
@@ -685,6 +686,7 @@ export function Slide10SurveyIntroScreen({
         {/* 3. Bottom Navigation & Audio Controls */}
         <footer
           className="s10b-bottom-bar"
+          style={{ display: "none" }}
           role="toolbar"
           aria-label={isEs ? "Controles de navegación y audio" : "Slide navigation and media controls"}
         >
@@ -835,6 +837,16 @@ export function Slide10SurveyIntroScreen({
           </div>
         </footer>
       </div>
+      <SlideFooter
+        isSpanish={isEs}
+        showCaptions={showCaptions}
+        audioPlaying={audioPlaying}
+        onToggleCaptions={toggleCaptions}
+        onToggleAudio={toggleAudio}
+        onBack={onBack}
+        onNext={onNext}
+        loading={loading}
+      />
     </div>
   );
 }

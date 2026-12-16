@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
+import { SlideFooter } from "./SlideFooter";
 
 // ============================================================================
 // Constants (matches reference tablet aspect 827x577 = 1.433)
@@ -855,7 +856,7 @@ export function Slide19RepeatUseScreen({
         )}
 
         {/* 4. Unified Bottom Bar */}
-        <div className="s19-bottom-bar">
+        <div className="s19-bottom-bar" style={{ display: "none" }}>
           <div className="s19-nav-center">
             <button
               type="button"
@@ -951,6 +952,16 @@ export function Slide19RepeatUseScreen({
           </div>
         </div>
       </div>
+      <SlideFooter
+        isSpanish={isSpanish}
+        showCaptions={captionsOpen}
+        audioPlaying={isPlaying}
+        onToggleCaptions={() => setCaptionsOpen((v) => !v)}
+        onToggleAudio={handleTogglePlay}
+        onBack={onBack}
+        onNext={onNext}
+        loading={loading}
+      />
 
       {/* MODAL 20: Repeat Exposure Detail */}
       {modalOpen && (
