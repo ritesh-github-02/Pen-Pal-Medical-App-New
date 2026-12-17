@@ -99,9 +99,10 @@ const mobileLayoutCSS = (scope: string) => `
     position: relative !important;
     left: auto !important;
     top: auto !important;
-    width: 100% !important;
+    width: fit-content !important;
     max-width: 320px !important;
-    height: 168px !important;
+    height: auto !important;
+    line-height: 0 !important;
     margin: 0 auto !important;
   }
   ${scope} .s21-bottle-label {
@@ -254,8 +255,7 @@ const SLIDE21_CSS = `
   }
   .s21-image {
     width: 100%;
-    height: 100%;
-    object-fit: contain;
+    height: auto;
     display: block;
   }
   .s21-bottle-svg {
@@ -610,9 +610,9 @@ export function Slide21WhatNowScreen({
             aria-hidden="true"
           >
             <rect
-              x="822"
+              x="824"
               y="368"
-              width="92"
+              width="93"
               height="44"
               rx="4"
               fill="#fcebe4"
