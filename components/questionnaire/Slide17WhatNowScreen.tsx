@@ -160,10 +160,10 @@ const SLIDE17_CSS = `
 }
 
 .s17-illustration-img {
-  width: auto;
-  max-width: min(100%, 420px);
+  width: 340px;
+  max-width: 100%;
   height: auto;
-  max-height: clamp(220px, 38vh, 300px);
+  max-height: none;
   display: block;
   user-select: none;
   background: transparent;
@@ -172,33 +172,13 @@ const SLIDE17_CSS = `
   filter: none;
 }
 
-.s17-bottle-label {
+.s17-bottle-svg {
   position: absolute;
-  left: 81.8%;
-  top: 72.5%;
-  width: 10.4%;
-  height: 11%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1px 2px;
-  background: #ede9e0;
-  border-radius: 2px;
-  color: #2b2b2b;
-  font-size: clamp(5.5px, 1.9cqw, 9px);
-  font-weight: 700;
-  line-height: 1.05;
-  text-align: center;
-  white-space: normal;
-  word-break: break-word;
-  overflow-wrap: break-word;
-  overflow: hidden;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
   user-select: none;
-}
-
-.s17-bottle-label.is-long {
-  font-size: clamp(4.5px, 1.45cqw, 7px);
 }
 
 /* ---------- Captions ---------- */
@@ -556,9 +536,33 @@ export function Slide17WhatNowScreen({
               className="s17-illustration-img"
               draggable={false}
             />
-            <span className={`s17-bottle-label${bottleLabelText.length > 12 ? " is-long" : ""}`}>
-              {bottleLabelText}
-            </span>
+            <svg
+              className="s17-bottle-svg"
+              viewBox="0 0 1000 500"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <rect
+                x="818"
+                y="362.5"
+                width="104"
+                height="55"
+                rx="4"
+                fill="#ede9e0"
+              />
+              <text
+                x="870"
+                y="390"
+                textAnchor="middle"
+                dominantBaseline="central"
+                fill="#2b2b2b"
+                fontSize={bottleLabelText.length > 12 ? "14" : "18"}
+                fontWeight="700"
+                fontFamily="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+              >
+                {bottleLabelText}
+              </text>
+            </svg>
           </div>
         </div>
       </main>
