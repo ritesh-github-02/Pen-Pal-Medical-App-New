@@ -105,7 +105,7 @@ const mobileLayoutCSS = (scope: string) => `
     width: 82% !important;
   }
   ${scope} .s8-heading {
-    font-size: clamp(15.5px, 4.3vw, 18px) !important;
+    font-size: clamp(15.5px, 4.37vw, 18px) !important;
     line-height: 1.42 !important;
   }
   ${scope} .s8-nurse {

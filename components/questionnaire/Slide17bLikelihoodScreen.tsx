@@ -164,8 +164,8 @@ const mobileLayoutCSS = (scope: string) => `
     position: relative !important;
     left: auto !important;
     top: auto !important;
-    width: 175px !important;
-    height: 112px !important;
+    width: 189px !important;
+    height: 124px !important;
     flex-shrink: 0 !important;
   }
   ${scope} .s17b-bubble-text {
@@ -175,9 +175,9 @@ const mobileLayoutCSS = (scope: string) => `
     flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
-    font-size: 13.5px !important;
-    font-weight: 700 !important;
-    line-height: 1.25 !important;
+    font-size: 16.1px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
     color: #142724 !important;
     text-align: center !important;
     padding: 6px 16px 20px 10px !important;

@@ -108,7 +108,7 @@ const mobileLayoutCSS = (scope: string) => `
   }
   ${scope} .s4-bubble-text {
     font-size: clamp(16px, 4.4vw, 18.5px) !important;
-    line-height: 1.38 !important;
+    line-height: 1.4 !important;
   }
   ${scope} .s4-nurse {
     order: 2 !important;

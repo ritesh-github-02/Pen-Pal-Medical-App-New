@@ -104,7 +104,7 @@ const mobileLayoutCSS = (scope: string) => `
     width: 78% !important;
   }
   ${scope} .s10b-bubble-text {
-    font-size: clamp(15px, 4.2vw, 18px) !important;
+    font-size: clamp(15px, 4.4vw, 18px) !important;
     line-height: 1.4 !important;
     text-align: center !important;
     text-wrap: balance !important;
