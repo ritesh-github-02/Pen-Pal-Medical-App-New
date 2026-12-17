@@ -54,7 +54,7 @@ function LanguageSwitcher({ locale, onSwitch }: { locale: string; onSwitch: (new
         onClick={() => onSwitch("en")}
         aria-pressed={locale === "en"}
         aria-label="Switch language to English"
-        className={`px-2 sm:px-3 py-1 sm:py-1.5 min-h-[28px] sm:min-h-[32px] text-[11px] sm:text-xs font-extrabold rounded-full transition-all cursor-pointer flex items-center gap-1 shrink-0 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#236f7a] ${
+        className={`px-2 sm:px-3 py-1 sm:py-1.5 h-[44px] sm:h-auto sm:min-h-[32px] text-[11px] sm:text-xs font-extrabold rounded-full transition-all cursor-pointer flex items-center gap-1 shrink-0 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#236f7a] ${
           locale === "en"
             ? "bg-[#236f7a] text-white shadow-xs"
             : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
@@ -67,7 +67,7 @@ function LanguageSwitcher({ locale, onSwitch }: { locale: string; onSwitch: (new
         onClick={() => onSwitch("es")}
         aria-pressed={locale === "es"}
         aria-label="Cambiar idioma a Español"
-        className={`px-2 sm:px-3 py-1 sm:py-1.5 min-h-[28px] sm:min-h-[32px] text-[11px] sm:text-xs font-extrabold rounded-full transition-all cursor-pointer flex items-center gap-1 shrink-0 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#236f7a] ${
+        className={`px-2 sm:px-3 py-1 sm:py-1.5 h-[44px] sm:h-auto sm:min-h-[32px] text-[11px] sm:text-xs font-extrabold rounded-full transition-all cursor-pointer flex items-center gap-1 shrink-0 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#236f7a] ${
           locale === "es"
             ? "bg-[#236f7a] text-white shadow-xs"
             : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
