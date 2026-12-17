@@ -258,33 +258,13 @@ const SLIDE21_CSS = `
     object-fit: contain;
     display: block;
   }
-  .s21-bottle-label {
-   position: absolute;
-    left: 78.2%;
-    top: 74.3%;
-    width: 8.5%;
-    height: 10%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1px;
-    background: #fcebe4;
-    border-radius: 2px;
-    color: #2b2b2b;
-    font-size: 5.5px;
-    font-weight: 700;
-    line-height: 1.05;
-    text-align: center;
-    white-space: normal;
-    word-break: break-word;
-    overflow-wrap: break-word;
-    overflow: hidden;
+  .s21-bottle-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     pointer-events: none;
     user-select: none;
-  }
-  .s21-bottle-label.is-long {
-    font-size: 5px;
-    line-height: 1.05;
   }
 
   /* ---- Captions Drawer ---- */
@@ -623,9 +603,49 @@ export function Slide21WhatNowScreen({
             className="s21-image"
             draggable={false}
           />
-          <span className={`s21-bottle-label${bottleLabelText.length > 12 ? " is-long" : ""}`}>
-            {bottleLabelText}
-          </span>
+          <svg
+            className="s21-bottle-svg"
+            viewBox="0 0 1000 500"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <rect
+              x="822"
+              y="368"
+              width="92"
+              height="44"
+              rx="4"
+              fill="#fcebe4"
+            />
+            {(() => {
+              const words = bottleLabelText.trim().split(/\s+/);
+              const isTwoLine = bottleLabelText.length > 12 && words.length > 1;
+              const mid = Math.ceil(words.length / 2);
+              const line1 = isTwoLine ? words.slice(0, mid).join(" ") : bottleLabelText;
+              const line2 = isTwoLine ? words.slice(mid).join(" ") : "";
+              return (
+                <text
+                  x="867"
+                  y="390"
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  fill="#2b2b2b"
+                  fontSize={isTwoLine ? "12" : bottleLabelText.length > 10 ? "13" : "16"}
+                  fontWeight="700"
+                  fontFamily="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                >
+                  {isTwoLine ? (
+                    <>
+                      <tspan x="867" dy="-0.55em">{line1}</tspan>
+                      <tspan x="867" dy="1.15em">{line2}</tspan>
+                    </>
+                  ) : (
+                    bottleLabelText
+                  )}
+                </text>
+              );
+            })()}
+          </svg>
         </figure>
 
         {/* Captions Drawer */}
