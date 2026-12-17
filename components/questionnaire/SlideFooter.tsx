@@ -39,8 +39,8 @@ export function SlideFooter({
   const resolvedNext = nextLabel ?? (isSpanish ? "Siguiente" : "Next");
 
   return (
-    <div className="w-full max-w-[760px] mx-auto px-4 pt-2 pb-3 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
-      <div className="flex items-center justify-center gap-3 sm:order-2">
+    <div className="relative w-full max-w-[760px] mx-auto px-6 pt-1 pb-4 flex flex-col sm:flex-row items-center justify-center gap-3 shrink-0">
+      <div className="flex items-center justify-center gap-3 sm:order-2 sm:absolute sm:right-6">
         <button
           type="button"
           onClick={onToggleCaptions}
