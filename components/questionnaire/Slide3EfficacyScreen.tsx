@@ -129,8 +129,8 @@ const mobileLayoutCSS = (scope: string) => `
     left: auto !important;
     top: auto !important;
     width: 100% !important;
-    max-width: 374px !important;
-    aspect-ratio: 490 / 215 !important;
+    max-width: 400px !important;
+    aspect-ratio: 490 / 235 !important;
     height: auto !important;
     margin: 0 auto !important;
     padding: 0 !important;
@@ -297,10 +297,10 @@ const SLIDE3_CSS = `
   /* ---- 2. Wide Mint-Teal Speech Bubble ---- */
   .s3-bubble {
     position: absolute;
-    left: 90px;
-    top: 184px;
-    width: 486px;
-    height: 174px;
+    left: 72px;
+    top: 174px;
+    width: 516px;
+    height: 196px;
     margin: 0;
     padding: 0;
     z-index: 6;
@@ -735,6 +735,7 @@ export function Slide3EfficacyScreen({
           <svg
             className="s3-bubble-svg"
             viewBox="0 0 490 175"
+            preserveAspectRatio="none"
             fill="none"
             aria-hidden="true"
             focusable="false"
