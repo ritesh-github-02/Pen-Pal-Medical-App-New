@@ -468,7 +468,11 @@ export function Slide13OnsetScreen({
 
   const effectiveAudioSrc =
     audioSrc || (isEs ? "/audio/es/step-6-3.mp3" : "/audio/en/step-6-3.mp3");
-  const effectiveTranscript = transcriptText || titleText;
+  const effectiveTranscript = `${titleText} ${
+    isEs
+      ? "<1 hora, 1-24 horas, Más de 24 horas, No estoy seguro/No lo sé."
+      : "<1 hour, 1-24 hours, 24+ hours, Unsure/I don't know."
+  }`;
 
   const audioCtxRef = useRef<AudioContext | null>(null);
   const sourceNodeRef = useRef<AudioBufferSourceNode | null>(null);

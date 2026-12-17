@@ -1161,29 +1161,31 @@ export function Slide18SummaryScreen({
                 aria-pressed={captionsOpen}
                 aria-label={
                   captionsOpen
-                    ? isSpanish ? "Ocultar subtítulos" : "Hide captions"
-                    : isSpanish ? "Mostrar subtítulos" : "Show captions"
+                    ? isSpanish ? "Ocultar subtítulos" : "Hide closed captions"
+                    : isSpanish ? "Mostrar subtítulos" : "Show closed captions"
                 }
                 title={isSpanish ? "Subtítulos (CC)" : "Closed Captions (CC)"}
-                className="s18-icon-btn"
+                className="inline-flex items-center justify-center min-w-[46px] min-h-[46px] p-1 text-[#2b7a85] hover:opacity-80 cursor-pointer bg-transparent border-0"
               >
-                <svg width="36" height="34" viewBox="0 0 42 40" fill="none" aria-hidden="true">
+                <svg width="48" height="41" viewBox="0 0 42 36" fill="none" aria-hidden="true">
                   <path
-                    d="M9 5H33C36.3137 5 39 7.68629 39 11V25C39 28.3137 36.3137 31 33 31H26.2L21 36.2L15.8 31H9C5.68629 31 3 28.3137 3 25V11C3 7.68629 5.68629 5 9 5Z"
+                    d="M 10 5 H 32 C 35.866 5 38 7.134 38 11 V 19.5 C 38 23.366 35.866 25.5 32 25.5 H 25.2 C 24.4 25.5 23.6 26 23.2 26.8 L 21.8 29.5 C 21.4 30.3 20.6 30.3 20.2 29.5 L 18.8 26.8 C 18.4 26 17.6 25.5 16.8 25.5 H 10 C 6.134 25.5 4 23.366 4 19.5 V 11 C 4 7.134 6.134 5 10 5 Z"
                     stroke="currentColor"
-                    strokeWidth="2.4"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
                     strokeLinejoin="round"
-                  fill={captionsOpen ? "currentColor" : "none"}
+                    fill={captionsOpen ? "currentColor" : "none"}
                   />
                   <text
                     x="21"
-                    y="23"
+                    y="15.5"
                     textAnchor="middle"
+                    dominantBaseline="central"
                     fill={captionsOpen ? "#ffffff" : "currentColor"}
-                    fontSize="14.5"
-                    fontWeight="600"
-                    fontFamily="Plus Jakarta Sans, Inter, sans-serif"
-                    letterSpacing="0.5"
+                    fontSize="13.5"
+                    fontWeight="500"
+                    fontFamily="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                    letterSpacing="0.5px"
                   >
                     CC
                   </text>
@@ -1196,34 +1198,51 @@ export function Slide18SummaryScreen({
                 aria-pressed={isPlaying}
                 aria-label={
                   isPlaying
-                    ? isSpanish ? "Pausar narración" : "Pause narration"
-                    : isSpanish ? "Reproducir narración" : "Play narration"
+                    ? isSpanish ? "Pausar narración de audio" : "Pause audio narration"
+                    : isSpanish ? "Reproducir narración de audio" : "Play audio narration"
                 }
                 title={isPlaying ? (isSpanish ? "Pausar" : "Pause") : (isSpanish ? "Reproducir" : "Play")}
-                className="s18-icon-btn"
+                className="inline-flex items-center justify-center min-w-[46px] min-h-[46px] p-1 text-[#2b7a85] hover:opacity-80 cursor-pointer bg-transparent border-0"
               >
-                <svg width="44" height="36" viewBox="0 0 54 44" fill="none" aria-hidden="true">
-                  <path
-                    d="M6 8.2C6 5.8 8.6 4.3 10.7 5.6L33.5 19.4C35.5 20.6 35.5 23.4 33.5 24.6L10.7 38.4C8.6 39.7 6 38.2 6 35.8V8.2Z"
-                    stroke="currentColor"
-                    strokeWidth="2.3"
-                    strokeLinejoin="round"
-                  />
-                  <text
-                    x="17.5"
-                    y="25.2"
-                    textAnchor="middle"
-                    fill="currentColor"
-                    fontSize="10.5"
-                    fontWeight="600"
-                    fontFamily="Plus Jakarta Sans, Inter, sans-serif"
-                  >
-                    {isPlaying ? "stop" : "play"}
-                  </text>
-                  <path d="M38.5 13.5C41.8 16.5 41.8 27.5 38.5 30.5" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" />
-                  <path d="M43 9.5C48 14.5 48 29.5 43 34.5" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" />
-                  <path d="M47.5 6C53.5 12.8 53.5 31.2 47.5 38" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" />
-                </svg>
+                {isPlaying ? (
+                  <svg width="52" height="41" viewBox="0 0 46 36" fill="none" aria-hidden="true">
+                    <path
+                      d="M 5 8.5 C 5 6 7.5 4.8 9.8 6 L 26.5 15.2 C 28.8 16.5 28.8 19.5 26.5 20.8 L 9.8 30 C 7.5 31.2 5 30 5 27.5 Z"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinejoin="round"
+                      fill="currentColor"
+                    />
+                    <rect x="10.2" y="13.5" width="2.5" height="9" rx="1" fill="#ffffff" />
+                    <rect x="14.6" y="13.5" width="2.5" height="9" rx="1" fill="#ffffff" />
+                    <path d="M 32.5 11.5 C 36 15 36 21 32.5 24.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+                    <path d="M 37.5 7.5 C 43 13 43 23 37.5 28.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+                  </svg>
+                ) : (
+                  <svg width="52" height="41" viewBox="0 0 46 36" fill="none" aria-hidden="true">
+                    <path
+                      d="M 5 8.5 C 5 6 7.5 4.8 9.8 6 L 26.5 15.2 C 28.8 16.5 28.8 19.5 26.5 20.8 L 9.8 30 C 7.5 31.2 5 30 5 27.5 Z"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinejoin="round"
+                      fill="none"
+                    />
+                    <text
+                      x="14.5"
+                      y="18"
+                      textAnchor="middle"
+                      dominantBaseline="central"
+                      fill="currentColor"
+                      fontSize="7.2"
+                      fontWeight="500"
+                      fontFamily="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                    >
+                      play
+                    </text>
+                    <path d="M 32.5 11.5 C 36 15 36 21 32.5 24.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+                    <path d="M 37.5 7.5 C 43 13 43 23 37.5 28.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+                  </svg>
+                )}
               </button>
             </div>
           </div>

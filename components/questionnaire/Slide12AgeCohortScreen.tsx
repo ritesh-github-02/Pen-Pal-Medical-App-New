@@ -574,7 +574,11 @@ export function Slide12AgeCohortScreen({
 
   const effectiveAudioSrc =
     audioSrc || (isEs ? "/audio/es/step-6-2.mp3" : "/audio/en/step-6-2.mp3");
-  const effectiveTranscript = transcriptText || titleText;
+  const effectiveTranscript = `${titleText} ${
+    isEs
+      ? "Bebé (0-12 meses), Niño pequeño (1-3 años), En edad escolar (4-12 años), Adolescente (13-17 años), Adulto (18+)."
+      : "Baby (0-12 months), Toddler (1-3 years), School-aged (4-12 years), Teen (13-17 years), Adult (18+)."
+  }`;
 
   const audioCtxRef = useRef<AudioContext | null>(null);
   const sourceNodeRef = useRef<AudioBufferSourceNode | null>(null);

@@ -3,6 +3,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { NurseAnna } from "./NurseAnna";
+import { SlideFooter } from "./SlideFooter";
 import { resolveMedicineToken } from "@/lib/token-engine";
 import { buildStitchedBuffer, getSlide11Clips } from "@/lib/stitched-audio";
 
@@ -21,8 +22,9 @@ const SLIDE11_CSS = `
   width: 100%;
   height: 100%;
   display: flex;
-  align-items: flex-start;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
   overflow-x: hidden;
   overflow-y: auto;
   background-color: transparent;
@@ -745,11 +747,19 @@ export function Slide11SymptomsScreen({
       ? "/audio/exported/screen6_1_symptoms_es.mp3"
       : "/audio/exported/screen6_1_symptoms_en.mp3");
 
-  const effectiveTranscript =
-    transcriptText ||
-    (isSpanish
-      ? "Seleccione lo que sucedió cuando se le dijo que su hijo era alérgico a la penicilina."
-      : "Select what happened when your child was said to be allergic to penicillin.");
+  const rawTitle = isSpanish
+    ? "Seleccione lo que sucedió cuando se le dijo que su hijo era alérgico a [name]."
+    : "Select what happened when your child was said to be allergic to [name].";
+  const titleText = resolveMedicineToken(rawTitle, medicationName, isSpanish);
+
+  const allSymptomOptions = [...ROW_1, ...ROW_2, ...ROW_3, ...ROW_4]
+    .map((o) => (isSpanish ? o.labelEs : o.labelEn))
+    .join(", ");
+  const effectiveTranscript = `${titleText} ${
+    isSpanish
+      ? `Seleccione todas las opciones que correspondan. ${allSymptomOptions}, Otro: Por favor describa, No estoy seguro/No lo sé.`
+      : `Select all that apply. ${allSymptomOptions}, Other: Please describe, Unsure/I don't know.`
+  }`;
 
   const swellingTriggerRef = useRef<HTMLElement | null>(null);
   const swellingFirstBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -1080,12 +1090,6 @@ export function Slide11SymptomsScreen({
   };
 
 
-  const rawTitle = isSpanish
-    ? "Seleccione lo que sucedió cuando se le dijo que su hijo era alérgico a [name]."
-    : "Select what happened when your child was said to be allergic to [name].";
-
-
-  const titleText = resolveMedicineToken(rawTitle, medicationName, isSpanish);
   const isNextEnabled = symptoms.length > 0 || otherText.trim().length > 0;
 
 
@@ -1259,6 +1263,7 @@ export function Slide11SymptomsScreen({
         {/* Bottom Navigation & Audio Controls */}
         <footer
           className="s11-bottom-bar"
+          style={{ display: "none" }}
           role="toolbar"
           aria-label={isSpanish ? "Controles de navegación y audio" : "Slide navigation and media controls"}
         >
@@ -1409,6 +1414,16 @@ export function Slide11SymptomsScreen({
           </div>
         </footer>
       </div>
+      <SlideFooter
+        isSpanish={isSpanish}
+        showCaptions={showCaptions}
+        audioPlaying={audioPlaying}
+        onToggleCaptions={toggleCaptions}
+        onToggleAudio={toggleAudio}
+        onBack={onBack}
+        onNext={onNext}
+        loading={loading}
+      />
 
 
       {/* MODALS: Only closeable via X button, Done button, or Escape key */}

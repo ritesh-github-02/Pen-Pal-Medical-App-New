@@ -674,11 +674,9 @@ export function Slide16ResolutionScreen({
     ? `${basePath}/audio/es/slides/slide15_es.mp3`
     : `${basePath}/audio/en/slides/slide15_en.mp3`;
 
-  const effectiveTranscript =
-    transcriptText ||
-    (isSpanish
-      ? "¿Cómo desapareció la reacción de su hijo?"
-      : "How did your child's reaction go away?");
+  const effectiveTranscript = isSpanish
+    ? "¿Cómo desapareció la reacción de su hijo? Con medicamentos, Por sí sola, No estoy seguro/No lo sé."
+    : "How did your child's reaction go away? With medication, On its own, Unsure/I don't know.";
 
   const initialMeds = medicines ?? resolutionMedicines ?? [];
   const initialRoute = route ?? resolutionRoute;

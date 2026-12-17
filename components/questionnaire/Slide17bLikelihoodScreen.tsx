@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useEffect, useState } from "react";
+import { SlideFooter } from "./SlideFooter";
 import { resolveMedicineToken } from "@/lib/token-engine";
 import { buildStitchedBuffer, getSlide19Clips } from "@/lib/stitched-audio";
 
@@ -225,9 +226,10 @@ const SLIDE17B_CSS = `
   .s17b-root {
     position: relative;
     display: flex;
+    flex-direction: column;
     flex: 1 1 0%;
-    align-items: flex-start;
-    justify-content: center;
+    align-items: center;
+    justify-content: space-between;
     width: 100%;
     height: 100%;
     min-height: 0;
@@ -871,7 +873,7 @@ export function Slide17bLikelihoodScreen({
         )}
 
         {/* 4. Unified Bottom Bar */}
-        <div className="s17b-bottom-bar">
+        <div className="s17b-bottom-bar" style={{ display: "none" }}>
           <div className="s17b-nav-center">
             <button
               type="button"
@@ -999,6 +1001,19 @@ export function Slide17bLikelihoodScreen({
           </div>
         </div>
       </div>
+      <SlideFooter
+        isSpanish={isSpanish}
+        showCaptions={captionsOpen}
+        audioPlaying={isPlaying}
+        onToggleCaptions={() => setCaptionsOpen((v) => !v)}
+        onToggleAudio={handleTogglePlay}
+        onBack={handleBack}
+        onNext={handleNext}
+        backLabel={isSpanish ? "Revisar respuestas" : "Review Responses"}
+        nextLabel={isSpanish ? "Finalizar encuesta" : "Finish Survey"}
+        nextDisabled={!selected}
+        loading={isLoading}
+      />
     </div>
   );
 }

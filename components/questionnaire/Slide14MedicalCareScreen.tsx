@@ -586,11 +586,9 @@ export function Slide14MedicalCareScreen({
     ? `${basePath}/audio/es/slides/slide14_es.mp3`
     : `${basePath}/audio/en/slides/slide14_en.mp3`;
 
-  const effectiveTranscript =
-    transcriptText ||
-    (isEs
-      ? "¿Su hijo recibió atención médica por su reacción?"
-      : "Did your child receive medical care for their reaction?");
+  const effectiveTranscript = isEs
+    ? "¿Su hijo recibió atención médica por su reacción? Sí, No, No estoy seguro/No lo sé."
+    : "Did your child receive medical care for their reaction? Yes, No, Unsure/I don't know.";
 
   useEffect(() => {
     const timer = setTimeout(() => headingRef.current?.focus({ preventScroll: true }), 50);

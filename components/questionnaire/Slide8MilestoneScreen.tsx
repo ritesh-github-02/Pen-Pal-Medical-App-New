@@ -108,6 +108,9 @@ const mobileLayoutCSS = (scope: string) => `
     font-size: clamp(15.5px, 4.37vw, 18px) !important;
     line-height: 1.42 !important;
   }
+  ${scope} .s8-heading--es {
+    font-size: 3.9vw !important;
+  }
   ${scope} .s8-nurse {
     order: 2 !important;
     position: relative !important;
@@ -641,7 +644,7 @@ export function Slide8MilestoneScreen({
           </svg>
 
           <div className="s8-bubble-text-wrap">
-            <h1 ref={headingRef} tabIndex={-1} className="s8-heading" id="slide8-heading">
+            <h1 ref={headingRef} tabIndex={-1} className={`s8-heading${isEs ? " s8-heading--es" : ""}`} id="slide8-heading">
               {isEs ? (
                 <>
                   <span className="s8-heading-line">¡Buen trabajo! ¡Ahora ya sabe lo que</span>
