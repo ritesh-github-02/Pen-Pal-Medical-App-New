@@ -130,13 +130,13 @@ export function SlideFooter({
         </button>
       </div>
 
-      <div className="flex items-center justify-center gap-3.5 w-full sm:w-auto sm:flex-1 sm:order-1">
+      <div className="flex items-center justify-center gap-3.5 w-full sm:w-auto sm:order-1">
         {!hideBack && onBack && (
           <button
             type="button"
             onClick={onBack}
             disabled={loading}
-            className="flex-1 sm:flex-none sm:min-w-[116px] min-h-[44px] py-1.5 px-3 sm:px-6 inline-flex items-center justify-center text-center leading-tight rounded-full bg-[#c9dde0] text-[#143833] font-bold text-[14px] sm:text-[16px] border-[1.5px] border-[#2b7a85] hover:brightness-95 cursor-pointer disabled:opacity-50"
+            className="flex-1 sm:flex-none sm:min-w-[120px] min-h-[44px] py-1.5 px-3 sm:px-6 inline-flex items-center justify-center text-center leading-tight rounded-full bg-[#c9dde0] text-[#143833] font-bold text-[14px] sm:text-[16px] border-[1.5px] border-[#2b7a85] hover:brightness-95 cursor-pointer disabled:opacity-50"
           >
             {resolvedBack}
           </button>
@@ -146,7 +146,7 @@ export function SlideFooter({
             type="button"
             onClick={onNext}
             disabled={nextDisabled || loading}
-            className="flex-1 sm:flex-none sm:min-w-[116px] min-h-[44px] py-1.5 px-3 sm:px-6 inline-flex items-center justify-center text-center leading-tight rounded-full bg-[#feff9f] text-[#143833] font-bold text-[14px] sm:text-[16px] border-[1.5px] border-[#2b7a85] hover:brightness-95 cursor-pointer disabled:opacity-50"
+            className="flex-1 sm:flex-none sm:min-w-[120px] min-h-[44px] py-1.5 px-3 sm:px-6 inline-flex items-center justify-center text-center leading-tight rounded-full bg-[#feff9f] text-[#143833] font-bold text-[14px] sm:text-[16px] border-[1.5px] border-[#2b7a85] hover:brightness-95 cursor-pointer disabled:opacity-50"
           >
             {resolvedNext}
           </button>
