@@ -559,6 +559,16 @@ const SLIDE16_CSS = `
     white-space: normal;
     font-family: inherit;
   }
+  @media (max-width: 767px) {
+    .s16-modal17-grid {
+      gap: 0.5rem !important;
+    }
+    .s16-med-btn {
+      padding: 0.55rem 0.4rem !important;
+      gap: 0.35rem !important;
+      font-size: 0.875rem !important;
+    }
+  }
   .s16-checkbox-square {
     width: 18px;
     height: 18px;
