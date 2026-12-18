@@ -624,6 +624,8 @@ const SLIDE16_CSS = `
   }
   .s16-route-btn {
     flex: 1 1 130px;
+    justify-content: center;
+    text-align: center;
   }
 
   ${mobileLayoutCSS(".s16-root.is-mobile")}
