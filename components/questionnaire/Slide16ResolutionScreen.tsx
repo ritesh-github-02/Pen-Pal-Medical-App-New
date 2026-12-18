@@ -327,6 +327,9 @@ const SLIDE16_CSS = `
     color: #143833;
   }
   .s16-meds-badge-text {
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
     white-space: normal;
     word-break: break-word;
     line-height: 1.3;
@@ -954,9 +957,11 @@ export function Slide16ResolutionScreen({
           {isResolutionSelected("with_medication", selected) && (activeMeds.length > 0 || activeRoute) && (
             <div className="s16-meds-badge">
               <span className="s16-meds-badge-text">
-                <strong>{isSpanish ? "Medicamento: " : "Meds: "}</strong>
-                {medsSummary || (isSpanish ? "Seleccionado" : "Selected")}
-                {activeRouteDisplay && <span> ({activeRouteDisplay})</span>}
+                <strong style={{ flexShrink: 0 }}>{isSpanish ? "Medicamento:" : "Meds:"}</strong>
+                <span>
+                  {medsSummary || (isSpanish ? "Seleccionado" : "Selected")}
+                  {activeRouteDisplay && <span> ({activeRouteDisplay})</span>}
+                </span>
               </span>
               <button
                 type="button"
