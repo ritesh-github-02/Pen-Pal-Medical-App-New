@@ -669,7 +669,7 @@ export function Slide21WhatNowScreen({
                   textAnchor="middle"
                   dominantBaseline="central"
                   fill="#2b2b2b"
-                  fontSize={isTwoLine ? "12" : bottleLabelText.length > 10 ? "14" : "16"}
+                  fontSize={isTwoLine ? "14" : bottleLabelText.length > 10 ? "14" : "16"}
                   fontWeight="700"
                   fontFamily="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
                 >
