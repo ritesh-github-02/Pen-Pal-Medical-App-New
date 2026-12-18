@@ -656,6 +656,8 @@ export function Slide14MedicalCareScreen({
       el.removeEventListener("pause", onPause);
       el.removeEventListener("ended", onEnded);
       el.pause();
+      try { el.currentTime = 0; } catch {}
+      setAudioPlaying(false);
     };
   }, [effectiveAudioSrc, stepId]);
 

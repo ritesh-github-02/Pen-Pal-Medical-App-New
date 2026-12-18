@@ -579,6 +579,8 @@ export function Slide2MedicineNamingScreen({
       el.removeEventListener("pause", onPause);
       el.removeEventListener("ended", onEnded);
       el.pause();
+      try { el.currentTime = 0; } catch {}
+      setAudioPlaying(false);
       if (typeof window !== "undefined" && "speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }

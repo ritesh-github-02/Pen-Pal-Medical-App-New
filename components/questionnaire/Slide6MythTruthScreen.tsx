@@ -615,6 +615,7 @@ export function Slide6MythTruthScreen({
   const audioCtxRef = useRef<AudioContext | null>(null);
   const sourceNodeRef = useRef<AudioBufferSourceNode | null>(null);
   const stitchedBufferRef = useRef<AudioBuffer | null>(null);
+  const buildRequestIdRef = useRef(0);
   const pauseOffsetRef = useRef(0);
   const startedAtRef = useRef(0);
 
@@ -630,6 +631,7 @@ export function Slide6MythTruthScreen({
   };
 
   useEffect(() => {
+    buildRequestIdRef.current += 1;
     stitchedBufferRef.current = null;
     pauseOffsetRef.current = 0;
     stopWebAudio();
@@ -651,6 +653,8 @@ export function Slide6MythTruthScreen({
       el.removeEventListener("pause", onPause);
       el.removeEventListener("ended", onEnded);
       el.pause();
+      try { el.currentTime = 0; } catch {}
+      setAudioPlaying(false);
       stopWebAudio();
     };
   }, [effectiveAudioSrc, stepId]);
@@ -665,16 +669,36 @@ export function Slide6MythTruthScreen({
     if (willPlay) {
       try {
         const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-        if (!audioCtxRef.current) {
+        if (!audioCtxRef.current || audioCtxRef.current.state === "closed") {
           audioCtxRef.current = new AudioCtx();
         }
-        const ctx = audioCtxRef.current;
-        if (ctx.state === "suspended") {
-          await ctx.resume();
+        let ctx = audioCtxRef.current;
+        if (ctx.state !== "running") {
+          try {
+            await ctx.resume();
+          } catch {
+            audioCtxRef.current = new AudioCtx();
+            ctx = audioCtxRef.current;
+            if (ctx.state !== "running") await ctx.resume();
+          }
         }
         if (!stitchedBufferRef.current) {
-          const clips = getSlide6Clips(medicationName, isEs);
-          stitchedBufferRef.current = await buildStitchedBuffer(ctx, clips);
+          const reqId = ++buildRequestIdRef.current;
+          let resolvedMed = medicationName;
+          if (!resolvedMed || !String(resolvedMed).trim()) {
+            try {
+              const cached = localStorage.getItem("penpal_progress");
+              if (cached) {
+                const parsed = JSON.parse(cached);
+                resolvedMed = parsed?.medicationName || parsed?.screen2_naming || "";
+              }
+            } catch {}
+          }
+          const clips = getSlide6Clips(resolvedMed, isEs);
+          const buffer = await buildStitchedBuffer(ctx, clips);
+          if (reqId !== buildRequestIdRef.current) return;
+          stitchedBufferRef.current = buffer;
+          if (ctx.state !== "running") await ctx.resume();
         }
         stopWebAudio();
         const source = ctx.createBufferSource();

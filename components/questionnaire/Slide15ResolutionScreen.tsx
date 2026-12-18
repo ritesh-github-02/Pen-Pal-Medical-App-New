@@ -1079,6 +1079,8 @@ export function Slide15ResolutionScreen({
       audioEl.removeEventListener("pause", handlePause);
       audioEl.removeEventListener("ended", handleEnded);
       audioEl.pause();
+      try { audioEl.currentTime = 0; } catch {}
+      setAudioPlaying(false);
       if (typeof window !== "undefined" && "speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }

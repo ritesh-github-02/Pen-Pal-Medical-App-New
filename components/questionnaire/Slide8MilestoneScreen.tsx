@@ -522,6 +522,8 @@ export function Slide8MilestoneScreen({
       el.removeEventListener("pause", onPause);
       el.removeEventListener("ended", onEnded);
       el.pause();
+      try { el.currentTime = 0; } catch {}
+      setAudioPlaying(false);
     };
   }, [effectiveAudioSrc, stepId]);
 
