@@ -618,7 +618,7 @@ export function Slide21WhatNowScreen({
         {/* 3. Doctor Consultation Illustration */}
         <figure className="s21-figure" aria-hidden="true">
           <img
-            src="/images/Slide21figurenew.png"
+            src="/images/s21imagenew.png"
             alt={
               isSpanish
                 ? "Madre e hija consultando con la pediatra sobre las pruebas de alergia"
@@ -634,12 +634,12 @@ export function Slide21WhatNowScreen({
             aria-hidden="true"
           >
             <rect
-              x="824"
-              y="368"
+              x="835"
+              y="365"
               width="93"
               height="44"
               rx="4"
-              fill="#fcebe4"
+              fill="#fdf9f9"
             />
             {(() => {
               const words = bottleLabelText.trim().split(/\s+/);
@@ -649,8 +649,8 @@ export function Slide21WhatNowScreen({
               const line2 = isTwoLine ? words.slice(mid).join(" ") : "";
               return (
                 <text
-                  x="867"
-                  y="390"
+                  x="880"
+                  y="385"
                   textAnchor="middle"
                   dominantBaseline="central"
                   fill="#2b2b2b"

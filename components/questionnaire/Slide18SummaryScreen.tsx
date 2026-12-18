@@ -1058,7 +1058,7 @@ export function Slide18SummaryScreen({
                 : "2. Share pictures of your child’s reaction with the doctor."}
             </p>
 
-            <p className="s18-step-line s18-step-line--hanging">
+            <p className="s18-step-line">
               {isSpanish
                 ? `3. Entregue la siguiente tabla al médico de su hijo. Esto indica lo que sucedió cuando su hijo tomó ${effectiveMedName}.`
                 : `3. Give the table below to your child’s doctor. This says what happened when your child took ${effectiveMedName}.`}

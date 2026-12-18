@@ -316,6 +316,7 @@ const SLIDE16_CSS = `
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
     width: 100%;
     background-color: rgba(255, 255, 255, 0.92);
     border: 1px solid rgba(20, 58, 52, 0.25);
@@ -326,9 +327,10 @@ const SLIDE16_CSS = `
     color: #143833;
   }
   .s16-meds-badge-text {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.3;
+    min-width: 0;
   }
   .s16-change-btn {
     background: none;
@@ -585,7 +587,7 @@ const SLIDE16_CSS = `
   }
   .s16-modal17-footer {
     display: flex;
-    justify-content: flex-end;
+    justify-content: flex-start;
     align-items: center;
     flex-wrap: wrap;
     gap: 0.75rem;
@@ -596,10 +598,14 @@ const SLIDE16_CSS = `
     background-color: #f9fa9a;
     border: 1.6px solid #2b7a85;
     border-radius: 9999px;
-    padding: 0.65rem 1.6rem;
+    padding: 0.65rem 1.6rem 0.65rem 0.9rem;
     font-size: 1rem;
     font-weight: 700;
     color: #142724;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
     cursor: pointer;
     transition: background-color 0.15s ease;
   }
