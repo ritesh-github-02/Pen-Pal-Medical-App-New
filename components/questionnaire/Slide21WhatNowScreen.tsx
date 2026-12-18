@@ -664,7 +664,7 @@ export function Slide21WhatNowScreen({
               const line2 = isTwoLine ? words.slice(mid).join(" ") : "";
               return (
                 <text
-                  x="874"
+                  x="874.5"
                   y="395"
                   textAnchor="middle"
                   dominantBaseline="central"
@@ -675,8 +675,8 @@ export function Slide21WhatNowScreen({
                 >
                   {isTwoLine ? (
                     <>
-                      <tspan x="867" dy="-0.55em">{line1}</tspan>
-                      <tspan x="867" dy="1.15em">{line2}</tspan>
+                      <tspan x="874.5" dy="-0.55em">{line1}</tspan>
+                      <tspan x="874.5" dy="1.15em">{line2}</tspan>
                     </>
                   ) : (
                     bottleLabelText
