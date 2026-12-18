@@ -19,7 +19,7 @@ export function CaptionsPanel({
     <div
       role="region"
       aria-label={isSpanish ? "Subtítulos de narración" : "Closed captions"}
-      className={`relative z-30 shrink-0 w-[calc(100%-32px)] max-w-[680px] mx-auto mt-5 mb-2 bg-[#143833] text-white border-[1.5px] border-[#bddfd8] rounded-xl px-3.5 py-2 shadow-[0_4px_12px_rgba(0,0,0,0.18)] flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 transition-all duration-300 ease-in-out ${className}`}
+      className={`relative z-30 shrink-0 w-[calc(100%-32px)] max-w-[680px] mx-auto mt-2 mb-2 bg-[#143833] text-white border-[1.5px] border-[#bddfd8] rounded-xl px-3.5 py-2 shadow-[0_4px_12px_rgba(0,0,0,0.18)] flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 transition-all duration-300 ease-in-out ${className}`}
     >
       <div className="flex items-center justify-between w-full sm:w-auto sm:contents">
         <span

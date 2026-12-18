@@ -1013,4 +1013,5 @@ body::-webkit-scrollbar,
   min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
+  justify-content: flex-start;
 }
