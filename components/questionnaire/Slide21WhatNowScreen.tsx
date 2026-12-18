@@ -249,7 +249,8 @@ const SLIDE21_CSS = `
     left: 192px;
     top: 256px;
     width: 376px;
-    height: 176px;
+    height: auto;
+    line-height: 0;
     margin: 0;
     z-index: 5;
     user-select: none;
@@ -267,6 +268,20 @@ const SLIDE21_CSS = `
     height: 100%;
     pointer-events: none;
     user-select: none;
+  }
+  /* Mobile bottle label style */
+  @media (max-width: 767px) {
+    .s21-bottle-svg {
+      top: 0;
+      left: 0;
+    }
+  }
+  /* Desktop & Tablet bottle label style */
+  @media (min-width: 768px) {
+    .s21-bottle-svg {
+      top: 0;
+      left: 0;
+    }
   }
 
   /* ---- Captions Drawer ---- */
@@ -618,7 +633,7 @@ export function Slide21WhatNowScreen({
         {/* 3. Doctor Consultation Illustration */}
         <figure className="s21-figure" aria-hidden="true">
           <img
-            src="/images/s21imagenew.png"
+            src="/images/s21.png"
             alt={
               isSpanish
                 ? "Madre e hija consultando con la pediatra sobre las pruebas de alergia"
@@ -634,12 +649,12 @@ export function Slide21WhatNowScreen({
             aria-hidden="true"
           >
             <rect
-              x="835"
-              y="365"
+              x="828"
+              y="371"
               width="93"
               height="44"
               rx="4"
-              fill="#fdf9f9"
+              fill="#fcebe3"
             />
             {(() => {
               const words = bottleLabelText.trim().split(/\s+/);
@@ -649,12 +664,12 @@ export function Slide21WhatNowScreen({
               const line2 = isTwoLine ? words.slice(mid).join(" ") : "";
               return (
                 <text
-                  x="880"
-                  y="385"
+                  x="874"
+                  y="395"
                   textAnchor="middle"
                   dominantBaseline="central"
                   fill="#2b2b2b"
-                  fontSize={isTwoLine ? "12" : bottleLabelText.length > 10 ? "13" : "16"}
+                  fontSize={isTwoLine ? "12" : bottleLabelText.length > 10 ? "14" : "16"}
                   fontWeight="700"
                   fontFamily="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
                 >
