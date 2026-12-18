@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useEffect, useState } from "react";
+import { CaptionsPanel } from "./CaptionsPanel";
 import { Loader2 } from "lucide-react";
 import { generateAssessmentPDF } from "@/lib/generate-pdf";
 import { formatAssessmentData } from "@/lib/format-assessment";
@@ -165,7 +166,8 @@ const SLIDE18_CSS = `
     align-items: flex-start;
     justify-content: center;
     width: 100%;
-    height: 100%;
+    min-height: 100%;
+    height: auto;
     min-height: 0;
     background-color: transparent;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -1095,15 +1097,12 @@ export function Slide18SummaryScreen({
           </div>
 
         {captionsOpen && (
-            <div
-              className="s18-captions-panel no-print"
-              role="region"
-              aria-label={isSpanish ? "Subtítulos de audio" : "Audio captions"}
-            >
-            <span className="s18-captions-tag" aria-hidden="true">CC</span>
-            <p className="s18-captions-text">{effectiveTranscript}</p>
-          </div>
-          )}
+          <CaptionsPanel
+            text={effectiveTranscript}
+            onClose={() => setCaptionsOpen(false)}
+            isSpanish={isSpanish}
+          />
+        )}
 
           {/* 4. Bottom Bar: Print + Save as Picture + Finish + CC / Play */}
           <div className="s18-bottom-bar no-print">

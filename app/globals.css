@@ -996,3 +996,21 @@ body::-webkit-scrollbar,
   flex: 1 1 0% !important;
   min-height: 0 !important;
 }
+
+/* Ensure slide roots inside .tablet-slide-content use a flex-col layout
+   so the main stage shrinks and scrolls cleanly when CaptionsPanel is open. */
+.tablet-slide-content > div {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.tablet-slide-content > div > div:first-child {
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}

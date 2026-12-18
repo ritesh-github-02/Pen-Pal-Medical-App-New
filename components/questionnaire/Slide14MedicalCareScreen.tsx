@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { SlideFooter } from "./SlideFooter";
+import { CaptionsPanel } from "./CaptionsPanel";
 
 // ============================================================================
 // Constants (matches reference tablet aspect 827x577 = 1.433)
@@ -146,7 +147,8 @@ const SLIDE14_CSS = `
     align-items: flex-start;
     justify-content: center;
     width: 100%;
-    height: 100%;
+    min-height: 100%;
+    height: auto;
     min-height: 0;
     background-color: transparent;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -794,12 +796,7 @@ export function Slide14MedicalCareScreen({
 
         </div>
 
-        {showCaptions && (
-          <div className="s14-captions-panel" role="region" aria-label={isEs ? "Subtítulos" : "Closed captions"}>
-            <span className="s14-captions-tag" aria-hidden="true">CC</span>
-            <p className="s14-captions-text">{effectiveTranscript}</p>
-          </div>
-        )}
+        
 
         <footer className="s14-bottom-bar" style={{ display: "none" }} role="toolbar" aria-label="Slide navigation and media controls">
           <nav className="s14-nav-center" aria-label="Slide pagination">
@@ -857,6 +854,13 @@ export function Slide14MedicalCareScreen({
           </div>
         </footer>
       </div>
+      {showCaptions && (
+        <CaptionsPanel
+          text={effectiveTranscript}
+          onClose={() => setShowCaptions(false)}
+          isSpanish={isSpanish}
+        />
+      )}
       <SlideFooter
         isSpanish={isEs}
         showCaptions={showCaptions}

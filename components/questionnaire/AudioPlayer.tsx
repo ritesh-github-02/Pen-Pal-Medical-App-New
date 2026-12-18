@@ -339,16 +339,35 @@ export default function AudioPlayer({
           role="region"
           aria-label={locale === 'es' ? 'Transcripción de audio' : 'Audio transcript'}
           style={popoverStyle}
-          className="audio-transcript-popover absolute z-50 bg-[#143833] border-[1.5px] border-[#bddfd8] text-white px-3.5 py-2.5 rounded-xl shadow-lg animate-in fade-in duration-150 overflow-y-auto box-border pointer-events-auto"
+          className="audio-transcript-popover absolute z-50 bg-[#143833] border-[1.5px] border-[#bddfd8] text-white px-3.5 py-2 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.18)] animate-in fade-in duration-150 overflow-y-auto box-border pointer-events-auto"
         >
-          <div className="flex items-start gap-2.5">
-            <span
-              className="bg-[#feff9f] text-[#143833] text-[10px] font-extrabold px-1.5 py-0.5 rounded shrink-0 mt-0.5"
-              aria-hidden="true"
-            >
-              CC
-            </span>
-            <p className="text-[13px] text-white leading-snug font-medium select-text whitespace-pre-line break-words flex-1">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+            <div className="flex items-center justify-between w-full sm:w-auto sm:contents">
+              <span
+                className="bg-[#fdee8e] text-[#1a2624] text-[11px] font-extrabold uppercase px-1.5 py-0.5 rounded shrink-0 tracking-wider sm:order-1"
+                aria-hidden="true"
+              >
+                CC
+              </span>
+
+              <button
+                type="button"
+                onClick={() => setShowTranscript(false)}
+                aria-label={locale === 'es' ? 'Cerrar subtítulos' : 'Close captions'}
+                title={locale === 'es' ? 'Cerrar' : 'Close'}
+                className="!w-7 !h-7 !min-w-0 !min-h-0 !p-0 !rounded-full !bg-[#fdee8e] !text-[#143833] inline-flex items-center justify-center shrink-0 hover:brightness-95 cursor-pointer !border-0 sm:order-3"
+              >
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path
+                    d="M3 3L11 11M11 3L3 11"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </button>
+            </div>
+            <p className="text-[13.5px] text-white leading-[1.4] m-0 font-medium select-text whitespace-pre-line break-words flex-1 sm:order-2">
               {transcriptText ||
                 (locale === 'es'
                   ? 'Transcripción de la grabación de audio.'

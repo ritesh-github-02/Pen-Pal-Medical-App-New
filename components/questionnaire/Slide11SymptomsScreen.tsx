@@ -4,6 +4,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { NurseAnna } from "./NurseAnna";
 import { SlideFooter } from "./SlideFooter";
+import { CaptionsPanel } from "./CaptionsPanel";
 import { resolveMedicineToken } from "@/lib/token-engine";
 import { buildStitchedBuffer, getSlide11Clips } from "@/lib/stitched-audio";
 
@@ -42,7 +43,7 @@ const SLIDE11_CSS = `
 .s11-root {
   position: relative;
   width: ${STAGE_W}px;
-  min-height: ${STAGE_H}px;
+ 
   height: auto;
   flex: none;
   margin: auto 0;
@@ -1249,16 +1250,7 @@ export function Slide11SymptomsScreen({
 
 
         {/* Closed Captions Panel */}
-        {showCaptions && (
-          <div
-            className="s11-captions-panel"
-            role="region"
-            aria-label={isSpanish ? "Subtítulos de narración" : "Closed captions"}
-          >
-            <span className="s11-captions-tag" aria-hidden="true">CC</span>
-            <p className="s11-captions-text">{effectiveTranscript}</p>
-          </div>
-        )}
+        
 
         {/* Bottom Navigation & Audio Controls */}
         <footer
@@ -1414,6 +1406,13 @@ export function Slide11SymptomsScreen({
           </div>
         </footer>
       </div>
+      {showCaptions && (
+        <CaptionsPanel
+          text={effectiveTranscript}
+          onClose={() => setShowCaptions(false)}
+          isSpanish={isSpanish}
+        />
+      )}
       <SlideFooter
         isSpanish={isSpanish}
         showCaptions={showCaptions}

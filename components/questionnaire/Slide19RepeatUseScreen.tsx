@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { SlideFooter } from "./SlideFooter";
+import { CaptionsPanel } from "./CaptionsPanel";
 
 // ============================================================================
 // Constants (matches reference tablet aspect 827x577 = 1.433)
@@ -183,7 +184,8 @@ const SLIDE19_CSS = `
     align-items: flex-start;
     justify-content: center;
     width: 100%;
-    height: 100%;
+    min-height: 100%;
+    height: auto;
     min-height: 0;
     background-color: transparent;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -842,16 +844,7 @@ export function Slide19RepeatUseScreen({
         {/* Captions Drawer */}
         </div>
 
-        {captionsOpen && (
-          <div
-            className="s19-captions-panel"
-            role="region"
-            aria-label={isSpanish ? "Subtítulos de audio" : "Audio captions"}
-          >
-            <span className="s19-captions-tag" aria-hidden="true">CC</span>
-            <p className="s19-captions-text">{effectiveTranscript}</p>
-          </div>
-        )}
+        
 
         {/* 4. Unified Bottom Bar */}
         <div className="s19-bottom-bar" style={{ display: "none" }}>
@@ -950,6 +943,13 @@ export function Slide19RepeatUseScreen({
           </div>
         </div>
       </div>
+      {captionsOpen && (
+        <CaptionsPanel
+          text={effectiveTranscript}
+          onClose={() => setCaptionsOpen(false)}
+          isSpanish={isSpanish}
+        />
+      )}
       <SlideFooter
         isSpanish={isSpanish}
         showCaptions={captionsOpen}

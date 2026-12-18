@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { SlideFooter } from "./SlideFooter";
+import { CaptionsPanel } from "./CaptionsPanel";
 import { resolveMedicineToken } from "@/lib/token-engine";
 import { buildStitchedBuffer, getSlide8Clips } from "@/lib/stitched-audio";
 
@@ -208,7 +209,8 @@ const SLIDE9_CSS = `
     align-items: flex-start;
     justify-content: center;
     width: 100%;
-    height: 100%;
+    min-height: 100%;
+    height: auto;
     min-height: 0;
     background-color: transparent;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -713,18 +715,6 @@ export function Slide9WhyItMattersScreen({
           </div>
         </div>
 
-        {/* Closed Captions Panel */}
-        {showCaptions && (
-          <div
-            className="s9-captions-panel"
-            role="region"
-            aria-label={isEs ? "Subtítulos de narración" : "Closed captions"}
-          >
-            <span className="s9-captions-tag" aria-hidden="true">CC</span>
-            <p className="s9-captions-text">{effectiveTranscript}</p>
-          </div>
-        )}
-
         {/* 4. Bottom Navigation & Audio Controls */}
         <footer
           className="s9-bottom-bar"
@@ -879,6 +869,13 @@ export function Slide9WhyItMattersScreen({
           </div>
         </footer>
       </div>
+      {showCaptions && (
+        <CaptionsPanel
+          text={effectiveTranscript}
+          onClose={() => setShowCaptions(false)}
+          isSpanish={isEs}
+        />
+      )}
       <SlideFooter
         isSpanish={isEs}
         showCaptions={showCaptions}

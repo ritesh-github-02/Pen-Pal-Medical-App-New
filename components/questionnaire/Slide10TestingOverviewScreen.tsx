@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { SlideFooter } from "./SlideFooter";
+import { CaptionsPanel } from "./CaptionsPanel";
 import { resolveMedicineToken } from "@/lib/token-engine";
 import { buildStitchedBuffer, getSlide9Clips } from "@/lib/stitched-audio";
 
@@ -205,7 +206,8 @@ const SLIDE10_CSS = `
     align-items: flex-start;
     justify-content: center;
     width: 100%;
-    height: 100%;
+    min-height: 100%;
+    height: auto;
     min-height: 0;
     background-color: transparent;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -549,8 +551,7 @@ export function Slide10TestingOverviewScreen({
   const subtitleText = resolve(COPY.subtitle[activeLocale]);
   const bullets = COPY.bullets.map((bullet) => resolve(bullet[activeLocale]));
 
-  const effectiveTranscript =
-    transcriptText || `${bannerText} ${introText} ${subtitleText}. ${bullets.join(" ")}`;
+  const effectiveTranscript = `${bannerText} ${introText} ${subtitleText}. ${bullets.join(" ")}`;
 
   const effectiveAudioSrc =
     audioSrc ||
@@ -723,16 +724,7 @@ export function Slide10TestingOverviewScreen({
         </div>
 
         {/* Closed Captions Panel */}
-        {showCaptions && (
-          <div
-            className="s10-captions-panel"
-            role="region"
-            aria-label={isEs ? "Subtítulos de narración" : "Closed captions"}
-          >
-            <span className="s10-captions-tag" aria-hidden="true">CC</span>
-            <p className="s10-captions-text">{effectiveTranscript}</p>
-          </div>
-        )}
+        
 
         {/* 4. Bottom Navigation & Audio Controls */}
         <footer
@@ -888,6 +880,13 @@ export function Slide10TestingOverviewScreen({
           </div>
         </footer>
       </div>
+      {showCaptions && (
+        <CaptionsPanel
+          text={effectiveTranscript}
+          onClose={() => setShowCaptions(false)}
+          isSpanish={isSpanish}
+        />
+      )}
       <SlideFooter
         isSpanish={isEs}
         showCaptions={showCaptions}

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
+import { CaptionsPanel } from "./CaptionsPanel";
 import { resolveMedicineToken } from "@/lib/token-engine";
 import { SlideNavigationButtons } from "./SlideNavigationButtons";
 
@@ -28,7 +29,8 @@ const SLIDE17_CSS = `
   --s17-audio-bottom: 14px;
   position: relative;
   width: 100%;
-  height: 100%;
+  min-height: 100%;
+    height: auto;
   flex: 1 1 0%;
   min-height: 0;
   display: flex;
@@ -568,15 +570,12 @@ export function Slide17WhatNowScreen({
       </main>
 
       {showCaptions && (
-        <div
-          className="s17-captions-panel"
-          role="region"
-          aria-label={isEs ? "Subtitulos de narracion" : "Closed captions"}
-        >
-          <span className="s17-captions-tag" aria-hidden="true">CC</span>
-          <p className="s17-captions-text">{plainText}</p>
-        </div>
-      )}
+          <CaptionsPanel
+            text={plainText}
+            onClose={() => setShowCaptions(false)}
+            isSpanish={isSpanish}
+          />
+        )}
 
       <div
         className="s17-audio-row"

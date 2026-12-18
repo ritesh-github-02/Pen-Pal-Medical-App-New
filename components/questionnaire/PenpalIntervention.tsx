@@ -709,10 +709,10 @@ export default function PenpalIntervention() {
           >
             {/* Slide Inner Screen with Clean Unified Background */}
             <div 
-              className="tablet-screen-inner relative w-full h-full flex-1 min-h-0 rounded-2xl md:rounded-[2rem] overflow-y-auto md:overflow-hidden border-0 shadow-none flex flex-col justify-center items-center bg-[#f4f8ec] print:bg-transparent print:rounded-none print:shadow-none print:overflow-visible print:h-auto print:min-h-0 print:w-full print:block print:p-0 print:m-0"
+              className="tablet-screen-inner relative w-full h-full flex-1 min-h-0 rounded-2xl md:rounded-[2rem] overflow-y-auto border-0 shadow-none flex flex-col justify-start items-center bg-[#f4f8ec] print:bg-transparent print:rounded-none print:shadow-none print:overflow-visible print:h-auto print:min-h-0 print:w-full print:block print:p-0 print:m-0"
             >
               {/* Slide Content */}
-              <div className="tablet-slide-content relative w-full h-full flex-1 min-h-0 flex flex-col justify-center items-center overflow-y-auto md:overflow-hidden print:overflow-visible print:h-auto print:min-h-0 print:w-full print:block print:p-0 print:m-0">
+              <div className="tablet-slide-content relative w-full h-full flex-1 min-h-0 flex flex-col justify-start items-center overflow-y-auto transition-all duration-300 ease-in-out print:overflow-visible print:h-auto print:min-h-0 print:w-full print:block print:p-0 print:m-0">
               {isTerminated ? (
                 <div className="w-full h-full flex-1 min-h-0 flex flex-col items-center justify-center p-6 sm:p-10 text-center bg-[#f4f8ec]">
                   <div className="max-w-xl space-y-4">

@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect, useState } from "react";
 import { SlideFooter } from "./SlideFooter";
+import { CaptionsPanel } from "./CaptionsPanel";
 import { resolveMedicineToken } from "@/lib/token-engine";
 import { buildStitchedBuffer, getSlide19Clips } from "@/lib/stitched-audio";
 
@@ -231,7 +232,8 @@ const SLIDE17B_CSS = `
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    height: 100%;
+    min-height: 100%;
+    height: auto;
     min-height: 0;
     background-color: transparent;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -861,16 +863,7 @@ export function Slide17bLikelihoodScreen({
         {/* Captions Drawer */}
         </div>
 
-        {captionsOpen && (
-          <div
-            className="s17b-captions-panel"
-            role="region"
-            aria-label={isSpanish ? "Subtítulos" : "Closed Captions"}
-          >
-            <span className="s17b-captions-tag" aria-hidden="true">CC</span>
-            <p className="s17b-captions-text">{effectiveTranscript}</p>
-          </div>
-        )}
+        
 
         {/* 4. Unified Bottom Bar */}
         <div className="s17b-bottom-bar" style={{ display: "none" }}>
@@ -1001,6 +994,13 @@ export function Slide17bLikelihoodScreen({
           </div>
         </div>
       </div>
+      {captionsOpen && (
+        <CaptionsPanel
+          text={effectiveTranscript}
+          onClose={() => setCaptionsOpen(false)}
+          isSpanish={isSpanish}
+        />
+      )}
       <SlideFooter
         isSpanish={isSpanish}
         showCaptions={captionsOpen}

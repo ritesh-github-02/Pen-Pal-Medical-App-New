@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect, useState } from "react";
 import { SlideFooter } from "./SlideFooter";
+import { CaptionsPanel } from "./CaptionsPanel";
 import { resolveMedicineToken, MEDICINE_OPTIONS } from "@/lib/token-engine";
 import { buildStitchedBuffer, getSlide17Clips } from "@/lib/stitched-audio";
 
@@ -150,7 +151,8 @@ const SLIDE21_CSS = `
     align-items: flex-start;
     justify-content: center;
     width: 100%;
-    height: 100%;
+    min-height: 100%;
+    height: auto;
     min-height: 0;
     background-color: transparent;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -651,16 +653,7 @@ export function Slide21WhatNowScreen({
         {/* Captions Drawer */}
         </div>
 
-        {captionsOpen && (
-          <div
-            className="s21-captions-panel"
-            role="region"
-            aria-label={isSpanish ? "Subtítulos de audio" : "Audio captions"}
-          >
-            <span className="s21-captions-tag" aria-hidden="true">CC</span>
-            <p className="s21-captions-text">{effectiveTranscript}</p>
-          </div>
-        )}
+        
 
         {/* 4. Unified Bottom Bar */}
         <div className="s21-bottom-bar" style={{ display: "none" }}>
@@ -759,6 +752,13 @@ export function Slide21WhatNowScreen({
           </div>
         </div>
       </div>
+      {captionsOpen && (
+        <CaptionsPanel
+          text={effectiveTranscript}
+          onClose={() => setCaptionsOpen(false)}
+          isSpanish={isSpanish}
+        />
+      )}
       <SlideFooter
         isSpanish={isSpanish}
         showCaptions={captionsOpen}

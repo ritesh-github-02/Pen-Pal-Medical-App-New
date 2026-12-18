@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect, useState } from "react";
 import { SlideFooter } from "./SlideFooter";
+import { CaptionsPanel } from "./CaptionsPanel";
 import { resolveMedicineToken } from "@/lib/token-engine";
 import { buildStitchedBuffer, getSlide12Clips } from "@/lib/stitched-audio";
 
@@ -222,7 +223,8 @@ const SLIDE12_CSS = `
     align-items: flex-start;
     justify-content: center;
     width: 100%;
-    height: 100%;
+    min-height: 100%;
+    height: auto;
     min-height: 0;
     background-color: transparent;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -783,12 +785,7 @@ export function Slide12AgeCohortScreen({
 
         </div>
 
-        {showCaptions && (
-          <div className="s12-captions-panel" role="region" aria-label={isEs ? "Subtítulos" : "Closed captions"}>
-            <span className="s12-captions-tag" aria-hidden="true">CC</span>
-            <p className="s12-captions-text">{effectiveTranscript}</p>
-          </div>
-        )}
+        
 
         <footer className="s12-bottom-bar" style={{ display: "none" }} role="toolbar" aria-label="Slide navigation and media controls">
           <nav className="s12-nav-center" aria-label="Slide pagination">
@@ -846,6 +843,13 @@ export function Slide12AgeCohortScreen({
           </div>
         </footer>
       </div>
+      {showCaptions && (
+        <CaptionsPanel
+          text={effectiveTranscript}
+          onClose={() => setShowCaptions(false)}
+          isSpanish={isSpanish}
+        />
+      )}
       <SlideFooter
         isSpanish={isEs}
         showCaptions={showCaptions}

@@ -117,7 +117,8 @@ const SLIDE15_CSS = `
 .s15-root {
   position: relative;
   width: 100%;
-  height: 100%;
+  min-height: 100%;
+    height: auto;
   flex: 1 1 0%;
   min-height: 0;
   display: flex;
