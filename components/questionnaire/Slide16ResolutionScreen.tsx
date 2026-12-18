@@ -544,16 +544,16 @@ const SLIDE16_CSS = `
     font-size: 1.0625rem;
     font-weight: 700;
     line-height: 1.25;
-    text-align: center;
+    text-align: left;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
     cursor: pointer;
     transition: all 0.15s ease;
     outline: none;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 0.65rem;
-    white-space: pre-line;
+    white-space: normal;
     font-family: inherit;
   }
   .s16-checkbox-square {
@@ -587,7 +587,7 @@ const SLIDE16_CSS = `
   }
   .s16-modal17-footer {
     display: flex;
-    justify-content: flex-start;
+    justify-content: flex-end;
     align-items: center;
     flex-wrap: wrap;
     gap: 0.75rem;
@@ -598,14 +598,14 @@ const SLIDE16_CSS = `
     background-color: #f9fa9a;
     border: 1.6px solid #2b7a85;
     border-radius: 9999px;
-    padding: 0.65rem 1.6rem 0.65rem 0.9rem;
+    padding: 0.65rem 1.6rem;
     font-size: 1rem;
     font-weight: 700;
     color: #142724;
     display: inline-flex;
     align-items: center;
-    justify-content: flex-start;
-    text-align: left;
+    justify-content: center;
+    text-align: center;
     cursor: pointer;
     transition: background-color 0.15s ease;
   }

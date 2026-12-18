@@ -39,7 +39,7 @@ export function SlideFooter({
   const resolvedNext = nextLabel ?? (isSpanish ? "Siguiente" : "Next");
 
   return (
-    <div className="relative w-full max-w-[760px] mx-auto px-6 pt-1 pb-4 flex flex-col sm:flex-row items-center justify-center gap-3 shrink-0">
+    <div className="relative w-full max-w-[760px] mx-auto px-6 pt-1 pb-4 md:pb-6 xl:pb-9 flex flex-col sm:flex-row items-center justify-center gap-3 shrink-0">
       <div className="flex items-center justify-center gap-3 sm:order-2 sm:absolute sm:right-6">
         <button
           type="button"
