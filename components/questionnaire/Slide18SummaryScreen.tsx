@@ -920,7 +920,7 @@ export function Slide18SummaryScreen({
       const element = cardRef.current;
       if (!element) return;
 
-      const dataUrl = await toPng(element, {
+      const rawDataUrl = await toPng(element, {
         quality: 0.98,
         pixelRatio: 2,
         backgroundColor: "#fcfdf3",
@@ -931,6 +931,35 @@ export function Slide18SummaryScreen({
           return true;
         },
       });
+
+      // Place captured card onto an A4 portrait canvas (1240x1754 px @ 150 DPI)
+      const A4_W = 1240;
+      const A4_H = 1754;
+      const PADDING = 64;
+      const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = reject;
+        image.src = rawDataUrl;
+      });
+      const canvas = document.createElement("canvas");
+      canvas.width = A4_W;
+      canvas.height = A4_H;
+      const ctx2d = canvas.getContext("2d");
+      let dataUrl = rawDataUrl;
+      if (ctx2d) {
+        ctx2d.fillStyle = "#fcfdf3";
+        ctx2d.fillRect(0, 0, A4_W, A4_H);
+        const maxW = A4_W - PADDING * 2;
+        const maxH = A4_H - PADDING * 2;
+        const scale = Math.min(maxW / img.width, maxH / img.height);
+        const drawW = img.width * scale;
+        const drawH = img.height * scale;
+        const drawX = (A4_W - drawW) / 2;
+        const drawY = PADDING;
+        ctx2d.drawImage(img, drawX, drawY, drawW, drawH);
+        dataUrl = canvas.toDataURL("image/png");
+      }
 
       const filename = isSpanish
         ? `PEN-PAL-Resumen-Acciones-${effectiveMedName || "Alergia"}.png`
