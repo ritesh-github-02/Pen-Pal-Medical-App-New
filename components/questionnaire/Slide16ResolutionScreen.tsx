@@ -567,6 +567,7 @@ const SLIDE16_CSS = `
       padding: 0.55rem 0.4rem !important;
       gap: 0.35rem !important;
       font-size: 0.875rem !important;
+      line-height: 1.4 !important;
     }
   }
   .s16-checkbox-square {
