@@ -920,50 +920,201 @@ export function Slide18SummaryScreen({
       const element = cardRef.current;
       if (!element) return;
 
-      const rawDataUrl = await toPng(element, {
-        quality: 0.98,
-        pixelRatio: 2,
-        backgroundColor: "#fcfdf3",
-        filter: (node) => {
-          if (node instanceof HTMLElement && node.classList.contains("no-print")) {
-            return false;
-          }
-          return true;
-        },
-      });
-
-      // Place captured card onto an A4 portrait canvas (1240x1754 px @ 150 DPI)
+      // Render directly onto an A4 portrait canvas (1240x1754 px @ 150 DPI)
+      // with larger fonts and balanced spacing, without modifying the slide UI.
       const A4_W = 1240;
       const A4_H = 1754;
-      const PADDING = 64;
-      const img = await new Promise<HTMLImageElement>((resolve, reject) => {
-        const image = new Image();
-        image.onload = () => resolve(image);
-        image.onerror = reject;
-        image.src = rawDataUrl;
-      });
+      const MARGIN = 72;
+      const CONTENT_W = A4_W - MARGIN * 2;
+      const FONT = '"Plus Jakarta Sans", Inter, system-ui, -apple-system, sans-serif';
+
       const canvas = document.createElement("canvas");
       canvas.width = A4_W;
       canvas.height = A4_H;
       const ctx2d = canvas.getContext("2d");
-      let dataUrl = rawDataUrl;
-      if (ctx2d) {
-        ctx2d.fillStyle = "#fcfdf3";
-        ctx2d.fillRect(0, 0, A4_W, A4_H);
-        const maxW = A4_W - PADDING * 2;
-        const maxH = A4_H - PADDING * 2;
-        const scale = Math.min(maxW / img.width, maxH / img.height);
-        const drawW = img.width * scale;
-        const drawH = img.height * scale;
-        const drawX = (A4_W - drawW) / 2;
-        const drawY = PADDING;
-        ctx2d.drawImage(img, drawX, drawY, drawW, drawH);
-        dataUrl = canvas.toDataURL("image/png");
-      }
+      if (!ctx2d) throw new Error("Canvas 2D context unavailable");
+
+      ctx2d.fillStyle = "#fcfdf3";
+      ctx2d.fillRect(0, 0, A4_W, A4_H);
+
+      const wrapLines = (text: string, maxWidth: number, font: string): string[] => {
+        ctx2d.font = font;
+        const words = text.split(/\s+/);
+        const lines: string[] = [];
+        let current = "";
+        for (const word of words) {
+          const test = current ? `${current} ${word}` : word;
+          if (ctx2d.measureText(test).width > maxWidth && current) {
+            lines.push(current);
+            current = word;
+          } else {
+            current = test;
+          }
+        }
+        if (current) lines.push(current);
+        return lines;
+      };
+
+      const drawRoundRect = (x: number, y: number, w: number, h: number, r: number) => {
+        ctx2d.beginPath();
+        ctx2d.moveTo(x + r, y);
+        ctx2d.lineTo(x + w - r, y);
+        ctx2d.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx2d.lineTo(x + w, y + h - r);
+        ctx2d.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx2d.lineTo(x + r, y + h);
+        ctx2d.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx2d.lineTo(x, y + r);
+        ctx2d.quadraticCurveTo(x, y, x + r, y);
+        ctx2d.closePath();
+      };
+
+      let y = 96;
+
+      // 1. Yellow Pill Badge "Action Steps for Parents"
+      const titleText = isSpanish ? "Pasos que deben seguir los padres" : "Action Steps for Parents";
+      const badgeFont = `800 44px ${FONT}`;
+      ctx2d.font = badgeFont;
+      const badgeTextW = ctx2d.measureText(titleText).width;
+      const badgeW = Math.min(CONTENT_W, badgeTextW + 104);
+      const badgeH = 92;
+      drawRoundRect(MARGIN, y, badgeW, badgeH, badgeH / 2);
+      ctx2d.fillStyle = "#f9fa9a";
+      ctx2d.fill();
+      ctx2d.lineWidth = 3;
+      ctx2d.strokeStyle = "#2b7a85";
+      ctx2d.stroke();
+      ctx2d.fillStyle = "#142724";
+      ctx2d.textAlign = "center";
+      ctx2d.textBaseline = "middle";
+      ctx2d.fillText(titleText, MARGIN + badgeW / 2, y + badgeH / 2 + 2);
+      y += badgeH + 60;
+
+      // 2. Numbered Steps 1-3
+      ctx2d.textAlign = "left";
+      ctx2d.textBaseline = "top";
+      const stepFont = `700 28px ${FONT}`;
+      const quoteFont = `400 25px ${FONT}`;
+      const quoteItalicFont = `italic 400 25px ${FONT}`;
+
+      const drawWrappedBlock = (text: string, font: string, color: string, lineH: number, gapAfter: number) => {
+        ctx2d.font = font;
+        ctx2d.fillStyle = color;
+        const lines = wrapLines(text, CONTENT_W, font);
+        for (const line of lines) {
+          ctx2d.fillText(line, MARGIN, y);
+          y += lineH;
+        }
+        y += gapAfter;
+      };
+
+      drawWrappedBlock(
+        isSpanish
+          ? "1. Hable con el médico de su hijo sobre la alergia en su próxima visita."
+          : "1. Talk to your child's doctor about the allergy at their next visit.",
+        stepFont,
+        "#142724",
+        40,
+        14
+      );
+      drawWrappedBlock(
+        isSpanish
+          ? 'Esto es lo que puede decir: “He leído sobre las alergias a la penicilina en los niños. ¿Podríamos conversar sobre verificar si mi hijo realmente tiene una alergia?”'
+          : 'Here’s what you can say: “I read about penicillin allergies in kids. Could we talk about checking to see if my child really has an allergy?”',
+        quoteItalicFont || quoteFont,
+        "#2b3e3a",
+        38,
+        28
+      );
+      drawWrappedBlock(
+        isSpanish
+          ? "2. Comparta imágenes de la reacción de su hijo con el médico."
+          : "2. Share pictures of your child’s reaction with the doctor.",
+        stepFont,
+        "#142724",
+        40,
+        24
+      );
+      drawWrappedBlock(
+        isSpanish
+          ? `3. Entregue la siguiente tabla al médico de su hijo. Esto indica lo que sucedió cuando su hijo tomó ${effectiveMedName}.`
+          : `3. Give the table below to your child’s doctor. This says what happened when your child took ${effectiveMedName}.`,
+        stepFont,
+        "#142724",
+        40,
+        48
+      );
+
+      // 3. Summary Table
+      const col1W = Math.round(CONTENT_W * 0.44);
+      const col2W = CONTENT_W - col1W;
+      const cellPadX = 28;
+      const cellPadY = 26;
+      const tableFont = `600 24px ${FONT}`;
+      const valFont = `400 24px ${FONT}`;
+      const valItalicFont = `italic 400 24px ${FONT}`;
+      const tableLineH = 34;
+
+      tableRows.forEach((row, idx) => {
+        const isEven = idx % 2 === 0;
+        const isUnanswered = row.value === "Not answered" || row.value === "Sin respuesta";
+        const labelLines = wrapLines(row.label, col1W - cellPadX * 2, tableFont);
+        const valueLines = wrapLines(row.value, col2W - cellPadX * 2, isUnanswered ? valItalicFont : valFont);
+        const rowLines = Math.max(labelLines.length, valueLines.length, 1);
+        const rowH = Math.max(112, rowLines * tableLineH + cellPadY * 2);
+
+        // Cell backgrounds
+        ctx2d.fillStyle = isEven ? "#cfe0de" : "#ffffff";
+        ctx2d.fillRect(MARGIN, y, col1W, rowH);
+        ctx2d.fillStyle = isEven ? "#eaf2f1" : "#ffffff";
+        ctx2d.fillRect(MARGIN + col1W, y, col2W, rowH);
+
+        // Borders
+        ctx2d.strokeStyle = "#b7cbc8";
+        ctx2d.lineWidth = 2;
+        ctx2d.strokeRect(MARGIN, y, col1W, rowH);
+        ctx2d.strokeRect(MARGIN + col1W, y, col2W, rowH);
+
+        // Label text (vertically centered)
+        ctx2d.font = tableFont;
+        ctx2d.fillStyle = "#142724";
+        ctx2d.textBaseline = "top";
+        const labelStartY = y + (rowH - labelLines.length * tableLineH) / 2;
+        labelLines.forEach((line, i) => {
+          ctx2d.fillText(line, MARGIN + cellPadX, labelStartY + i * tableLineH);
+        });
+
+        // Value text (vertically centered)
+        ctx2d.font = isUnanswered ? valItalicFont : valFont;
+        ctx2d.fillStyle = isUnanswered ? "#5f716e" : "#142724";
+        const valStartY = y + (rowH - valueLines.length * tableLineH) / 2;
+        valueLines.forEach((line, i) => {
+          ctx2d.fillText(line, MARGIN + col1W + cellPadX, valStartY + i * tableLineH);
+        });
+
+        y += rowH;
+      });
+
+      const dataUrl = canvas.toDataURL("image/png");
 
       const filename = isSpanish
         ? `PEN-PAL-Resumen-Acciones-${effectiveMedName || "Alergia"}.png`
         : `PEN-PAL-Action-Steps-${effectiveMedName || "Allergy"}.png`;
+
+      const isIOS =
+        typeof navigator !== "undefined" &&
+        /iPad|iPhone|iPod/.test(navigator.userAgent);
+      if (isIOS && typeof navigator !== "undefined" && "share" in navigator) {
+        const blob = await (await fetch(dataUrl)).blob();
+        const file = new File([blob], filename, { type: "image/png" });
+        if (navigator.canShare?.({ files: [file] })) {
+          await navigator.share({ files: [file], title: filename });
+          setSaveSuccess(true);
+          setTimeout(() => setSaveSuccess(false), 2500);
+          submitAnswer("screen7_summary", "completed", 0).catch(() => {});
+          return;
+        }
+      }
 
       const link = document.createElement("a");
       link.download = filename;
