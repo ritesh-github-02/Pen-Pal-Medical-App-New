@@ -1,16 +1,19 @@
 "use client";
 
 
+
+
 import React, { useState, useRef, useEffect } from "react";
 import { NurseAnna } from "./NurseAnna";
-import { SlideFooter } from "./SlideFooter";
-import { CaptionsPanel } from "./CaptionsPanel";
 import { resolveMedicineToken } from "@/lib/token-engine";
-import { buildStitchedBuffer, getSlide11Clips } from "@/lib/stitched-audio";
+
+
 
 
 const STAGE_W = 896;
 const STAGE_H = 610;
+
+
 
 
 /* ==========================================================
@@ -18,18 +21,20 @@ const STAGE_H = 610;
    ========================================================== */
 
 
+
+
 const SLIDE11_CSS = `
 .s11-wrapper {
   width: 100%;
   height: 100%;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  overflow-x: hidden;
-  overflow-y: auto;
+  justify-content: center;
+  overflow: hidden;
   background-color: transparent;
 }
+
+
 
 
 .s11-root,
@@ -40,23 +45,25 @@ const SLIDE11_CSS = `
 }
 
 
+
+
 .s11-root {
   position: relative;
   width: ${STAGE_W}px;
- 
-  height: auto;
+  height: ${STAGE_H}px;
   flex: none;
-  margin: auto 0;
   transform-origin: center center;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
   border-radius: 24px;
-  padding: 2.1rem 2.75rem 0 5rem;
-  overflow: visible;
-  gap: 1.25rem;
+  padding: 2.1rem 2.75rem 5rem 5rem;
+  overflow: hidden;
+  gap: 1.55rem;
 }
+
+
 
 
 /* Top Heading */
@@ -89,6 +96,8 @@ const SLIDE11_CSS = `
 }
 
 
+
+
 /* Middle Content: Sage Green Card (Left) + Nurse Anna (Right) */
 .s11-middle {
   flex-shrink: 0;
@@ -101,6 +110,8 @@ const SLIDE11_CSS = `
   padding: 0;
   margin: 0 auto;
 }
+
+
 
 
 /* Sage Green Container Card */
@@ -118,6 +129,8 @@ const SLIDE11_CSS = `
 }
 
 
+
+
 /* Rows of symptom chips (auto-flow cleanly across lines) */
 .s11-chips-group {
   display: flex;
@@ -128,16 +141,18 @@ const SLIDE11_CSS = `
   width: 100%;
 }
 
+
 .s11-chip-row {
   display: contents;
 }
 
 
+
+
 .s11-chip {
   display: inline-flex;
   align-items: center;
-  justify-content: flex-start;
-  text-align: left;
+  justify-content: center;
   gap: 0.4rem;
   padding: 0.4rem 0.66rem;
   background-color: #ffffff;
@@ -155,6 +170,7 @@ const SLIDE11_CSS = `
   flex-shrink: 0;
 }
 
+
 .s11-checkbox-square {
   width: 17px;
   height: 17px;
@@ -162,12 +178,12 @@ const SLIDE11_CSS = `
   border: 1.8px solid #236f7a;
   background-color: #ffffff;
   display: inline-flex;
-  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
+
 
 .s11-chip--checked .s11-checkbox-square {
   background-color: #1c5249;
@@ -175,10 +191,13 @@ const SLIDE11_CSS = `
   color: #ffffff;
 }
 
+
 .s11-chip--unsure {
   border-radius: 9999px !important;
   padding: 0.48rem 1.25rem;
 }
+
+
 
 
 .s11-chip:hover {
@@ -189,14 +208,20 @@ const SLIDE11_CSS = `
 }
 
 
+
+
 .s11-chip:active {
   transform: scale(0.97);
 }
 
 
+
+
 .s11-chip:focus-visible {
   box-shadow: 0 0 0 3px rgba(31, 77, 69, 0.4);
 }
+
+
 
 
 .s11-chip--checked {
@@ -207,10 +232,14 @@ const SLIDE11_CSS = `
 }
 
 
+
+
 .s11-chip--checked:hover {
   background-color: #f7ca12 !important;
   border-color: #143e37 !important;
 }
+
+
 
 
 .s11-chip-edit {
@@ -228,6 +257,8 @@ const SLIDE11_CSS = `
 }
 
 
+
+
 /* Row 5: Other describe underline + Unsure chip */
 .s11-row-bottom {
   display: flex;
@@ -238,6 +269,8 @@ const SLIDE11_CSS = `
 }
 
 
+
+
 .s11-other-wrap {
   display: flex;
   align-items: center;
@@ -246,12 +279,16 @@ const SLIDE11_CSS = `
 }
 
 
+
+
 .s11-other-label {
   font-size: 15px;
   font-weight: 600;
   color: #142724;
   white-space: nowrap;
 }
+
+
 
 
 .s11-other-input {
@@ -269,6 +306,8 @@ const SLIDE11_CSS = `
 }
 
 
+
+
 .s11-other-input:focus {
   border-color: #ffd41d !important;
   outline: 2px solid #ffd41d !important;
@@ -276,15 +315,19 @@ const SLIDE11_CSS = `
   background-color: rgba(16, 44, 40, 0.42) !important;
 }
 
+
 .s11-other-input::selection {
   background-color: #ffffff !important;
   color: #142724 !important;
 }
 
+
 .s11-other-input::-moz-selection {
   background-color: #ffffff !important;
   color: #142724 !important;
 }
+
+
 
 
 /* Right Section: Nurse Anna */
@@ -297,10 +340,14 @@ const SLIDE11_CSS = `
 }
 
 
+
+
 .s11-nurse {
   width: 135px;
   height: auto;
 }
+
+
 
 
 .s11-nurse-img {
@@ -310,6 +357,8 @@ const SLIDE11_CSS = `
   display: block;
   filter: drop-shadow(0 4px 12px rgba(20, 50, 45, 0.12));
 }
+
+
 
 
 .s11-sr-only {
@@ -325,12 +374,14 @@ const SLIDE11_CSS = `
 }
 
 
+
+
 /* ---- Bottom Bar (scaled 1.18× to compensate for 896×620 vs 760×530 stage) ---- */
 .s11-bottom-bar {
-  position: relative;
-  width: 100%;
-  flex: none;
-  margin-top: auto;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
   height: 76px;
   display: flex;
   align-items: center;
@@ -339,6 +390,8 @@ const SLIDE11_CSS = `
   padding: 0 28px;
   pointer-events: none;
 }
+
+
 
 
 .s11-nav-center {
@@ -351,6 +404,8 @@ const SLIDE11_CSS = `
   transform: translateX(-50%);
   pointer-events: auto;
 }
+
+
 
 
 .s11-btn-nav {
@@ -400,6 +455,8 @@ const SLIDE11_CSS = `
 }
 
 
+
+
 /* Audio controls — bottom-right (scaled 1.18×) */
 .s11-audio-controls {
   position: absolute;
@@ -432,12 +489,14 @@ const SLIDE11_CSS = `
 }
 
 
+
+
 /* Closed Captions Panel (scaled 1.18×) */
 .s11-captions-panel {
-  position: relative;
-  width: 100%;
-  max-width: 760px;
-  margin: 0 auto;
+  position: absolute;
+  bottom: 78px;
+  left: 61px;
+  right: 61px;
   background: #143833;
   color: #fff;
   border: 1.8px solid #bddfd8;
@@ -469,6 +528,8 @@ const SLIDE11_CSS = `
 }
 
 
+
+
 /* ==========================================================
    Mobile-First Responsive Layout Override
    ========================================================== */
@@ -486,6 +547,7 @@ const SLIDE11_CSS = `
     background-color: #fcfdf3 !important;
   }
 
+
   .s11-root {
     position: static !important;
     width: 100% !important;
@@ -494,7 +556,6 @@ const SLIDE11_CSS = `
     min-height: 100% !important;
     border-radius: 0 !important;
     transform: none !important;
-    zoom: 1 !important;
     overflow: visible !important;
     padding: 14px 16px calc(16px + env(safe-area-inset-bottom, 0px)) 16px !important;
     justify-content: space-between !important;
@@ -503,6 +564,7 @@ const SLIDE11_CSS = `
     background-color: transparent !important;
   }
 
+
   .s11-top-section {
     width: 100% !important;
     max-width: 360px !important;
@@ -510,12 +572,14 @@ const SLIDE11_CSS = `
     margin: 0 auto !important;
   }
 
+
   #slide-content .s11-heading {
     font-size: 24px !important;
     line-height: 1.3 !important;
     max-width: 100% !important;
     text-align: left !important;
   }
+
 
   .s11-middle {
     flex-direction: column !important;
@@ -526,6 +590,7 @@ const SLIDE11_CSS = `
     align-items: center !important;
   }
 
+
   .s11-card {
     padding: 13px 12px !important;
     gap: 10px !important;
@@ -533,6 +598,7 @@ const SLIDE11_CSS = `
     max-width: 100% !important;
     width: 100% !important;
   }
+
 
   .s11-chips-group {
     display: flex !important;
@@ -543,20 +609,22 @@ const SLIDE11_CSS = `
     align-items: center !important;
   }
 
+
   .s11-chip-row {
     display: contents !important;
   }
 
+
   .s11-chip {
     padding: 7px 11px !important;
-    font-size: 19px !important;
+    font-size: 13.5px !important;
     line-height: 1.25 !important;
     white-space: normal !important;
     flex-shrink: 1 !important;
-    justify-content: flex-start !important;
-    text-align: left !important;
+    text-align: center !important;
     max-width: 100% !important;
   }
+
 
   .s11-row-bottom {
     flex-direction: column !important;
@@ -565,25 +633,30 @@ const SLIDE11_CSS = `
     margin-top: 2px !important;
   }
 
+
   .s11-other-wrap {
     flex-direction: column !important;
     align-items: stretch !important;
     gap: 5px !important;
   }
 
+
   .s11-other-label {
-    font-size: 19px !important;
+    font-size: 13.5px !important;
   }
 
+
   .s11-other-input {
-    font-size: 19px !important;
+    font-size: 14px !important;
     padding: 8px 10px !important;
   }
 
-  .s11-right,
+
   .s11-nurse {
-    display: none !important;
+    width: 80px !important;
+    margin: 0 auto !important;
   }
+
 
   .s11-bottom-bar {
     position: static !important;
@@ -602,6 +675,7 @@ const SLIDE11_CSS = `
     pointer-events: auto !important;
   }
 
+
   .s11-audio-controls {
     position: static !important;
     right: auto !important;
@@ -611,16 +685,19 @@ const SLIDE11_CSS = `
     gap: 10px !important;
   }
 
+
   .s11-audio-btn {
     min-width: 40px !important;
     min-height: 40px !important;
     padding: 4px !important;
   }
 
+
   .s11-audio-btn svg {
     width: 40px !important;
     height: 34px !important;
   }
+
 
   .s11-nav-center {
     position: static !important;
@@ -628,11 +705,11 @@ const SLIDE11_CSS = `
     bottom: auto !important;
     order: 2 !important;
     transform: none !important;
-    zoom: 1 !important;
     width: 100% !important;
     gap: 14px !important;
     justify-content: space-between !important;
   }
+
 
   .s11-btn-nav {
     flex: 1 1 0% !important;
@@ -640,6 +717,7 @@ const SLIDE11_CSS = `
     min-height: 44px !important;
     font-size: 16px !important;
   }
+
 
   .s11-captions-panel {
     position: static !important;
@@ -650,10 +728,12 @@ const SLIDE11_CSS = `
     max-width: 360px !important;
     margin: 0 auto !important;
     padding: 8px 12px !important;
-    font-size: 19px !important;
+    font-size: 13.5px !important;
   }
 }
 `;
+
+
 
 
 export interface Slide11SymptomsScreenProps {
@@ -677,6 +757,8 @@ export interface Slide11SymptomsScreenProps {
 }
 
 
+
+
 interface SymptomItem {
   value: string;
   labelEn: string;
@@ -684,32 +766,42 @@ interface SymptomItem {
 }
 
 
+
+
 const ROW_1: SymptomItem[] = [
   { value: "Rash", labelEn: "Rash (opens pop-up)", labelEs: "Sarpullido (abre ventana)" },
-  { value: "Swelling", labelEn: "Swelling (opens pop-up)", labelEs: "Hinchazón (abre ventana)" },
+  { value: "Swelling", labelEn: "Swelling (opens pop-up)", labelEs: "Inflamación (abre ventana)" },
   { value: "Fainting or dizziness", labelEn: "Fainting or dizziness", labelEs: "Desmayos o mareos" },
   { value: "Itchiness", labelEn: "Itchiness", labelEs: "Picazón" },
 ];
 
 
+
+
 const ROW_2: SymptomItem[] = [
-  { value: "Throat tightness", labelEn: "Throat tightness", labelEs: "Sensación de garganta apretada" },
-  { value: "Shortness of breath", labelEn: "Shortness of breath or hard time breathing", labelEs: "Falta de aire o dificultad para respirar" },
+  { value: "Throat tightness", labelEn: "Throat tightness", labelEs: "Opresión en la garganta" },
+  { value: "Shortness of breath", labelEn: "Shortness of breath or hard time breathing", labelEs: "Dificultad para respirar" },
 ];
 
 
+
+
 const ROW_3: SymptomItem[] = [
-  { value: "Fever", labelEn: "Fever (new fever or worse fever)", labelEs: "Fiebre (aparición de fiebre o empeoramiento de la fiebre)" },
+  { value: "Fever", labelEn: "Fever (new fever or worse fever)", labelEs: "Fiebre (nueva o peor)" },
   { value: "Belly pain", labelEn: "Belly pain", labelEs: "Dolor abdominal" },
   { value: "Diarrhea", labelEn: "Diarrhea", labelEs: "Diarrea" },
 ];
 
 
+
+
 const ROW_4: SymptomItem[] = [
-  { value: "Joint pain", labelEn: "Joint pain", labelEs: "Dolor en articulaciones" },
+  { value: "Joint pain", labelEn: "Joint pain", labelEs: "Dolor articular" },
   { value: "Vomiting", labelEn: "Wanted to throw up or threw up", labelEs: "Ganas de vomitar o vomitó" },
   { value: "Muscle aches", labelEn: "Muscle aches", labelEs: "Dolores musculares" },
 ];
+
+
 
 
 export function Slide11SymptomsScreen({
@@ -737,10 +829,12 @@ export function Slide11SymptomsScreen({
   const wrapperRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
 
+
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [audioPlaying, setAudioPlaying] = useState(false);
   const [showCaptions, setShowCaptions] = useState(false);
   const [liveAnnouncement, setLiveAnnouncement] = useState("");
+
 
   const effectiveAudioSrc =
     audioSrc ||
@@ -748,25 +842,21 @@ export function Slide11SymptomsScreen({
       ? "/audio/exported/screen6_1_symptoms_es.mp3"
       : "/audio/exported/screen6_1_symptoms_en.mp3");
 
-  const rawTitle = isSpanish
-    ? "Seleccione lo que sucedió cuando se le dijo que su hijo era alérgico a [name]."
-    : "Select what happened when your child was said to be allergic to [name].";
-  const titleText = resolveMedicineToken(rawTitle, medicationName, isSpanish);
 
-  const allSymptomOptions = [...ROW_1, ...ROW_2, ...ROW_3, ...ROW_4]
-    .map((o) => (isSpanish ? o.labelEs : o.labelEn))
-    .join(", ");
-  const effectiveTranscript = `${titleText} ${
-    isSpanish
-      ? `Seleccione todas las opciones que correspondan. ${allSymptomOptions}, Otro: Por favor describa, No estoy seguro/No lo sé.`
-      : `Select all that apply. ${allSymptomOptions}, Other: Please describe, Unsure/I don't know.`
-  }`;
+  const effectiveTranscript =
+    transcriptText ||
+    (isSpanish
+      ? "Seleccione lo que sucedió cuando se le dijo que su hijo era alérgico a la penicilina."
+      : "Select what happened when your child was said to be allergic to penicillin.");
+
 
   const swellingTriggerRef = useRef<HTMLElement | null>(null);
   const swellingFirstBtnRef = useRef<HTMLButtonElement | null>(null);
 
+
   const [symptoms, setSymptoms] = useState<string[]>(selectedSymptoms);
   const [otherText, setOtherText] = useState<string>(symptomsOther);
+
 
   const [rashModalOpen, setRashModalOpen] = useState(false);
   const [activeRashDetails, setActiveRashDetails] = useState<string[]>(rashDetails);
@@ -775,12 +865,14 @@ export function Slide11SymptomsScreen({
     return found ? found.replace(/^Other:\s*/, "") : "";
   });
 
+
   const [swellingModalOpen, setSwellingModalOpen] = useState(false);
   const [activeSwellingDetails, setActiveSwellingDetails] = useState<string[]>(swellingDetails);
   const [swellingOtherText, setSwellingOtherText] = useState<string>(() => {
     const found = (swellingDetails || []).find((d) => d.startsWith("Other:"));
     return found ? found.replace(/^Other:\s*/, "") : "";
   });
+
 
   // Escape dismisses captions (WCAG 1.4.13)
   useEffect(() => {
@@ -794,33 +886,8 @@ export function Slide11SymptomsScreen({
     return () => window.removeEventListener("keydown", handleKey);
   }, [showCaptions, isSpanish]);
 
+
   // Sync audio element events & clean up on unmount / step change
-  const audioCtxRef = useRef<AudioContext | null>(null);
-  const sourceNodeRef = useRef<AudioBufferSourceNode | null>(null);
-  const stitchedBufferRef = useRef<AudioBuffer | null>(null);
-  const buildRequestIdRef = useRef(0);
-  const pauseOffsetRef = useRef(0);
-  const startedAtRef = useRef(0);
-
-  const stopWebAudio = () => {
-    try {
-      if (sourceNodeRef.current) {
-        sourceNodeRef.current.onended = null;
-        sourceNodeRef.current.stop();
-        sourceNodeRef.current.disconnect();
-        sourceNodeRef.current = null;
-      }
-    } catch {}
-  };
-
-  useEffect(() => {
-    buildRequestIdRef.current += 1;
-    stitchedBufferRef.current = null;
-    pauseOffsetRef.current = 0;
-    stopWebAudio();
-    setAudioPlaying(false);
-  }, [medicationName, isSpanish]);
-
   useEffect(() => {
     const el = audioRef.current;
     if (!el) return;
@@ -835,13 +902,15 @@ export function Slide11SymptomsScreen({
       el.removeEventListener("pause", onPause);
       el.removeEventListener("ended", onEnded);
       el.pause();
-      try { el.currentTime = 0; } catch {}
-      setAudioPlaying(false);
-      stopWebAudio();
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
     };
   }, [effectiveAudioSrc, stepId]);
 
-  const toggleAudio = async () => {
+
+  const toggleAudio = () => {
+    const el = audioRef.current;
     const willPlay = !audioPlaying;
     setLiveAnnouncement(
       willPlay
@@ -849,64 +918,38 @@ export function Slide11SymptomsScreen({
         : isSpanish ? "Narración de audio pausada" : "Audio narration paused"
     );
     if (willPlay) {
-      try {
-        const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-        if (!audioCtxRef.current || audioCtxRef.current.state === "closed") {
-          audioCtxRef.current = new AudioCtx();
-        }
-        let ctx = audioCtxRef.current;
-        if (ctx.state !== "running") {
-          try {
-            await ctx.resume();
-          } catch {
-            audioCtxRef.current = new AudioCtx();
-            ctx = audioCtxRef.current;
-            if (ctx.state !== "running") await ctx.resume();
+      if (el && el.src && !el.src.endsWith(".undefined")) {
+        el.play().catch(() => {
+          if (typeof window !== "undefined" && "speechSynthesis" in window) {
+            const utt = new SpeechSynthesisUtterance(effectiveTranscript);
+            utt.lang = isSpanish ? "es-US" : "en-US";
+            utt.rate = 0.95;
+            utt.onstart = () => setAudioPlaying(true);
+            utt.onend = () => setAudioPlaying(false);
+            utt.onerror = () => setAudioPlaying(false);
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(utt);
           }
-        }
-        if (!stitchedBufferRef.current) {
-          const reqId = ++buildRequestIdRef.current;
-          let resolvedMed = medicationName;
-          if (!resolvedMed || !String(resolvedMed).trim()) {
-            try {
-              const cached = localStorage.getItem("penpal_progress");
-              if (cached) {
-                const parsed = JSON.parse(cached);
-                resolvedMed = parsed?.medicationName || parsed?.screen2_naming || "";
-              }
-            } catch {}
-          }
-          const clips = getSlide11Clips(resolvedMed, isSpanish);
-          const buffer = await buildStitchedBuffer(ctx, clips);
-          if (reqId !== buildRequestIdRef.current) return;
-          stitchedBufferRef.current = buffer;
-          if (ctx.state !== "running") await ctx.resume();
-        }
-        stopWebAudio();
-        const source = ctx.createBufferSource();
-        source.buffer = stitchedBufferRef.current;
-        source.connect(ctx.destination);
-        const offset = pauseOffsetRef.current;
-        source.onended = () => {
-          sourceNodeRef.current = null;
-          pauseOffsetRef.current = 0;
-          setAudioPlaying(false);
-        };
-        startedAtRef.current = ctx.currentTime - offset;
-        source.start(0, offset);
-        sourceNodeRef.current = source;
-        setAudioPlaying(true);
-      } catch {
-        setAudioPlaying(false);
+        });
+      } else if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        const utt = new SpeechSynthesisUtterance(effectiveTranscript);
+        utt.lang = isSpanish ? "es-US" : "en-US";
+        utt.rate = 0.95;
+        utt.onstart = () => setAudioPlaying(true);
+        utt.onend = () => setAudioPlaying(false);
+        utt.onerror = () => setAudioPlaying(false);
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utt);
       }
     } else {
-      if (audioCtxRef.current && sourceNodeRef.current) {
-        pauseOffsetRef.current = Math.max(0, audioCtxRef.current.currentTime - startedAtRef.current);
+      el?.pause();
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
       }
-      stopWebAudio();
       setAudioPlaying(false);
     }
   };
+
 
   const toggleCaptions = () => {
     const next = !showCaptions;
@@ -919,10 +962,14 @@ export function Slide11SymptomsScreen({
   };
 
 
+
+
   // Scaling Logic
   useEffect(() => {
     const el = wrapperRef.current;
     if (!el) return;
+
+
 
 
     const update = () => {
@@ -938,6 +985,8 @@ export function Slide11SymptomsScreen({
     };
 
 
+
+
     update();
     const ro = new ResizeObserver(update);
     ro.observe(el);
@@ -949,6 +998,8 @@ export function Slide11SymptomsScreen({
   }, []);
 
 
+
+
   useEffect(() => {
     const timer = setTimeout(() => {
       headingRef.current?.focus();
@@ -957,11 +1008,15 @@ export function Slide11SymptomsScreen({
   }, []);
 
 
+
+
   useEffect(() => {
     if (!rashModalOpen) return;
     const timer = setTimeout(() => {
       rashFirstBtnRef.current?.focus();
     }, 50);
+
+
 
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -978,11 +1033,15 @@ export function Slide11SymptomsScreen({
   }, [rashModalOpen]);
 
 
+
+
   useEffect(() => {
     if (!swellingModalOpen) return;
     const timer = setTimeout(() => {
       swellingFirstBtnRef.current?.focus();
     }, 50);
+
+
 
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -997,6 +1056,8 @@ export function Slide11SymptomsScreen({
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [swellingModalOpen]);
+
+
 
 
   const toggleSymptom = (val: string, e?: React.MouseEvent<HTMLElement>) => {
@@ -1020,10 +1081,14 @@ export function Slide11SymptomsScreen({
     onSelectSymptoms(updated);
 
 
+
+
     if (val === "Rash" && !symptoms.includes("Rash")) {
       if (e) modalTriggerRef.current = e.currentTarget;
       setTimeout(() => setRashModalOpen(true), 150);
     }
+
+
 
 
     if (val === "Swelling" && !symptoms.includes("Swelling")) {
@@ -1033,9 +1098,13 @@ export function Slide11SymptomsScreen({
   };
 
 
+
+
   const handleOtherChange = (text: string) => {
     setOtherText(text);
     if (onSymptomsOtherChange) onSymptomsOtherChange(text);
+
+
 
 
     if (text.trim()) {
@@ -1055,12 +1124,16 @@ export function Slide11SymptomsScreen({
   };
 
 
+
+
   const updateModalOtherDetails = (currentDetails: string[], text: string) => {
     const withoutOther = currentDetails.filter(
       (d) => !d.startsWith("Other:") && d !== "Unsure"
     );
     return text.trim() ? [...withoutOther, `Other: ${text.trim()}`] : withoutOther;
   };
+
+
 
 
   const toggleRashDetail = (val: string) => {
@@ -1081,12 +1154,16 @@ export function Slide11SymptomsScreen({
   };
 
 
+
+
   const handleRashOtherChange = (text: string) => {
     setRashOtherText(text);
     const next = updateModalOtherDetails(activeRashDetails, text);
     setActiveRashDetails(next);
     if (onRashDetailsChange) onRashDetailsChange(next);
   };
+
+
 
 
   const toggleSwellingDetail = (val: string) => {
@@ -1107,6 +1184,8 @@ export function Slide11SymptomsScreen({
   };
 
 
+
+
   const handleSwellingOtherChange = (text: string) => {
     setSwellingOtherText(text);
     const next = updateModalOtherDetails(activeSwellingDetails, text);
@@ -1115,7 +1194,19 @@ export function Slide11SymptomsScreen({
   };
 
 
+
+
+  const rawTitle = isSpanish
+    ? "Seleccione lo que sucedió cuando se le dijo que su hijo era alérgico a [name]."
+    : "Select what happened when your child was said to be allergic to [name].";
+
+
+
+
+  const titleText = resolveMedicineToken(rawTitle, medicationName, isSpanish);
   const isNextEnabled = symptoms.length > 0 || otherText.trim().length > 0;
+
+
 
 
   const renderSquareCheckbox = (checked: boolean) => (
@@ -1146,9 +1237,12 @@ export function Slide11SymptomsScreen({
     </span>
   );
 
+
   const renderChip = (item: SymptomItem) => {
     const isChecked = symptoms.includes(item.value);
     const label = isSpanish ? item.labelEs : item.labelEn;
+
+
 
 
     return (
@@ -1191,14 +1285,18 @@ export function Slide11SymptomsScreen({
   };
 
 
+
+
   return (
     <div className="s11-wrapper" ref={wrapperRef}>
       <style dangerouslySetInnerHTML={{ __html: SLIDE11_CSS }} />
+
 
       {/* Screen Reader Live Region */}
       <div className="s11-sr-only" role="status" aria-live="polite" aria-atomic="true">
         {liveAnnouncement}
       </div>
+
 
       {/* Hidden HTML5 Audio */}
       <audio
@@ -1209,7 +1307,10 @@ export function Slide11SymptomsScreen({
         aria-hidden="true"
       />
 
-      <div id="slide-content" className="s11-root" style={{ zoom: scale }}>
+
+      <div id="slide-content" className="s11-root" style={{ transform: `scale(${scale})` }}>
+
+
 
 
         <div className="s11-top-section">
@@ -1217,9 +1318,11 @@ export function Slide11SymptomsScreen({
             {titleText}
           </h1>
           <p className="s11-instruction">
-            {isSpanish ? "Seleccione todas las opciones que correspondan" : "Select all that apply"}
+            {isSpanish ? "Seleccione todo lo que corresponda" : "Select all that apply"}
           </p>
         </div>
+
+
 
 
         <div className="s11-middle">
@@ -1232,10 +1335,12 @@ export function Slide11SymptomsScreen({
             </div>
 
 
+
+
             <div className="s11-row-bottom">
               <div className="s11-other-wrap">
                 <label htmlFor="symptoms-other-input" className="s11-other-label">
-                  {isSpanish ? "Otro: Por favor describa" : "Other: Please describe"}
+                  {isSpanish ? "Otro: Describa" : "Other: Please describe"}
                 </label>
                 <input
                   id="symptoms-other-input"
@@ -1245,6 +1350,8 @@ export function Slide11SymptomsScreen({
                   className="s11-other-input"
                 />
               </div>
+
+
 
 
               <button
@@ -1260,6 +1367,8 @@ export function Slide11SymptomsScreen({
           </div>
 
 
+
+
           <div className="s11-right">
             <div className="s11-nurse">
               <NurseAnna
@@ -1273,13 +1382,24 @@ export function Slide11SymptomsScreen({
         </div>
 
 
+
+
         {/* Closed Captions Panel */}
-        
+        {showCaptions && (
+          <div
+            className="s11-captions-panel"
+            role="region"
+            aria-label={isSpanish ? "Subtítulos de narración" : "Closed captions"}
+          >
+            <span className="s11-captions-tag" aria-hidden="true">CC</span>
+            <p className="s11-captions-text">{effectiveTranscript}</p>
+          </div>
+        )}
+
 
         {/* Bottom Navigation & Audio Controls */}
         <footer
           className="s11-bottom-bar"
-          style={{ display: "none" }}
           role="toolbar"
           aria-label={isSpanish ? "Controles de navegación y audio" : "Slide navigation and media controls"}
         >
@@ -1303,6 +1423,7 @@ export function Slide11SymptomsScreen({
               {loading ? "..." : isSpanish ? "Siguiente" : "Next"}
             </button>
           </nav>
+
 
           <div className="s11-audio-controls">
             <button
@@ -1353,6 +1474,7 @@ export function Slide11SymptomsScreen({
                 </text>
               </svg>
             </button>
+
 
             <button
               type="button"
@@ -1430,36 +1552,26 @@ export function Slide11SymptomsScreen({
           </div>
         </footer>
       </div>
-      {showCaptions && (
-        <CaptionsPanel
-          text={effectiveTranscript}
-          onClose={() => setShowCaptions(false)}
-          isSpanish={isSpanish}
-        />
-      )}
-      <SlideFooter
-        isSpanish={isSpanish}
-        showCaptions={showCaptions}
-        audioPlaying={audioPlaying}
-        onToggleCaptions={toggleCaptions}
-        onToggleAudio={toggleAudio}
-        onBack={onBack}
-        onNext={onNext}
-        loading={loading}
-      />
 
 
-      {/* MODALS: Only closeable via X button, Done button, or Escape key */}
+
+
+      {/* MODALS moved outside the scaled canvas so they cover the whole screen perfectly */}
       {rashModalOpen && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="rash-modal-heading"
           aria-describedby="rash-modal-desc"
-          className="fixed inset-0 z-50 flex items-center justify-center pt-16 pb-4 px-4 sm:p-4 bg-black/45 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-[2px]"
+          onClick={() => {
+            setRashModalOpen(false);
+            modalTriggerRef.current?.focus();
+          }}
         >
           <div
-            className="relative bg-[#fffef2] rounded-[22px] sm:rounded-[28px] p-7 sm:p-10 md:p-12 max-w-[760px] max-h-[calc(100dvh-5.5rem)] sm:max-h-[90dvh] overflow-y-auto w-full shadow-2xl border-[2px] border-[#142724] flex flex-col gap-5 sm:gap-6 animate-in fade-in zoom-in-95 duration-200"
+            className="relative bg-[#fffef2] rounded-[22px] sm:rounded-[28px] p-7 sm:p-10 md:p-12 max-w-[760px] max-h-[90dvh] overflow-y-auto w-full shadow-2xl border-[2px] border-[#142724] flex flex-col gap-5 sm:gap-6 animate-in fade-in zoom-in-95 duration-200"
+            onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
@@ -1473,6 +1585,7 @@ export function Slide11SymptomsScreen({
               ✕
             </button>
 
+
             <div className="pr-8">
               <h2
                 id="rash-modal-heading"
@@ -1484,29 +1597,27 @@ export function Slide11SymptomsScreen({
                 id="rash-modal-desc"
                 className="mt-1 text-sm sm:text-base font-medium text-[#142724]/80"
               >
-                {isSpanish ? "Seleccione todas las opciones que correspondan" : "Select all that apply"}
+                {isSpanish ? "Seleccione todo lo que corresponda" : "Select all that apply"}
               </p>
             </div>
+
 
              <div className="flex flex-wrap gap-5">
                 {["Hives", "Blisters", "Red, fine or bumpy rash"].map(opt => {
                   const checked = activeRashDetails.includes(opt);
                   return (
                     <button
-                      type="button"
                       key={opt}
                       ref={opt === "Hives" ? rashFirstBtnRef : null}
-                      role="checkbox"
-                      aria-checked={checked}
                       onClick={() => toggleRashDetail(opt)}
-                      className={`inline-flex items-center gap-2.5 px-6 py-3.5 rounded-md border-[2px] font-bold text-[17px] transition-all cursor-pointer ${
+                      className={`inline-flex items-center gap-2.5 px-6 py-3.5 rounded-md border-[2px] font-bold text-[17px] transition-all ${
                         checked
                           ? "bg-[#ffd41d] border-[#1c5249] shadow-inner"
                           : "bg-white border-[#236f7a] hover:bg-[#f3f8f6] shadow-sm hover:translate-y-[-1px]"
                       }`}
                     >
                       {renderSquareCheckbox(checked)}
-                      <span>{isSpanish ? (opt === "Hives" ? "Ronchas" : opt === "Blisters" ? "Ampollas" : "Erupción cutánea roja, leve o con pequeñas protuberancias.") : opt}</span>
+                      <span>{isSpanish ? (opt === "Hives" ? "Ronchas" : opt === "Blisters" ? "Ampollas" : "Sarpullido rojo") : opt}</span>
                     </button>
                   );
                 })}
@@ -1516,30 +1627,24 @@ export function Slide11SymptomsScreen({
                   const checked = activeRashDetails.includes(opt);
                   return (
                     <button
-                      type="button"
                       key={opt}
-                      role="checkbox"
-                      aria-checked={checked}
                       onClick={() => toggleRashDetail(opt)}
-                      className={`inline-flex items-center gap-2.5 px-6 py-3.5 rounded-md border-[2px] font-bold text-[17px] transition-all cursor-pointer ${
+                      className={`inline-flex items-center gap-2.5 px-6 py-3.5 rounded-md border-[2px] font-bold text-[17px] transition-all ${
                         checked
                           ? "bg-[#ffd41d] border-[#1c5249] shadow-inner"
                           : "bg-white border-[#236f7a] hover:bg-[#f3f8f6] shadow-sm hover:translate-y-[-1px]"
                       }`}
                     >
                       {renderSquareCheckbox(checked)}
-                      <span>{isSpanish ? (opt === "Flushing" ? "Enrojecimiento de la piel" : "Granitos llenos de pus") : opt}</span>
+                      <span>{isSpanish ? (opt === "Flushing" ? "Enrojecimiento" : "Granos con pus") : opt}</span>
                     </button>
                   );
                 })}
              </div>
              <div className="flex flex-wrap gap-5 mt-2">
                <button
-                 type="button"
-                 role="checkbox"
-                 aria-checked={activeRashDetails.includes("Unsure")}
                  onClick={() => toggleRashDetail("Unsure")}
-                 className={`inline-flex items-center gap-2.5 px-7 py-3.5 rounded-md border-[2px] font-bold text-[17px] transition-all cursor-pointer ${
+                 className={`inline-flex items-center gap-2.5 px-7 py-3.5 rounded-md border-[2px] font-bold text-[17px] transition-all ${
                    activeRashDetails.includes("Unsure")
                      ? "bg-[#ffd41d] border-[#1c5249] shadow-inner"
                      : "bg-white border-[#236f7a] hover:bg-[#f3f8f6] shadow-sm hover:translate-y-[-1px]"
@@ -1550,9 +1655,10 @@ export function Slide11SymptomsScreen({
                </button>
              </div>
 
+
              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3.5 mt-2">
                <label className="text-sm sm:text-[15.5px] font-bold text-[#142724] whitespace-nowrap">
-                 {isSpanish ? "Otro: Por favor describa" : "Other: Please describe"}
+                 {isSpanish ? "Otro: Describa" : "Other: Please describe"}
                </label>
                <input
                  type="text"
@@ -1561,6 +1667,7 @@ export function Slide11SymptomsScreen({
                  className="w-full sm:flex-1 bg-transparent border-b-2 border-[#142724] outline-none text-base font-medium px-2 py-1.5 focus:border-[#0b1f1c]"
                />
              </div>
+
 
              <div className="flex justify-end pt-1">
                <button
@@ -1579,16 +1686,23 @@ export function Slide11SymptomsScreen({
       )}
 
 
+
+
       {swellingModalOpen && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="swelling-modal-heading"
           aria-describedby="swelling-modal-desc"
-          className="fixed inset-0 z-50 flex items-center justify-center pt-16 pb-4 px-4 sm:p-4 bg-black/50 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]"
+          onClick={() => {
+            setSwellingModalOpen(false);
+            swellingTriggerRef.current?.focus();
+          }}
         >
           <div
-            className="relative bg-[#fffef2] rounded-[22px] sm:rounded-[28px] p-7 sm:p-10 md:p-12 max-w-[760px] max-h-[calc(100dvh-5.5rem)] sm:max-h-[90dvh] overflow-y-auto w-full shadow-2xl border-[2px] border-[#142724] flex flex-col gap-5 sm:gap-6 animate-in fade-in zoom-in-95 duration-200"
+            className="relative bg-[#fffef2] rounded-[22px] sm:rounded-[28px] p-7 sm:p-10 md:p-12 max-w-[760px] max-h-[90dvh] overflow-y-auto w-full shadow-2xl border-[2px] border-[#142724] flex flex-col gap-5 sm:gap-6 animate-in fade-in zoom-in-95 duration-200"
+            onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
@@ -1602,40 +1716,39 @@ export function Slide11SymptomsScreen({
               ✕
             </button>
 
+
             <div className="pr-8">
               <h2
                 id="swelling-modal-heading"
                 className="text-xl sm:text-2xl font-bold text-[#142724] leading-snug"
               >
-                {isSpanish ? "Seleccione el tipo de hinchazón" : "Select the type of swelling"}
+                {isSpanish ? "Seleccione el tipo de inflamación" : "Select the type of swelling"}
               </h2>
               <p
                 id="swelling-modal-desc"
                 className="mt-1 text-sm sm:text-base font-medium text-[#142724]/80"
               >
-                {isSpanish ? "Seleccione todas las opciones que correspondan" : "Select all that apply"}
+                {isSpanish ? "Seleccione todo lo que corresponda" : "Select all that apply"}
               </p>
             </div>
+
 
              <div className="flex flex-wrap gap-5">
                 {["Face swelling", "Throat swelling"].map(opt => {
                   const checked = activeSwellingDetails.includes(opt);
                   return (
                     <button
-                      type="button"
                       key={opt}
                       ref={opt === "Face swelling" ? swellingFirstBtnRef : null}
-                      role="checkbox"
-                      aria-checked={checked}
                       onClick={() => toggleSwellingDetail(opt)}
-                      className={`flex-1 min-w-[140px] inline-flex items-center justify-center gap-2.5 px-4 py-3 sm:px-5 sm:py-3.5 rounded-md border-[2px] font-bold text-sm sm:text-[15.5px] transition-all cursor-pointer ${
+                      className={`flex-1 min-w-[140px] inline-flex items-center justify-center gap-2.5 px-4 py-3 sm:px-5 sm:py-3.5 rounded-md border-[2px] font-bold text-sm sm:text-[15.5px] transition-all ${
                         checked
                           ? "bg-[#ffd41d] border-[#1c5249] shadow-inner"
                           : "bg-white border-[#236f7a] hover:bg-[#f3f8f6] shadow-sm hover:translate-y-[-1px]"
                       }`}
                     >
                       {renderSquareCheckbox(checked)}
-                      <span>{isSpanish ? (opt === "Face swelling" ? "Hinchazón de la cara" : "Hinchazón de la garganta") : opt}</span>
+                      <span>{isSpanish ? (opt === "Face swelling" ? "Inflamación de la cara" : "Inflamación de la garganta") : opt}</span>
                     </button>
                   );
                 })}
@@ -1645,30 +1758,24 @@ export function Slide11SymptomsScreen({
                   const checked = activeSwellingDetails.includes(opt);
                   return (
                     <button
-                      type="button"
                       key={opt}
-                      role="checkbox"
-                      aria-checked={checked}
                       onClick={() => toggleSwellingDetail(opt)}
-                      className={`flex-1 min-w-[140px] inline-flex items-center justify-center gap-2.5 px-4 py-3 sm:px-5 sm:py-3.5 rounded-md border-[2px] font-bold text-sm sm:text-[15.5px] transition-all cursor-pointer ${
+                      className={`flex-1 min-w-[140px] inline-flex items-center justify-center gap-2.5 px-4 py-3 sm:px-5 sm:py-3.5 rounded-md border-[2px] font-bold text-sm sm:text-[15.5px] transition-all ${
                         checked
                           ? "bg-[#ffd41d] border-[#1c5249] shadow-inner"
                           : "bg-white border-[#236f7a] hover:bg-[#f3f8f6] shadow-sm hover:translate-y-[-1px]"
                       }`}
                     >
                       {renderSquareCheckbox(checked)}
-                      <span>{isSpanish ? (opt === "Lip swelling" ? "Hinchazón de los labios" : "Hinchazón de la lengua") : opt}</span>
+                      <span>{isSpanish ? (opt === "Lip swelling" ? "Inflamación de los labios" : "Inflamación de la lengua") : opt}</span>
                     </button>
                   );
                 })}
              </div>
              <div className="flex flex-wrap gap-5">
                <button
-                 type="button"
-                 role="checkbox"
-                 aria-checked={activeSwellingDetails.includes("Unsure")}
                  onClick={() => toggleSwellingDetail("Unsure")}
-                 className={`inline-flex items-center gap-2.5 px-5 py-3 sm:px-6 sm:py-3.5 rounded-md border-[2px] font-bold text-sm sm:text-[15.5px] transition-all cursor-pointer ${
+                 className={`inline-flex items-center gap-2.5 px-5 py-3 sm:px-6 sm:py-3.5 rounded-md border-[2px] font-bold text-sm sm:text-[15.5px] transition-all ${
                    activeSwellingDetails.includes("Unsure")
                      ? "bg-[#ffd41d] border-[#1c5249] shadow-inner"
                      : "bg-white border-[#236f7a] hover:bg-[#f3f8f6] shadow-sm hover:translate-y-[-1px]"
@@ -1677,10 +1784,10 @@ export function Slide11SymptomsScreen({
                   {renderSquareCheckbox(activeSwellingDetails.includes("Unsure"))}
                   <span>{isSpanish ? "No estoy seguro/No lo sé" : "Unsure/I don't know"}</span>
                </button>
-             </div>           
+             </div>          
              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3.5 mt-2">
                <label className="text-sm sm:text-[15.5px] font-bold text-[#142724] whitespace-nowrap">
-                 {isSpanish ? "Otro: Por favor describa" : "Other: Please describe"}
+                 {isSpanish ? "Otro: Describa" : "Other: Please describe"}
                </label>
                <input
                  type="text"
@@ -1689,6 +1796,7 @@ export function Slide11SymptomsScreen({
                  className="w-full sm:flex-1 bg-transparent border-b-2 border-[#142724] outline-none text-base font-medium px-2 py-1.5 focus:border-[#0b1f1c]"
                />
              </div>
+
 
              <div className="flex justify-end pt-1">
                <button
@@ -1710,4 +1818,23 @@ export function Slide11SymptomsScreen({
 }
 
 
+
+
 export default Slide11SymptomsScreen;
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+

@@ -1,10 +1,9 @@
 "use client";
 
+
 import { useCallback, useEffect, useRef, useState } from "react";
-import { SlideFooter } from "./SlideFooter";
-import { CaptionsPanel } from "./CaptionsPanel";
 import { resolveMedicineToken } from "@/lib/token-engine";
-import { buildStitchedBuffer, getSlide6Clips } from "@/lib/stitched-audio";
+
 
 export interface Slide6MythTruthScreenProps {
   isSpanish?: boolean;
@@ -21,9 +20,11 @@ export interface Slide6MythTruthScreenProps {
   transcriptText?: string;
 }
 
+
 /** Fixed design stage, scaled to fit the tablet frame (matches reference tablet aspect 827x577 = 1.433). */
 const STAGE_W = 760;
 const STAGE_H = 530;
+
 
 interface MythTruthItem {
   id: number;
@@ -33,53 +34,57 @@ interface MythTruthItem {
   truthEs: string;
 }
 
+
 const MYTHS: MythTruthItem[] = [
   {
     id: 1,
     mythEn:
       "Myth 1 - If a child gets a rash when taking [name], it means they are allergic to [name].",
     mythEs:
-      "Mito 1: Si a un niño le sale un sarpullido al tomar [name], significa que es alérgico a [name].",
+      "Mito 1 - Si un niño tiene sarpullido al tomar [name], significa que es alérgico a [name].",
     truthEn:
       "Truth - A rash does not always mean an allergy. Rashes are common in kids, especially when they are sick. The underlying illness may have caused the rash.",
     truthEs:
-      "Verdadero: Una erupción no siempre significa una alergia. Las erupciones son comunes en los niños, especialmente cuando están enfermos. La enfermedad subyacente puede haber causado el sarpullido.",
+      "Verdad - Un sarpullido no siempre significa alergia. Los sarpullidos son comunes en los niños, especialmente cuando están enfermos. La enfermedad subyacente puede haber causado el sarpullido.",
   },
   {
     id: 2,
     mythEn:
       "Myth 2 - If a child gets a belly ache or has diarrhea while taking [name], it means they are allergic to [name].",
     mythEs:
-      "Mito 2: Si un niño tiene dolor de estómago o diarrea mientras toma [name], significa que es alérgico a [name].",
+      "Mito 2 - Si un niño tiene dolor de estómago o diarrea mientras toma [name], significa que es alérgico a [name].",
     truthEn: "Truth - Belly aches and diarrhea are common side effects of antibiotics.",
-    truthEs: "Verdadero: Los dolores de estómago y la diarrea son efectos secundarios comunes de los antibióticos.",
+    truthEs: "Verdad - Los dolores de estómago y la diarrea son efectos secundarios comunes de los antibióticos.",
   },
   {
     id: 3,
     mythEn: "Myth 3 - If a parent is allergic to penicillin, their child will be too.",
-    mythEs: "Mito 3: Si uno de los padres es alérgico a la penicilina, su hijo también lo será.",
+    mythEs: "Mito 3 - Si uno de los padres es alérgico a la penicilina, su hijo también lo será.",
     truthEn: "Truth - A penicillin allergy is not passed down from a parent to child.",
-    truthEs: "Verdadero: La alergia a la penicilina no se hereda de padres a hijos.",
+    truthEs: "Verdad - La alergia a la penicilina no se transmite de padres a hijos.",
   },
   {
     id: 4,
     mythEn: "Myth 4 - If a child has a [name] allergy, they will always have it.",
-    mythEs: "Mito 4: Si un niño es alérgico a [name], lo será para siempre.",
+    mythEs: "Mito 4 - Si un niño tiene alergia a [name], siempre la tendrá.",
     truthEn: "Truth - A child may outgrow their allergy to [name].",
-    truthEs: "Verdadero: La alergia a [name] puede desaparecer a medida que el niño crece.",
+    truthEs: "Verdad - Un niño puede superar su alergia a [name].",
   },
 ];
+
 
 const TITLE_EN =
   "Why are so many kids thought to have a penicillin allergy when they don't? Click each box to reveal the truth!";
 const TITLE_ES =
-  "¿Por qué se cree que tantos niños tienen alergia a la penicilina cuando no la tienen? ¡Haga clic en cada casilla para descubrir la verdad!";
+  "¿Por qué se piensa que tantos niños tienen alergia a la penicilina cuando no es así? ¡Haga clic en cada cuadro para revelar la verdad!";
+
 
 /** The "Myth 1 -" / "Truth -" prefixes are already shown by the status tag. */
 const stripPrefix = (text: string) =>
   text
     .replace(/^(myth|mito)\s*\d+\s*[-–—:]\s*/i, "")
-    .replace(/^(truth|verdadero|verdad)\s*[-–—:]\s*/i, "");
+    .replace(/^(truth|verdad)\s*[-–—:]\s*/i, "");
+
 
 /**
  * Stacked phone layout. Declared once and reused for both the media query and
@@ -101,7 +106,6 @@ const mobileLayout = (scope: string) => `
     min-height: 100% !important;
     border-radius: 0 !important;
     transform: none !important;
-    zoom: 1 !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -114,7 +118,6 @@ const mobileLayout = (scope: string) => `
   }
   ${scope} .s6-content-wrap {
     position: static !important;
-    padding: 0 !important;
     left: auto !important;
     right: auto !important;
     top: auto !important;
@@ -159,7 +162,6 @@ const mobileLayout = (scope: string) => `
   }
   ${scope} .s6-card:hover {
     transform: none !important;
-    zoom: 1 !important;
   }
   ${scope} .s6-card:active {
     transform: translateY(0) !important;
@@ -199,7 +201,6 @@ const mobileLayout = (scope: string) => `
     bottom: auto !important;
     order: 2 !important;
     transform: none !important;
-    zoom: 1 !important;
     width: 100% !important;
     gap: 14px !important;
     justify-content: space-between !important;
@@ -221,6 +222,7 @@ const mobileLayout = (scope: string) => `
   }
 `;
 
+
 const SLIDE6_CSS = `
 .s6-root,
 .s6-root *,
@@ -229,22 +231,22 @@ const SLIDE6_CSS = `
   box-sizing: border-box;
 }
 
+
 .s6-root {
   position: relative;
   display: flex;
   flex: 1 1 0%;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: 100%;
-    height: auto;
+  height: 100%;
   min-height: 0;
   background-color: transparent;
   font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  overflow-x: hidden;
-  overflow-y: auto;
+  overflow: hidden;
   color: #1d2423;
 }
+
 
 .s6-sr-only {
   position: absolute !important;
@@ -258,6 +260,7 @@ const SLIDE6_CSS = `
   border: 0 !important;
 }
 
+
 /* Universal Focus Indicator (WCAG 2.4.7) */
 .s6-root button:focus-visible,
 .s6-root [tabindex="0"]:focus-visible {
@@ -265,31 +268,31 @@ const SLIDE6_CSS = `
   outline-offset: 3px !important;
 }
 
+
 /* ---- Scale-locked desktop stage (matches Slide 5 pixel-for-pixel) ---- */
 .s6-stage {
   position: relative;
   width: ${STAGE_W}px;
-  min-height: ${STAGE_H}px;
-  height: auto;
+  height: ${STAGE_H}px;
   flex: none;
-  margin: auto 0;
-  display: flex;
-  flex-direction: column;
   transform-origin: center center;
   background-color: transparent;
-  overflow: visible;
+  overflow: hidden;
 }
+
 
 /* Content wrapper keeps heading and cards perfectly clear of bottom bar */
 .s6-content-wrap {
-  position: relative;
-  padding: 28px 36px 0 36px;
-  box-sizing: border-box;
-  flex: 1 0 auto;
+  position: absolute;
+  left: 52px;
+  right: 52px;
+  top: 36px;
+  bottom: 74px;
   display: flex;
   flex-direction: column;
   overflow: visible;
 }
+
 
 /* 1. Question heading (AAA contrast: #1d2423 on #fafdf3 ≈ 15.8:1) */
 .s6-heading {
@@ -304,29 +307,32 @@ const SLIDE6_CSS = `
   outline: none;
 }
 
+
 .s6-heading:focus-visible {
   outline: 2px dashed #143833;
   outline-offset: 4px;
   border-radius: 4px;
 }
 
+
 /* 2. Myth / truth cards */
 .s6-cards {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 10px;
   width: 100%;
   min-height: 0;
   overflow: visible;
 }
+
 
 .s6-card {
   display: flex;
   align-items: center;
   gap: 12px;
   width: 100%;
-  min-height: 64px;
-  padding: 18px 26px;
+  min-height: 52px;
+  padding: 12px 20px;
   border: 1.5px solid #fdff9d;
   border-radius: 14px;
   background-color: #fdff9d;
@@ -335,11 +341,12 @@ const SLIDE6_CSS = `
   text-align: left;
   cursor: pointer;
   outline: none;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
   transition: background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
               border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
               transform 0.12s ease;
 }
+
 
 .s6-card:hover {
   background-color: #fdff9d;
@@ -347,14 +354,17 @@ const SLIDE6_CSS = `
   transform: translateY(-1px);
 }
 
+
 .s6-card:active {
   transform: translateY(0);
 }
+
 
 .s6-card:focus-visible {
   outline: 3px solid #143833;
   outline-offset: 2px;
 }
+
 
 /* Revealed truth (AAA contrast: #232323 on #bce3dc ≈ 12.6:1) */
 .s6-card--revealed {
@@ -363,18 +373,22 @@ const SLIDE6_CSS = `
   color:white;
 }
 
+
 .s6-card--revealed:hover {
   background-color: #2a798a;
   border-color: #2a798a;
 }
 
+
 .s6-card-tag {
   display: none;
 }
 
+
 .s6-card-tag--truth {
   background-color: #144e57;
 }
+
 
 .s6-card-text {
   flex: 1 1 auto;
@@ -386,6 +400,7 @@ const SLIDE6_CSS = `
   overflow-wrap: anywhere;
 }
 
+
 .s6-card-icon {
   display: none;
 }
@@ -393,19 +408,24 @@ const SLIDE6_CSS = `
 
 
 
+
+
+
+
   /* ---- 4. Bottom Bar (matches Slides 2, 3, 4, 5, 8 pixel-for-pixel) ---- */
   .s6-bottom-bar {
-    position: relative;
-    width: 100%;
-    flex: none;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
     height: 74px;
-    margin-top: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
     z-index: 20;
     padding: 0 24px;
   }
+
 
   .s6-nav-center {
     display: flex;
@@ -441,6 +461,7 @@ const SLIDE6_CSS = `
   .s6-btn-next { background-color: #f9fa9a; color: #142724; border-color: #3c7c87; }
   .s6-btn-next:hover:not(:disabled) { background-color: #f2f380; }
 
+
   /* Audio controls — bottom-right */
   .s6-audio-controls {
     position: absolute;
@@ -468,15 +489,18 @@ const SLIDE6_CSS = `
   }
   .s6-audio-btn:hover { transform: scale(1.08); opacity: 0.85; }
 
+
   /* Closed Captions Panel */
   .s6-captions-panel {
-    position: relative;
-    margin: 14px 52px 0;
+    position: absolute;
+    bottom: 66px;
+    left: 52px;
+    right: 52px;
     background: #143833;
     color: #fff;
     border: 1.5px solid #bddfd8;
     border-radius: 12px;
-    padding: 10px 14px;
+    padding: 8px 14px;
     display: flex;
     align-items: flex-start;
     gap: 10px;
@@ -496,11 +520,14 @@ const SLIDE6_CSS = `
   }
   .s6-captions-text { font-size: 13.5px; line-height: 1.4; margin: 0; font-weight: 500; color: #fff; }
 
+
 @media (max-width: 767px) {
   ${mobileLayout(".s6-root:not(.is-desktop)")}
 }
 
+
 ${mobileLayout(".s6-root.is-mobile")}
+
 
 @media (prefers-reduced-motion: reduce) {
   .s6-root *,
@@ -513,6 +540,7 @@ ${mobileLayout(".s6-root.is-mobile")}
   }
 }
 `;
+
 
 export function Slide6MythTruthScreen({
   isSpanish = false,
@@ -538,9 +566,11 @@ export function Slide6MythTruthScreen({
   const [showCaptions, setShowCaptions] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
 
+
   const isEs = (locale ?? "").startsWith("es") || isSpanish;
   const activeLocale = isEs ? "es" : "en";
   const medName = medicationName?.trim();
+
 
   // Mobile detection
   useEffect(() => {
@@ -554,13 +584,16 @@ export function Slide6MythTruthScreen({
     return () => window.removeEventListener("resize", check);
   }, [variant]);
 
+
   // Controlled by the parent when `revealedCards` is supplied; self-managed otherwise.
   const revealed = revealedCards ?? ownRevealed;
+
 
   const text = useCallback(
     (value: string) => stripPrefix(resolveMedicineToken(value, medName || (isEs ? "la amoxicilina" : "amoxicillin"), isEs)),
     [medName, isEs]
   );
+
 
   // WCAG 2.4.3 — move reading order to the new heading.
   useEffect(() => {
@@ -568,10 +601,12 @@ export function Slide6MythTruthScreen({
     return () => cancelAnimationFrame(frame);
   }, []);
 
+
   // Scale-locked stage — proportionally fills desktop tablet frame (matches Slide 5)
   useEffect(() => {
     const el = rootRef.current;
     if (!el || typeof ResizeObserver === "undefined") return;
+
 
     const update = () => {
       if (variant === "mobile" || (variant !== "desktop" && window.innerWidth < 768)) {
@@ -585,6 +620,7 @@ export function Slide6MythTruthScreen({
       setScale(Math.min(safeW / STAGE_W, safeH / STAGE_H));
     };
 
+
     update();
     const ro = new ResizeObserver(update);
     ro.observe(el);
@@ -595,16 +631,17 @@ export function Slide6MythTruthScreen({
     };
   }, [variant]);
 
+
   const title = isEs ? TITLE_ES : TITLE_EN;
   const allRevealed = MYTHS.every((item) => revealed.includes(item.id));
 
+
   const plainTranscript =
     transcriptText ||
-    `${title} ${MYTHS.map((item) => {
-      const mLabel = isEs ? `Mito ${item.id} – ` : `Myth ${item.id} – `;
-      const tLabel = isEs ? "Verdadero – " : "Truth – ";
-      return `${mLabel}${text(isEs ? item.mythEs : item.mythEn)} ${tLabel}${text(isEs ? item.truthEs : item.truthEn)}`;
-    }).join(" ")}`;
+    `${title} ${MYTHS.map((item) =>
+      `${text(isEs ? item.mythEs : item.mythEn)} ${text(isEs ? item.truthEs : item.truthEn)}`
+    ).join(" ")}`;
+
 
   const effectiveAudioSrc =
     audioSrc ||
@@ -612,31 +649,6 @@ export function Slide6MythTruthScreen({
       ? "/audio/exported/screen3_5_knowledge_test_es.mp3"
       : "/audio/exported/screen3_5_knowledge_test_en.mp3");
 
-  const audioCtxRef = useRef<AudioContext | null>(null);
-  const sourceNodeRef = useRef<AudioBufferSourceNode | null>(null);
-  const stitchedBufferRef = useRef<AudioBuffer | null>(null);
-  const buildRequestIdRef = useRef(0);
-  const pauseOffsetRef = useRef(0);
-  const startedAtRef = useRef(0);
-
-  const stopWebAudio = () => {
-    try {
-      if (sourceNodeRef.current) {
-        sourceNodeRef.current.onended = null;
-        sourceNodeRef.current.stop();
-        sourceNodeRef.current.disconnect();
-        sourceNodeRef.current = null;
-      }
-    } catch {}
-  };
-
-  useEffect(() => {
-    buildRequestIdRef.current += 1;
-    stitchedBufferRef.current = null;
-    pauseOffsetRef.current = 0;
-    stopWebAudio();
-    setAudioPlaying(false);
-  }, [medicationName, isEs]);
 
   // Sync HTML5 audio events & cleanup
   useEffect(() => {
@@ -653,13 +665,15 @@ export function Slide6MythTruthScreen({
       el.removeEventListener("pause", onPause);
       el.removeEventListener("ended", onEnded);
       el.pause();
-      try { el.currentTime = 0; } catch {}
-      setAudioPlaying(false);
-      stopWebAudio();
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
     };
   }, [effectiveAudioSrc, stepId]);
 
-  const toggleAudio = async () => {
+
+  const toggleAudio = () => {
+    const el = audioRef.current;
     const willPlay = !audioPlaying;
     setAnnouncement(
       willPlay
@@ -667,64 +681,38 @@ export function Slide6MythTruthScreen({
         : isEs ? "Narración de audio pausada" : "Audio narration paused"
     );
     if (willPlay) {
-      try {
-        const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-        if (!audioCtxRef.current || audioCtxRef.current.state === "closed") {
-          audioCtxRef.current = new AudioCtx();
-        }
-        let ctx = audioCtxRef.current;
-        if (ctx.state !== "running") {
-          try {
-            await ctx.resume();
-          } catch {
-            audioCtxRef.current = new AudioCtx();
-            ctx = audioCtxRef.current;
-            if (ctx.state !== "running") await ctx.resume();
+      if (el && el.src && !el.src.endsWith(".undefined")) {
+        el.play().catch(() => {
+          if (typeof window !== "undefined" && "speechSynthesis" in window) {
+            const utt = new SpeechSynthesisUtterance(plainTranscript);
+            utt.lang = isEs ? "es-US" : "en-US";
+            utt.rate = 0.95;
+            utt.onstart = () => setAudioPlaying(true);
+            utt.onend = () => setAudioPlaying(false);
+            utt.onerror = () => setAudioPlaying(false);
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(utt);
           }
-        }
-        if (!stitchedBufferRef.current) {
-          const reqId = ++buildRequestIdRef.current;
-          let resolvedMed = medicationName;
-          if (!resolvedMed || !String(resolvedMed).trim()) {
-            try {
-              const cached = localStorage.getItem("penpal_progress");
-              if (cached) {
-                const parsed = JSON.parse(cached);
-                resolvedMed = parsed?.medicationName || parsed?.screen2_naming || "";
-              }
-            } catch {}
-          }
-          const clips = getSlide6Clips(resolvedMed, isEs);
-          const buffer = await buildStitchedBuffer(ctx, clips);
-          if (reqId !== buildRequestIdRef.current) return;
-          stitchedBufferRef.current = buffer;
-          if (ctx.state !== "running") await ctx.resume();
-        }
-        stopWebAudio();
-        const source = ctx.createBufferSource();
-        source.buffer = stitchedBufferRef.current;
-        source.connect(ctx.destination);
-        const offset = pauseOffsetRef.current;
-        source.onended = () => {
-          sourceNodeRef.current = null;
-          pauseOffsetRef.current = 0;
-          setAudioPlaying(false);
-        };
-        startedAtRef.current = ctx.currentTime - offset;
-        source.start(0, offset);
-        sourceNodeRef.current = source;
-        setAudioPlaying(true);
-      } catch {
-        setAudioPlaying(false);
+        });
+      } else if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        const utt = new SpeechSynthesisUtterance(plainTranscript);
+        utt.lang = isEs ? "es-US" : "en-US";
+        utt.rate = 0.95;
+        utt.onstart = () => setAudioPlaying(true);
+        utt.onend = () => setAudioPlaying(false);
+        utt.onerror = () => setAudioPlaying(false);
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utt);
       }
     } else {
-      if (audioCtxRef.current && sourceNodeRef.current) {
-        pauseOffsetRef.current = Math.max(0, audioCtxRef.current.currentTime - startedAtRef.current);
+      el?.pause();
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
       }
-      stopWebAudio();
       setAudioPlaying(false);
     }
   };
+
 
   const toggleCaptions = () => {
     const next = !showCaptions;
@@ -735,6 +723,7 @@ export function Slide6MythTruthScreen({
         : isEs ? "Subtítulos ocultados" : "Closed captions hidden"
     );
   };
+
 
   const toggleCard = useCallback(
     (item: MythTruthItem) => {
@@ -752,8 +741,10 @@ export function Slide6MythTruthScreen({
     [revealed, onRevealedChange, isEs]
   );
 
+
   const variantClass =
     variant === "mobile" ? " is-mobile" : variant === "desktop" ? " is-desktop" : "";
+
 
   return (
     <div
@@ -767,9 +758,11 @@ export function Slide6MythTruthScreen({
     >
       <style dangerouslySetInnerHTML={{ __html: SLIDE6_CSS }} />
 
+
       <div className="s6-sr-only" role="status" aria-live="polite" aria-atomic="true">
         {announcement}
       </div>
+
 
       {/* Hidden HTML5 Audio */}
       <audio
@@ -780,11 +773,13 @@ export function Slide6MythTruthScreen({
         aria-hidden="true"
       />
 
-      <div className="s6-stage" style={!isMobile ? { zoom: scale } : undefined}>
+
+      <div className="s6-stage" style={!isMobile ? { transform: `scale(${scale})` } : undefined}>
         <div className="s6-content-wrap">
           <h1 id="s6-heading" ref={headingRef} tabIndex={-1} className="s6-heading">
             {title}
           </h1>
+
 
           <div
             className="s6-cards"
@@ -798,12 +793,13 @@ export function Slide6MythTruthScreen({
               const resolvedTruth = resolveMedicineToken(isEs ? item.truthEs : item.truthEn, medName || (isEs ? "la amoxicilina" : "amoxicillin"), isEs);
               // Strip only the leading label prefix so we can render it bold inline
               const mythBody = resolvedMyth.replace(/^(myth|mito)\s*\d+\s*[-–—:]\s*/i, "");
-              const truthBody = resolvedTruth.replace(/^(truth|verdadero|verdad)\s*[-–—:]\s*/i, "");
+              const truthBody = resolvedTruth.replace(/^(truth|verdad)\s*[-–—:]\s*/i, "");
               const statement = isOpen ? truthBody : mythBody;
-              const typeLabel = isEs ? (isOpen ? "Verdadero" : `Mito ${item.id}`) : isOpen ? "Truth" : `Myth ${item.id}`;
+              const typeLabel = isEs ? (isOpen ? "Verdad" : `Mito ${item.id}`) : isOpen ? "Truth" : `Myth ${item.id}`;
               const inlinePrefix = isOpen
-                ? (isEs ? "Verdadero – " : "Truth – ")
+                ? (isEs ? "Verdad – " : "Truth – ")
                 : (isEs ? `Mito ${item.id} – ` : `Myth ${item.id} – `);
+
 
               return (
                 <button
@@ -829,7 +825,9 @@ export function Slide6MythTruthScreen({
                     {typeLabel}
                   </span>
 
+
                   <span className="s6-card-text"><span className="s6-card-prefix">{inlinePrefix}</span>{statement}</span>
+
 
                   <span className="s6-card-icon" aria-hidden="true">
                     {isOpen ? (
@@ -850,13 +848,23 @@ export function Slide6MythTruthScreen({
           </div>
         </div>
 
+
         {/* Closed Captions Panel */}
-        
+        {showCaptions && (
+          <div
+            className="s6-captions-panel"
+            role="region"
+            aria-label={isEs ? "Subtítulos de narración" : "Closed captions"}
+          >
+            <span className="s6-captions-tag" aria-hidden="true">CC</span>
+            <p className="s6-captions-text">{plainTranscript}</p>
+          </div>
+        )}
+
 
         {/* 4. Bottom Navigation & Audio Controls */}
         <footer
           className="s6-bottom-bar"
-          style={{ display: "none" }}
           role="toolbar"
           aria-label={isEs ? "Controles de navegación y audio" : "Slide navigation and media controls"}
         >
@@ -880,6 +888,7 @@ export function Slide6MythTruthScreen({
               {loading ? "..." : isEs ? "Siguiente" : "Next"}
             </button>
           </nav>
+
 
           <div className="s6-audio-controls">
             <button
@@ -930,6 +939,7 @@ export function Slide6MythTruthScreen({
                 </text>
               </svg>
             </button>
+
 
             <button
               type="button"
@@ -1007,27 +1017,17 @@ export function Slide6MythTruthScreen({
           </div>
         </footer>
       </div>
-      {showCaptions && (
-        <CaptionsPanel
-          text={plainTranscript}
-          onClose={() => setShowCaptions(false)}
-          isSpanish={isSpanish}
-        />
-      )}
-      <SlideFooter
-        isSpanish={isEs}
-        showCaptions={showCaptions}
-        audioPlaying={audioPlaying}
-        onToggleCaptions={toggleCaptions}
-        onToggleAudio={toggleAudio}
-        onBack={onBack}
-        onNext={onNext}
-        loading={loading}
-      />
     </div>
   );
 }
 
+
 export default Slide6MythTruthScreen;
+
+
+
+
+
+
 
 

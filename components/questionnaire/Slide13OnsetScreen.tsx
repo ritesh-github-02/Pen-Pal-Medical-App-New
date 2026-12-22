@@ -1,10 +1,9 @@
 "use client";
 
+
 import React, { useRef, useEffect, useState } from "react";
-import { SlideFooter } from "./SlideFooter";
-import { CaptionsPanel } from "./CaptionsPanel";
 import { resolveMedicineToken } from "@/lib/token-engine";
-import { buildStitchedBuffer, getSlide13Clips } from "@/lib/stitched-audio";
+
 
 // ============================================================================
 // Constants (matches reference tablet aspect 827x577 = 1.433)
@@ -12,18 +11,21 @@ import { buildStitchedBuffer, getSlide13Clips } from "@/lib/stitched-audio";
 const STAGE_W = 760;
 const STAGE_H = 530;
 
+
 export interface OnsetOption {
   value: string;
   labelEn: string;
   labelEs: string;
 }
 
+
 export const ONSET_OPTIONS: OnsetOption[] = [
   { value: "less_than_1_hour", labelEn: "<1 hour", labelEs: "<1 hora" },
   { value: "1_to_24_hours", labelEn: "1-24 hours", labelEs: "1-24 horas" },
-  { value: "more_than_24_hours", labelEn: "24+ hours", labelEs: "Más de 24 horas" },
+  { value: "more_than_24_hours", labelEn: "24+ hours", labelEs: "24+ horas" },
   { value: "unsure", labelEn: "Unsure/I don\u2019t know", labelEs: "No estoy seguro" },
 ];
+
 
 function isOptionSelected(optValue: string, currentSelected?: string): boolean {
   if (!currentSelected) return false;
@@ -35,6 +37,7 @@ function isOptionSelected(optValue: string, currentSelected?: string): boolean {
   if (optValue === "unsure" && (s.includes("unsure") || s.includes("know") || s.includes("noestoyseguro"))) return true;
   return false;
 }
+
 
 const mobileLayoutCSS = (scope: string) => `
   ${scope} {
@@ -49,7 +52,6 @@ const mobileLayoutCSS = (scope: string) => `
     min-height: 100% !important;
     border-radius: 0 !important;
     transform: none !important;
-    zoom: 1 !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -60,7 +62,6 @@ const mobileLayoutCSS = (scope: string) => `
     overflow: visible !important;
     background-color: transparent !important;
   }
-  ${scope} .s13-stage-body { display: contents !important; min-height: 0 !important; }
   ${scope} .s13-heading {
     position: static !important;
     width: 100% !important;
@@ -68,7 +69,7 @@ const mobileLayoutCSS = (scope: string) => `
     font-size: 18px !important;
     line-height: 1.35 !important;
     text-align: center !important;
-    margin: 0 auto 14px auto !important;
+    margin: 0 auto !important;
   }
   ${scope} .s13-card {
     position: static !important;
@@ -105,11 +106,11 @@ const mobileLayoutCSS = (scope: string) => `
     max-width: 360px !important;
   }
   ${scope} .s13-audio-controls { position: static !important; order: 1 !important; margin: 0 auto !important; }
-  ${scope} .s13-nav-center { position: static !important; order: 2 !important; transform: none !important;
-    zoom: 1 !important; width: 100% !important; gap: 14px !important; justify-content: space-between !important; }
+  ${scope} .s13-nav-center { position: static !important; order: 2 !important; transform: none !important; width: 100% !important; gap: 14px !important; justify-content: space-between !important; }
   ${scope} .s13-btn-nav { flex: 1 1 0% !important; height: 44px !important; min-height: 44px !important; font-size: 16px !important; }
   ${scope} .s13-captions-panel { position: static !important; width: 100% !important; max-width: 360px !important; bottom: auto !important; }
 `;
+
 
 const SLIDE13_CSS = `
   .s13-sr-only {
@@ -126,43 +127,36 @@ const SLIDE13_CSS = `
   }
   .s13-heading:focus, .s13-heading:focus-visible { outline: none !important; }
 
+
   .s13-root, .s13-root *, .s13-root *::before, .s13-root *::after { box-sizing: border-box; }
+
 
   .s13-root {
     position: relative;
     display: flex;
     flex: 1 1 0%;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
     width: 100%;
-    min-height: 100%;
-    height: auto;
+    height: 100%;
     min-height: 0;
     background-color: transparent;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    overflow-x: hidden;
-    overflow-y: auto;
+    overflow: hidden;
     color: #1d2423;
   }
+
 
   .s13-stage {
     position: relative;
     width: ${STAGE_W}px;
-    min-height: ${STAGE_H}px;
-    height: auto;
+    height: ${STAGE_H}px;
     flex: none;
     transform-origin: center center;
     background-color: transparent;
-    margin: auto 0;
-    display: flex;
-    flex-direction: column;
-    overflow: visible;
+    overflow: hidden;
   }
-  .s13-stage-body {
-    position: relative;
-    min-height: 446px;
-    flex: 1 0 auto;
-  }
+
 
   /* ---- 1. Left-aligned Bold Heading ---- */
   .s13-heading {
@@ -182,6 +176,7 @@ const SLIDE13_CSS = `
     z-index: 5;
   }
 
+
   /* ---- 2. Sage-Teal Card ---- */
   .s13-card {
     position: absolute;
@@ -198,6 +193,7 @@ const SLIDE13_CSS = `
     z-index: 5;
   }
 
+
   .s13-options-row {
     display: flex;
     align-items: center;
@@ -205,6 +201,7 @@ const SLIDE13_CSS = `
     gap: 10px;
     width: 100%;
   }
+
 
   .s13-option-btn {
     min-height: 36px;
@@ -233,12 +230,14 @@ const SLIDE13_CSS = `
   }
   .s13-option-btn:active { transform: scale(0.98); }
 
+
   .s13-option-btn--selected {
     background-color: #ffd41d !important;
     border-color: #1c5249 !important;
     color: #142724 !important;
     font-weight: 600;
   }
+
 
   /* ---- 3. Nurse Anna on Right ---- */
   .s13-nurse {
@@ -262,12 +261,13 @@ const SLIDE13_CSS = `
     user-select: none;
   }
 
+
   /* ---- 4. Bottom Bar ---- */
   .s13-bottom-bar {
-    position: relative;
-    width: 100%;
-    flex: none;
-    margin-top: 10px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
     height: 74px;
     display: flex;
     align-items: center;
@@ -308,6 +308,7 @@ const SLIDE13_CSS = `
   .s13-btn-next { background-color: #f9fa9a; color: #142724; border-color: #3c7c87; }
   .s13-btn-next:hover:not(:disabled) { background-color: #f2f380; }
 
+
   .s13-audio-controls {
     position: absolute;
     right: 52px;
@@ -334,9 +335,12 @@ const SLIDE13_CSS = `
   }
   .s13-audio-btn:hover { transform: scale(1.08); opacity: 0.85; }
 
+
   .s13-captions-panel {
-    position: relative;
-    margin: 14px 52px 0;
+    position: absolute;
+    bottom: 66px;
+    left: 52px;
+    right: 52px;
     background: #143833;
     color: #fff;
     border: 1.5px solid #bddfd8;
@@ -360,10 +364,12 @@ const SLIDE13_CSS = `
   }
   .s13-captions-text { font-size: 13.5px; line-height: 1.4; margin: 0; font-weight: 500; color: #fff; }
 
+
   @media (max-width: 767px) {
     ${mobileLayoutCSS(".s13-root:not(.is-desktop)")}
   }
   ${mobileLayoutCSS(".s13-root.is-mobile")}
+
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -373,6 +379,7 @@ const SLIDE13_CSS = `
     }
   }
 `;
+
 
 export interface Slide13OnsetScreenProps {
   isSpanish?: boolean;
@@ -395,6 +402,7 @@ export interface Slide13OnsetScreenProps {
   };
 }
 
+
 export function Slide13OnsetScreen({
   isSpanish = false,
   medicationName,
@@ -415,20 +423,24 @@ export function Slide13OnsetScreen({
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const buttonRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
+
   const [scale, setScale] = useState<number>(1);
   const [audioPlaying, setAudioPlaying] = useState<boolean>(false);
   const [showCaptions, setShowCaptions] = useState<boolean>(false);
   const [liveAnnouncement, setLiveAnnouncement] = useState<string>("");
+
 
   const isEs = (locale ?? "").startsWith("es") || isSpanish;
   const isMobile = variant === "mobile";
   const isDesktop = variant === "desktop";
   const variantClass = isMobile ? " is-mobile" : isDesktop ? " is-desktop" : "";
 
+
   useEffect(() => {
     const timer = setTimeout(() => headingRef.current?.focus({ preventScroll: true }), 50);
     return () => clearTimeout(timer);
   }, []);
+
 
   useEffect(() => {
     const el = rootRef.current;
@@ -452,6 +464,7 @@ export function Slide13OnsetScreen({
     };
   }, [variant]);
 
+
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === "Escape" && showCaptions) {
@@ -463,44 +476,17 @@ export function Slide13OnsetScreen({
     return () => window.removeEventListener("keydown", handleKey);
   }, [showCaptions]);
 
+
   const rawTitle = isEs
     ? "¿Cuándo comenzaron los síntomas de su hijo después de tomar [name]?"
     : "When did your child's symptoms start after taking [name]?";
   const titleText = resolveMedicineToken(rawTitle, medicationName, isEs);
 
+
   const effectiveAudioSrc =
     audioSrc || (isEs ? "/audio/es/step-6-3.mp3" : "/audio/en/step-6-3.mp3");
-  const effectiveTranscript = `${titleText} ${
-    isEs
-      ? "<1 hora, 1-24 horas, Más de 24 horas, No estoy seguro/No lo sé."
-      : "<1 hour, 1-24 hours, 24+ hours, Unsure/I don't know."
-  }`;
+  const effectiveTranscript = transcriptText || titleText;
 
-  const audioCtxRef = useRef<AudioContext | null>(null);
-  const sourceNodeRef = useRef<AudioBufferSourceNode | null>(null);
-  const stitchedBufferRef = useRef<AudioBuffer | null>(null);
-  const buildRequestIdRef = useRef(0);
-  const pauseOffsetRef = useRef(0);
-  const startedAtRef = useRef(0);
-
-  const stopWebAudio = () => {
-    try {
-      if (sourceNodeRef.current) {
-        sourceNodeRef.current.onended = null;
-        sourceNodeRef.current.stop();
-        sourceNodeRef.current.disconnect();
-        sourceNodeRef.current = null;
-      }
-    } catch {}
-  };
-
-  useEffect(() => {
-    buildRequestIdRef.current += 1;
-    stitchedBufferRef.current = null;
-    pauseOffsetRef.current = 0;
-    stopWebAudio();
-    setAudioPlaying(false);
-  }, [medicationName, isEs]);
 
   useEffect(() => {
     const el = audioRef.current;
@@ -516,80 +502,57 @@ export function Slide13OnsetScreen({
       el.removeEventListener("pause", onPause);
       el.removeEventListener("ended", onEnded);
       el.pause();
-      try { el.currentTime = 0; } catch {}
-      setAudioPlaying(false);
-      stopWebAudio();
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
     };
   }, [effectiveAudioSrc, stepId]);
 
-  const toggleAudio = async () => {
+
+  const toggleAudio = () => {
+    const el = audioRef.current;
     const willPlay = !audioPlaying;
     setLiveAnnouncement(willPlay ? "Audio narration playing" : "Audio narration paused");
     if (willPlay) {
-      try {
-        const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-        if (!audioCtxRef.current || audioCtxRef.current.state === "closed") {
-          audioCtxRef.current = new AudioCtx();
-        }
-        let ctx = audioCtxRef.current;
-        if (ctx.state !== "running") {
-          try {
-            await ctx.resume();
-          } catch {
-            audioCtxRef.current = new AudioCtx();
-            ctx = audioCtxRef.current;
-            if (ctx.state !== "running") await ctx.resume();
+      if (el && el.src && !el.src.endsWith(".undefined")) {
+        el.play().catch(() => {
+          if (typeof window !== "undefined" && "speechSynthesis" in window) {
+            const utt = new SpeechSynthesisUtterance(effectiveTranscript);
+            utt.lang = isEs ? "es-US" : "en-US";
+            utt.rate = 0.95;
+            utt.onstart = () => setAudioPlaying(true);
+            utt.onend = () => setAudioPlaying(false);
+            utt.onerror = () => setAudioPlaying(false);
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(utt);
           }
-        }
-        if (!stitchedBufferRef.current) {
-          const reqId = ++buildRequestIdRef.current;
-          let resolvedMed = medicationName;
-          if (!resolvedMed || !String(resolvedMed).trim()) {
-            try {
-              const cached = localStorage.getItem("penpal_progress");
-              if (cached) {
-                const parsed = JSON.parse(cached);
-                resolvedMed = parsed?.medicationName || parsed?.screen2_naming || "";
-              }
-            } catch {}
-          }
-          const clips = getSlide13Clips(resolvedMed, isEs);
-          const buffer = await buildStitchedBuffer(ctx, clips);
-          if (reqId !== buildRequestIdRef.current) return;
-          stitchedBufferRef.current = buffer;
-          if (ctx.state !== "running") await ctx.resume();
-        }
-        stopWebAudio();
-        const source = ctx.createBufferSource();
-        source.buffer = stitchedBufferRef.current;
-        source.connect(ctx.destination);
-        const offset = pauseOffsetRef.current;
-        source.onended = () => {
-          sourceNodeRef.current = null;
-          pauseOffsetRef.current = 0;
-          setAudioPlaying(false);
-        };
-        startedAtRef.current = ctx.currentTime - offset;
-        source.start(0, offset);
-        sourceNodeRef.current = source;
-        setAudioPlaying(true);
-      } catch {
-        setAudioPlaying(false);
+        });
+      } else if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        const utt = new SpeechSynthesisUtterance(effectiveTranscript);
+        utt.lang = isEs ? "es-US" : "en-US";
+        utt.rate = 0.95;
+        utt.onstart = () => setAudioPlaying(true);
+        utt.onend = () => setAudioPlaying(false);
+        utt.onerror = () => setAudioPlaying(false);
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utt);
       }
     } else {
-      if (audioCtxRef.current && sourceNodeRef.current) {
-        pauseOffsetRef.current = Math.max(0, audioCtxRef.current.currentTime - startedAtRef.current);
+      el?.pause();
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
       }
-      stopWebAudio();
       setAudioPlaying(false);
     }
   };
+
 
   const toggleCaptions = () => {
     const next = !showCaptions;
     setShowCaptions(next);
     setLiveAnnouncement(next ? "Closed captions displayed" : "Closed captions hidden");
   };
+
 
   const handleNextClick = () => {
     if (onNext) onNext();
@@ -600,8 +563,10 @@ export function Slide13OnsetScreen({
     else if (navProps?.onBack) navProps.onBack();
   };
 
+
   const isLoading = loading || navProps?.loading || false;
   const isNextEnabled = !!selected && !isLoading;
+
 
   const handleKeyDown = (e: React.KeyboardEvent, index: number) => {
     let nextIndex = -1;
@@ -624,6 +589,7 @@ export function Slide13OnsetScreen({
     }
   };
 
+
   return (
     <div
       id="slide-content"
@@ -636,9 +602,11 @@ export function Slide13OnsetScreen({
     >
       <style dangerouslySetInnerHTML={{ __html: SLIDE13_CSS }} />
 
+
       <div className="s13-sr-only" role="status" aria-live="polite" aria-atomic="true">
         {liveAnnouncement}
       </div>
+
 
       <audio
         ref={audioRef}
@@ -648,15 +616,16 @@ export function Slide13OnsetScreen({
         aria-hidden="true"
       />
 
+
       {/* ── Scale-locked desktop stage ── */}
       <div
         className="s13-stage"
-        style={!isMobile ? { zoom: scale } : undefined}
+        style={!isMobile ? { transform: `scale(${scale})` } : undefined}
       >
-        <div className="s13-stage-body">
         <h1 ref={headingRef} tabIndex={-1} id="slide13-title" className="s13-heading">
           {titleText}
         </h1>
+
 
         <div className="s13-card">
           <div role="radiogroup" aria-labelledby="slide13-title" className="s13-options-row">
@@ -684,15 +653,21 @@ export function Slide13OnsetScreen({
           </div>
         </div>
 
+
         <div className="s13-nurse" aria-hidden="true">
           <img src="/images/Slide13New.png" alt="" className="s13-nurse-img" draggable={false} />
         </div>
 
-        </div>
 
-        
+        {showCaptions && (
+          <div className="s13-captions-panel" role="region" aria-label={isEs ? "Subtítulos" : "Closed captions"}>
+            <span className="s13-captions-tag" aria-hidden="true">CC</span>
+            <p className="s13-captions-text">{effectiveTranscript}</p>
+          </div>
+        )}
 
-        <footer className="s13-bottom-bar" style={{ display: "none" }} role="toolbar" aria-label="Slide navigation and media controls">
+
+        <footer className="s13-bottom-bar" role="toolbar" aria-label="Slide navigation and media controls">
           <nav className="s13-nav-center" aria-label="Slide pagination">
             <button type="button" onClick={handleBackClick} disabled={isLoading} className="s13-btn-nav s13-btn-back">
               {isEs ? "Atrás" : "Back"}
@@ -708,6 +683,7 @@ export function Slide13OnsetScreen({
             </button>
           </nav>
 
+
           <div className="s13-audio-controls">
             <button type="button" className="s13-audio-btn" onClick={toggleCaptions} aria-pressed={showCaptions}
               aria-label={showCaptions ? "Hide closed captions" : "Show closed captions"}>
@@ -722,6 +698,7 @@ export function Slide13OnsetScreen({
                   fontFamily="ui-sans-serif, system-ui, sans-serif">CC</text>
               </svg>
             </button>
+
 
             <button type="button" className="s13-audio-btn" onClick={toggleAudio} aria-pressed={audioPlaying}
               aria-label={audioPlaying ? "Pause audio narration" : "Play audio narration"}>
@@ -748,25 +725,13 @@ export function Slide13OnsetScreen({
           </div>
         </footer>
       </div>
-      {showCaptions && (
-        <CaptionsPanel
-          text={effectiveTranscript}
-          onClose={() => setShowCaptions(false)}
-          isSpanish={isSpanish}
-        />
-      )}
-      <SlideFooter
-        isSpanish={isEs}
-        showCaptions={showCaptions}
-        audioPlaying={audioPlaying}
-        onToggleCaptions={toggleCaptions}
-        onToggleAudio={toggleAudio}
-        onBack={onBack}
-        onNext={onNext}
-        loading={loading}
-      />
     </div>
   );
 }
 
+
 export default Slide13OnsetScreen;
+
+
+
+

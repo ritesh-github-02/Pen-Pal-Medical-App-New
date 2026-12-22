@@ -1,10 +1,12 @@
 "use client";
 
+
 import React, { useRef, useEffect, useState } from "react";
 import { SlideFooter } from "./SlideFooter";
 import { CaptionsPanel } from "./CaptionsPanel";
 import { resolveMedicineToken } from "@/lib/token-engine";
 import { buildStitchedBuffer, getSlide4Clips } from "@/lib/stitched-audio";
+
 
 // ============================================================================
 // Types & Interfaces
@@ -22,11 +24,13 @@ export interface Slide4AllergyBarrierScreenProps {
   transcriptText?: string;
 }
 
+
 // ============================================================================
 // Constants & Vectors (matches reference tablet aspect 827x577 = 1.433)
 // ============================================================================
 const STAGE_W = 760;
 const STAGE_H = 530;
+
 
 // Large taller/rounder oval speech bubble on the right with thick curved lower-left tail
 // pointing toward Nurse Anna's outstretched hands (viewBox 0 0 446 286)
@@ -40,6 +44,7 @@ const BUBBLE_PATH_DESKTOP =
   "C 18 152, 20 76, 88 36 " +
   "C 130 14, 182 8, 236 8 Z";
 
+
 // Mobile portrait taller/rounder oval speech bubble with thicker tail pointing down-left
 const BUBBLE_PATH_MOBILE =
   "M 180 8 " +
@@ -50,6 +55,7 @@ const BUBBLE_PATH_MOBILE =
   "Q 70 240, 74 210 " +
   "C 24 192, 6 162, 6 120 " +
   "C 6 46, 62 8, 180 8 Z";
+
 
 // ============================================================================
 // Shared Mobile Layout CSS
@@ -162,6 +168,7 @@ const mobileLayoutCSS = (scope: string) => `
   }
 `;
 
+
 // ============================================================================
 // Styles
 // ============================================================================
@@ -180,12 +187,14 @@ const SLIDE4_CSS = `
   }
   .s4-bubble-text:focus, .s4-bubble-text:focus-visible { outline: none !important; }
 
+
   .s4-root,
   .s4-root *,
   .s4-root *::before,
   .s4-root *::after {
     box-sizing: border-box;
   }
+
 
   /* ---- Root ---- */
   .s4-root {
@@ -204,6 +213,7 @@ const SLIDE4_CSS = `
     overflow-y: auto;
     color: #1d2423;
   }
+
 
   /* ---- Scale-locked desktop stage ---- */
   .s4-stage {
@@ -224,6 +234,7 @@ const SLIDE4_CSS = `
     min-height: 446px;
     flex: 1 0 auto;
   }
+
 
   /* ---- 1. Nurse Anna standing on Left gesturing toward bubble ---- */
   .s4-nurse {
@@ -247,6 +258,7 @@ const SLIDE4_CSS = `
     display: block;
     user-select: none;
   }
+
 
   /* ---- 2. Large Mint-Teal Speech Bubble on Right ---- */
   .s4-bubble {
@@ -295,6 +307,7 @@ const SLIDE4_CSS = `
     outline: none;
   }
 
+
   /* ---- 3. Bottom Bar (matches Slides 2 & 3 pixel-for-pixel) ---- */
   .s4-bottom-bar {
     position: relative;
@@ -308,6 +321,7 @@ const SLIDE4_CSS = `
     z-index: 20;
     padding: 0 24px;
   }
+
 
   .s4-nav-center {
     display: flex;
@@ -343,6 +357,7 @@ const SLIDE4_CSS = `
   .s4-btn-next { background-color: #f9fa9a; color: #142724; border-color: #3c7c87; }
   .s4-btn-next:hover:not(:disabled) { background-color: #f2f380; }
 
+
   /* Audio controls — bottom-right */
   .s4-audio-controls {
     position: absolute;
@@ -369,6 +384,7 @@ const SLIDE4_CSS = `
     font-family: inherit;
   }
   .s4-audio-btn:hover { transform: scale(1.08); opacity: 0.85; }
+
 
   /* Closed Captions Panel */
   .s4-captions-panel {
@@ -398,6 +414,7 @@ const SLIDE4_CSS = `
   }
   .s4-captions-text { font-size: 13.5px; line-height: 1.4; margin: 0; font-weight: 500; color: #fff; }
 
+
   /* ================================================================
      MOBILE LAYOUT  (is-mobile class  OR  ≤767px viewport)
      ================================================================ */
@@ -405,6 +422,7 @@ const SLIDE4_CSS = `
     ${mobileLayoutCSS(".s4-root:not(.is-desktop)")}
   }
   ${mobileLayoutCSS(".s4-root.is-mobile")}
+
 
   /* Reduced motion */
   @media (prefers-reduced-motion: reduce) {
@@ -415,6 +433,7 @@ const SLIDE4_CSS = `
     }
   }
 `;
+
 
 // ============================================================================
 // Main Component: Slide4AllergyBarrierScreen
@@ -435,15 +454,18 @@ export function Slide4AllergyBarrierScreen({
   const headingRef = useRef<HTMLHeadingElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
+
   const [scale, setScale] = useState<number>(1);
   const [audioPlaying, setAudioPlaying] = useState<boolean>(false);
   const [showCaptions, setShowCaptions] = useState<boolean>(false);
   const [liveAnnouncement, setLiveAnnouncement] = useState<string>("");
 
+
   const isEs = (locale ?? "").startsWith("es") || isSpanish;
   const isMobile = variant === "mobile";
   const isDesktop = variant === "desktop";
   const variantClass = isMobile ? " is-mobile" : isDesktop ? " is-desktop" : "";
+
 
   // Focus heading on mount (WCAG 2.4.3)
   useEffect(() => {
@@ -451,10 +473,12 @@ export function Slide4AllergyBarrierScreen({
     return () => clearTimeout(timer);
   }, []);
 
+
   // Scale-locked stage — proportionally fills desktop tablet frame
   useEffect(() => {
     const el = rootRef.current;
     if (!el || typeof ResizeObserver === "undefined") return;
+
 
     const update = () => {
       if (variant === "mobile" || (variant !== "desktop" && window.innerWidth < 768)) {
@@ -468,6 +492,7 @@ export function Slide4AllergyBarrierScreen({
       setScale(Math.min(safeW / STAGE_W, safeH / STAGE_H));
     };
 
+
     update();
     const ro = new ResizeObserver(update);
     ro.observe(el);
@@ -477,6 +502,7 @@ export function Slide4AllergyBarrierScreen({
       window.removeEventListener("resize", update);
     };
   }, [variant]);
+
 
   // Escape dismisses captions (WCAG 1.4.13)
   useEffect(() => {
@@ -490,9 +516,11 @@ export function Slide4AllergyBarrierScreen({
     return () => window.removeEventListener("keydown", handleKey);
   }, [showCaptions, isEs]);
 
+
   const rawText = isEs
     ? "[Name] es uno de los mejores antibióticos. Sin embargo muchos niños no reciben este medicamento porque se cree que tienen alergia."
     : "[Name] is one of the best antibiotics. But many kids do not get it because they are believed to be allergic to it.";
+
 
   const resolvedName =
     medicationName && medicationName.trim()
@@ -501,13 +529,16 @@ export function Slide4AllergyBarrierScreen({
         ? "La amoxicilina"
         : "Amoxicillin";
 
+
   const capMed = resolvedName.charAt(0).toUpperCase() + resolvedName.slice(1);
   const titleText = resolveMedicineToken(rawText, capMed, isEs);
   const effectiveTranscript = transcriptText || titleText;
 
+
   const effectiveAudioSrc =
     audioSrc ||
     (isEs ? "/audio/exported/slide4_barrier_es.mp3" : "/audio/exported/slide4_barrier_en.mp3");
+
 
   const audioCtxRef = useRef<AudioContext | null>(null);
   const sourceNodeRef = useRef<AudioBufferSourceNode | null>(null);
@@ -515,6 +546,7 @@ export function Slide4AllergyBarrierScreen({
   const buildRequestIdRef = useRef(0);
   const pauseOffsetRef = useRef(0);
   const startedAtRef = useRef(0);
+
 
   const stopWebAudio = () => {
     try {
@@ -527,6 +559,7 @@ export function Slide4AllergyBarrierScreen({
     } catch {}
   };
 
+
   useEffect(() => {
     buildRequestIdRef.current += 1;
     stitchedBufferRef.current = null;
@@ -534,6 +567,7 @@ export function Slide4AllergyBarrierScreen({
     stopWebAudio();
     setAudioPlaying(false);
   }, [medicationName, isEs]);
+
 
   // Sync audio element events & clean up on unmount / step change
   useEffect(() => {
@@ -555,6 +589,7 @@ export function Slide4AllergyBarrierScreen({
       stopWebAudio();
     };
   }, [effectiveAudioSrc, stepId]);
+
 
   const toggleAudio = async () => {
     const willPlay = !audioPlaying;
@@ -623,6 +658,7 @@ export function Slide4AllergyBarrierScreen({
     }
   };
 
+
   const toggleCaptions = () => {
     const next = !showCaptions;
     setShowCaptions(next);
@@ -632,6 +668,7 @@ export function Slide4AllergyBarrierScreen({
         : isEs ? "Subtítulos ocultados" : "Closed captions hidden"
     );
   };
+
 
   return (
     <div
@@ -645,10 +682,12 @@ export function Slide4AllergyBarrierScreen({
     >
       <style dangerouslySetInnerHTML={{ __html: SLIDE4_CSS }} />
 
+
       {/* Screen Reader Live Region */}
       <div className="s4-sr-only" role="status" aria-live="polite" aria-atomic="true">
         {liveAnnouncement}
       </div>
+
 
       {/* Hidden HTML5 Audio */}
       <audio
@@ -658,6 +697,7 @@ export function Slide4AllergyBarrierScreen({
         className="s4-sr-only"
         aria-hidden="true"
       />
+
 
       {/* ── Scale-locked desktop stage ── */}
       <div
@@ -674,6 +714,7 @@ export function Slide4AllergyBarrierScreen({
             draggable={false}
           />
         </div>
+
 
         {/* 2. Large Mint-Teal Speech Bubble on Right */}
         <figure
@@ -710,6 +751,7 @@ export function Slide4AllergyBarrierScreen({
             />
           </svg>
 
+
           {/* Mobile SVG (Tail pointing down-left toward Nurse Anna below) */}
           <svg
             className="s4-bubble-mobile-svg"
@@ -737,6 +779,7 @@ export function Slide4AllergyBarrierScreen({
             />
           </svg>
 
+
           {/* Centered Speech Text inside oval body */}
           <div className="s4-bubble-text-wrap">
             <h1
@@ -750,10 +793,13 @@ export function Slide4AllergyBarrierScreen({
           </div>
         </figure>
 
+
         </div>
 
+
         {/* Closed Captions Panel */}
-        
+       
+
 
         {/* 3. Bottom Navigation & Audio Controls */}
         <footer
@@ -782,6 +828,7 @@ export function Slide4AllergyBarrierScreen({
               {loading ? "..." : isEs ? "Siguiente" : "Next"}
             </button>
           </nav>
+
 
           <div className="s4-audio-controls">
             <button
@@ -832,6 +879,7 @@ export function Slide4AllergyBarrierScreen({
                 </text>
               </svg>
             </button>
+
 
             <button
               type="button"
@@ -930,4 +978,9 @@ export function Slide4AllergyBarrierScreen({
   );
 }
 
+
 export default Slide4AllergyBarrierScreen;
+
+
+
+

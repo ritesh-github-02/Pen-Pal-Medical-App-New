@@ -1,10 +1,12 @@
 "use client";
 
+
 import React, { useState, useRef, useEffect } from "react";
 import { SlideFooter } from "./SlideFooter";
 import { CaptionsPanel } from "./CaptionsPanel";
 import { resolveMedicineToken } from "@/lib/token-engine";
 import { buildStitchedBuffer, getSlide5Clips } from "@/lib/stitched-audio";
+
 
 // ============================================================================
 // Types & Interfaces
@@ -22,11 +24,13 @@ export interface Slide5PrevalenceScreenProps {
   transcriptText?: string;
 }
 
+
 // ============================================================================
 // Constants (matches reference tablet aspect 827x577 = 1.433)
 // ============================================================================
 const STAGE_W = 760;
 const STAGE_H = 530;
+
 
 // ============================================================================
 // Shared Mobile Layout CSS
@@ -130,6 +134,7 @@ const mobileLayoutCSS = (scope: string) => `
   }
 `;
 
+
 // ============================================================================
 // Styles
 // ============================================================================
@@ -148,12 +153,14 @@ const SLIDE5_CSS = `
   }
   .s5-heading:focus, .s5-heading:focus-visible { outline: none !important; }
 
+
   .s5-root,
   .s5-root *,
   .s5-root *::before,
   .s5-root *::after {
     box-sizing: border-box;
   }
+
 
   /* ---- Root ---- */
   .s5-root {
@@ -172,6 +179,7 @@ const SLIDE5_CSS = `
     overflow-y: auto;
     color: #1d2423;
   }
+
 
   /* ---- Scale-locked desktop stage ---- */
   .s5-stage {
@@ -192,6 +200,7 @@ const SLIDE5_CSS = `
     min-height: 446px;
     flex: 1 0 auto;
   }
+
 
   /* ---- 1. "Did You Know?" Yellow Pill Badge — top-left ---- */
   .s5-badge {
@@ -221,6 +230,7 @@ const SLIDE5_CSS = `
     white-space: nowrap;
   }
 
+
   /* ---- 2. Statement Text — left column ---- */
   .s5-text-wrap {
     position: absolute;
@@ -249,6 +259,7 @@ const SLIDE5_CSS = `
     color: #1d2423;
   }
 
+
   /* ---- 3. Nurse Anna holding pink bottle — right side ---- */
   .s5-nurse {
     position: absolute;
@@ -272,6 +283,7 @@ const SLIDE5_CSS = `
     user-select: none;
   }
 
+
   /* ---- 4. Bottom Bar (matches Slides 2, 3 & 4 pixel-for-pixel) ---- */
   .s5-bottom-bar {
     position: relative;
@@ -285,6 +297,7 @@ const SLIDE5_CSS = `
     z-index: 20;
     padding: 0 24px;
   }
+
 
   .s5-nav-center {
     display: flex;
@@ -320,6 +333,7 @@ const SLIDE5_CSS = `
   .s5-btn-next { background-color: #f9fa9a; color: #142724; border-color: #3c7c87; }
   .s5-btn-next:hover:not(:disabled) { background-color: #f2f380; }
 
+
   /* Audio controls — bottom-right */
   .s5-audio-controls {
     position: absolute;
@@ -346,6 +360,7 @@ const SLIDE5_CSS = `
     font-family: inherit;
   }
   .s5-audio-btn:hover { transform: scale(1.08); opacity: 0.85; }
+
 
   /* Closed Captions Panel */
   .s5-captions-panel {
@@ -375,6 +390,7 @@ const SLIDE5_CSS = `
   }
   .s5-captions-text { font-size: 13.5px; line-height: 1.4; margin: 0; font-weight: 500; color: #fff; }
 
+
   /* ================================================================
      MOBILE LAYOUT  (is-mobile class  OR  ≤767px viewport)
      ================================================================ */
@@ -382,6 +398,7 @@ const SLIDE5_CSS = `
     ${mobileLayoutCSS(".s5-root:not(.is-desktop)")}
   }
   ${mobileLayoutCSS(".s5-root.is-mobile")}
+
 
   /* Reduced motion */
   @media (prefers-reduced-motion: reduce) {
@@ -392,6 +409,7 @@ const SLIDE5_CSS = `
     }
   }
 `;
+
 
 // ============================================================================
 // Main Component: Slide5PrevalenceScreen
@@ -412,15 +430,18 @@ export function Slide5PrevalenceScreen({
   const headingRef = useRef<HTMLHeadingElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
+
   const [scale, setScale] = useState<number>(1);
   const [audioPlaying, setAudioPlaying] = useState<boolean>(false);
   const [showCaptions, setShowCaptions] = useState<boolean>(false);
   const [liveAnnouncement, setLiveAnnouncement] = useState<string>("");
 
+
   const isEs = (locale ?? "").startsWith("es") || isSpanish;
   const isMobile = variant === "mobile";
   const isDesktop = variant === "desktop";
   const variantClass = isMobile ? " is-mobile" : isDesktop ? " is-desktop" : "";
+
 
   // Focus heading on mount (WCAG 2.4.3)
   useEffect(() => {
@@ -428,10 +449,12 @@ export function Slide5PrevalenceScreen({
     return () => clearTimeout(timer);
   }, []);
 
+
   // Scale-locked stage — proportionally fills desktop tablet frame
   useEffect(() => {
     const el = rootRef.current;
     if (!el || typeof ResizeObserver === "undefined") return;
+
 
     const update = () => {
       if (variant === "mobile" || (variant !== "desktop" && window.innerWidth < 768)) {
@@ -445,6 +468,7 @@ export function Slide5PrevalenceScreen({
       setScale(Math.min(safeW / STAGE_W, safeH / STAGE_H));
     };
 
+
     update();
     const ro = new ResizeObserver(update);
     ro.observe(el);
@@ -454,6 +478,7 @@ export function Slide5PrevalenceScreen({
       window.removeEventListener("resize", update);
     };
   }, [variant]);
+
 
   // Escape dismisses captions (WCAG 1.4.13)
   useEffect(() => {
@@ -467,6 +492,7 @@ export function Slide5PrevalenceScreen({
     return () => window.removeEventListener("keydown", handleKey);
   }, [showCaptions, isEs]);
 
+
   const rawMed =
     medicationName && medicationName.trim()
       ? medicationName.trim()
@@ -476,6 +502,7 @@ export function Slide5PrevalenceScreen({
   const medName = resolveMedicineToken(rawMed, rawMed, isEs);
   const article = /^[aeiou]/i.test(medName) ? "an" : "a";
 
+
   const titleEnglish = (
     <>
       Most people who think they are allergic to penicillin can safely take it. Out of{" "}
@@ -483,6 +510,7 @@ export function Slide5PrevalenceScreen({
       <strong className="s5-bold">95</strong> can take {medName} without having a reaction.
     </>
   );
+
 
   const titleSpanish = (
     <>
@@ -492,15 +520,18 @@ export function Slide5PrevalenceScreen({
     </>
   );
 
+
   const effectiveTranscript =
     transcriptText ||
     (isEs
       ? `¿Sabía que? La mayoría de las personas que creen que son alérgicas a la penicilina pueden tomarla sin problemas. De cada 100 niños con alergia a ${medName}, 95 pueden tomarla sin tener una reacción.`
       : `Did You Know? Most people who think they are allergic to penicillin can safely take it. Out of 100 kids with ${article} ${medName} allergy, 95 can take ${medName} without having a reaction.`);
 
+
   const effectiveAudioSrc =
     audioSrc ||
     (isEs ? "/audio/exported/screen2_statistics_es.mp3" : "/audio/exported/screen2_statistics_en.mp3");
+
 
   const audioCtxRef = useRef<AudioContext | null>(null);
   const sourceNodeRef = useRef<AudioBufferSourceNode | null>(null);
@@ -508,6 +539,7 @@ export function Slide5PrevalenceScreen({
   const buildRequestIdRef = useRef(0);
   const pauseOffsetRef = useRef(0);
   const startedAtRef = useRef(0);
+
 
   const stopWebAudio = () => {
     try {
@@ -520,6 +552,7 @@ export function Slide5PrevalenceScreen({
     } catch {}
   };
 
+
   useEffect(() => {
     buildRequestIdRef.current += 1;
     stitchedBufferRef.current = null;
@@ -527,6 +560,7 @@ export function Slide5PrevalenceScreen({
     stopWebAudio();
     setAudioPlaying(false);
   }, [medicationName, isEs]);
+
 
   // Sync audio element events & clean up on unmount / step change
   useEffect(() => {
@@ -548,6 +582,7 @@ export function Slide5PrevalenceScreen({
       stopWebAudio();
     };
   }, [effectiveAudioSrc, stepId]);
+
 
   const toggleAudio = async () => {
     const willPlay = !audioPlaying;
@@ -616,6 +651,7 @@ export function Slide5PrevalenceScreen({
     }
   };
 
+
   const toggleCaptions = () => {
     const next = !showCaptions;
     setShowCaptions(next);
@@ -625,6 +661,7 @@ export function Slide5PrevalenceScreen({
         : isEs ? "Subtítulos ocultados" : "Closed captions hidden"
     );
   };
+
 
   return (
     <div
@@ -638,10 +675,12 @@ export function Slide5PrevalenceScreen({
     >
       <style dangerouslySetInnerHTML={{ __html: SLIDE5_CSS }} />
 
+
       {/* Screen Reader Live Region */}
       <div className="s5-sr-only" role="status" aria-live="polite" aria-atomic="true">
         {liveAnnouncement}
       </div>
+
 
       {/* Hidden HTML5 Audio */}
       <audio
@@ -651,6 +690,7 @@ export function Slide5PrevalenceScreen({
         className="s5-sr-only"
         aria-hidden="true"
       />
+
 
       {/* ── Scale-locked desktop stage ── */}
       <div
@@ -664,6 +704,7 @@ export function Slide5PrevalenceScreen({
             {isEs ? "¿Sabía que?" : "Did You Know?"}
           </span>
         </div>
+
 
         {/* 2. Statement Text */}
         <div className="s5-text-wrap">
@@ -680,6 +721,7 @@ export function Slide5PrevalenceScreen({
           </h1>
         </div>
 
+
         {/* 3. Nurse Anna holding pink bottle */}
         <div className="s5-nurse" aria-hidden="true">
           <img
@@ -690,10 +732,13 @@ export function Slide5PrevalenceScreen({
           />
         </div>
 
+
         </div>
 
+
         {/* Closed Captions Panel */}
-        
+       
+
 
         {/* 4. Bottom Navigation & Audio Controls */}
         <footer
@@ -722,6 +767,7 @@ export function Slide5PrevalenceScreen({
               {loading ? "..." : isEs ? "Siguiente" : "Next"}
             </button>
           </nav>
+
 
           <div className="s5-audio-controls">
             <button
@@ -772,6 +818,7 @@ export function Slide5PrevalenceScreen({
                 </text>
               </svg>
             </button>
+
 
             <button
               type="button"
@@ -870,4 +917,9 @@ export function Slide5PrevalenceScreen({
   );
 }
 
+
 export default Slide5PrevalenceScreen;
+
+
+
+

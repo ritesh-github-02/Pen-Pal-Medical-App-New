@@ -1,10 +1,12 @@
 "use client";
 
+
 import React, { useState, useRef, useEffect } from "react";
 import { SlideFooter } from "./SlideFooter";
 import { CaptionsPanel } from "./CaptionsPanel";
 import { resolveMedicineToken as engineResolveMedicineToken } from "@/lib/token-engine";
 import { buildStitchedBuffer, getSlide3Clips } from "@/lib/stitched-audio";
+
 
 // ============================================================================
 // Types & Interfaces
@@ -22,6 +24,7 @@ export interface Slide3EfficacyScreenProps {
   transcriptText?: string;
 }
 
+
 export interface AudioPlayerProps {
   audioSrc?: string;
   stepId?: string;
@@ -33,6 +36,7 @@ export interface AudioPlayerProps {
   className?: string;
 }
 
+
 export interface SlideNavigationButtonsProps {
   onBack?: () => void;
   onNext?: () => void;
@@ -42,6 +46,7 @@ export interface SlideNavigationButtonsProps {
   variant?: string;
   className?: string;
 }
+
 
 // ============================================================================
 // Helper: Medicine Token Resolution
@@ -58,17 +63,20 @@ function resolveMedicineToken(
         ? "la amoxicilina"
         : "amoxicillin";
 
+
   return engineResolveMedicineToken(text, medicine, isSpanish)
     .replace(/\[\s*name\s*\]/gi, medicine)
     .replace(/\[name\]/gi, medicine)
     .replace(/\[Name\]/g, medicine);
 }
 
+
 // ============================================================================
 // Constants & Vectors (matches reference tablet aspect 827x577 = 1.433)
 // ============================================================================
 const STAGE_W = 760;
 const STAGE_H = 530;
+
 
 // Wide horizontal oval speech bubble with smooth curved lower-right tail
 // pointing toward Nurse Anna's raised hand (viewBox 0 0 490 175)
@@ -81,6 +89,7 @@ const BUBBLE_PATH =
   "C 320 159, 276 162, 229 162 " +
   "C 106 162, 6 127.5, 6 85 " +
   "C 6 42.5, 106 8, 229 8 Z";
+
 
 // ============================================================================
 // Shared Mobile Layout CSS
@@ -212,6 +221,7 @@ const mobileLayoutCSS = (scope: string) => `
   }
 `;
 
+
 // ============================================================================
 // Styles
 // ============================================================================
@@ -230,12 +240,14 @@ const SLIDE3_CSS = `
   }
   .s3-heading:focus, .s3-heading:focus-visible { outline: none !important; }
 
+
   .s3-root,
   .s3-root *,
   .s3-root *::before,
   .s3-root *::after {
     box-sizing: border-box;
   }
+
 
   /* ---- Root ---- */
   .s3-root {
@@ -254,6 +266,7 @@ const SLIDE3_CSS = `
     overflow-y: auto;
     color: #1d2423;
   }
+
 
   /* ---- Scale-locked desktop stage ---- */
   .s3-stage {
@@ -275,8 +288,9 @@ const SLIDE3_CSS = `
     flex: 1 0 auto;
   }
 
+
   /* ---- 1. Top Statement Text ---- */
-  .s3-left-col {     
+  .s3-left-col {    
     position: absolute;
     left: 92px;
     top: 29px;
@@ -295,6 +309,7 @@ const SLIDE3_CSS = `
     color: #1d2423;
     outline: none;
   }
+
 
   /* ---- 2. Wide Mint-Teal Speech Bubble ---- */
   .s3-bubble {
@@ -338,6 +353,7 @@ const SLIDE3_CSS = `
     letter-spacing: -0.01em;
   }
 
+
   /* ---- 3. Nurse Anna (right side, matching reference size & height) ---- */
   .s3-nurse {
     position: absolute;
@@ -361,6 +377,7 @@ const SLIDE3_CSS = `
     user-select: none;
   }
 
+
   /* ---- 4. Bottom Bar (matches Slide 2 pixel-for-pixel) ---- */
   .s3-bottom-bar {
     position: relative;
@@ -374,6 +391,7 @@ const SLIDE3_CSS = `
     z-index: 20;
     padding: 0 24px;
   }
+
 
   .s3-nav-center {
     display: flex;
@@ -409,6 +427,7 @@ const SLIDE3_CSS = `
   .s3-btn-next { background-color: #f9fa9a; color: #142724; border-color: #2a798a; }
   .s3-btn-next:hover:not(:disabled) { background-color: #f2f380; }
 
+
   /* Audio controls — bottom-right */
   .s3-audio-controls {
     position: absolute;
@@ -435,6 +454,7 @@ const SLIDE3_CSS = `
     font-family: inherit;
   }
   .s3-audio-btn:hover { transform: scale(1.08); opacity: 0.85; }
+
 
   /* Closed Captions Panel */
   .s3-captions-panel {
@@ -464,6 +484,7 @@ const SLIDE3_CSS = `
   }
   .s3-captions-text { font-size: 13.5px; line-height: 1.4; margin: 0; font-weight: 500; color: #fff; }
 
+
   /* ================================================================
      MOBILE LAYOUT  (is-mobile class  OR  ≤767px viewport)
      ================================================================ */
@@ -471,6 +492,7 @@ const SLIDE3_CSS = `
     ${mobileLayoutCSS(".s3-root:not(.is-desktop)")}
   }
   ${mobileLayoutCSS(".s3-root.is-mobile")}
+
 
   /* Reduced motion */
   @media (prefers-reduced-motion: reduce) {
@@ -481,6 +503,7 @@ const SLIDE3_CSS = `
     }
   }
 `;
+
 
 // ============================================================================
 // Main Component: Slide3EfficacyScreen
@@ -501,15 +524,18 @@ export function Slide3EfficacyScreen({
   const headingRef = useRef<HTMLHeadingElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
+
   const [scale, setScale] = useState<number>(1);
   const [audioPlaying, setAudioPlaying] = useState<boolean>(false);
   const [showCaptions, setShowCaptions] = useState<boolean>(false);
   const [liveAnnouncement, setLiveAnnouncement] = useState<string>("");
 
+
   const isEs = (locale ?? "").startsWith("es") || isSpanish;
   const isMobile = variant === "mobile";
   const isDesktop = variant === "desktop";
   const variantClass = isMobile ? " is-mobile" : isDesktop ? " is-desktop" : "";
+
 
   // Programmatic focus on mount (WCAG 2.4.3 Focus Order)
   useEffect(() => {
@@ -517,10 +543,12 @@ export function Slide3EfficacyScreen({
     return () => clearTimeout(timer);
   }, []);
 
+
   // Scale-locked stage — proportionally fills desktop tablet frame
   useEffect(() => {
     const el = rootRef.current;
     if (!el || typeof ResizeObserver === "undefined") return;
+
 
     const update = () => {
       if (variant === "mobile" || (variant !== "desktop" && window.innerWidth < 768)) {
@@ -534,6 +562,7 @@ export function Slide3EfficacyScreen({
       setScale(Math.min(safeW / STAGE_W, safeH / STAGE_H));
     };
 
+
     update();
     const ro = new ResizeObserver(update);
     ro.observe(el);
@@ -543,6 +572,7 @@ export function Slide3EfficacyScreen({
       window.removeEventListener("resize", update);
     };
   }, [variant]);
+
 
   // Escape dismisses captions (WCAG 1.4.13)
   useEffect(() => {
@@ -556,6 +586,7 @@ export function Slide3EfficacyScreen({
     return () => window.removeEventListener("keydown", handleKey);
   }, [showCaptions, isEs]);
 
+
   const rawMed =
     medicationName && medicationName.trim()
       ? medicationName.trim()
@@ -563,24 +594,31 @@ export function Slide3EfficacyScreen({
         ? "la amoxicilina"
         : "amoxicillin";
 
+
   const capMed = rawMed.charAt(0).toUpperCase() + rawMed.slice(1);
+
 
   const rawHeadingEn =
     "Many kids have had [name] because it's the best for treating common ear, sinus and throat infections. It is also one of the best antibiotics in adults, too.";
   const rawHeadingEs =
     "Muchos niños han tomado [name] porque es lo mejor para tratar las infecciones comunes de oído, sinusitis y garganta. También es uno de los mejores antibióticos para adultos.";
 
+
   const headingText = resolveMedicineToken(isEs ? rawHeadingEs : rawHeadingEn, rawMed, isEs);
+
 
   const bubbleText = isEs
     ? `${capMed} es un medicamento milagroso, pero, como todos los antibióticos, no funciona bien para los resfriados comunes ni para la gripe.`
     : `${capMed} is a wonder drug, but like all antibiotics it doesn't work well for common colds or the flu.`;
 
+
   const effectiveTranscript = transcriptText || `${headingText} ${bubbleText}`;
+
 
   const effectiveAudioSrc =
     audioSrc ||
     (isEs ? "/audio/exported/slide3_efficacy_es.mp3" : "/audio/exported/slide3_efficacy_en.mp3");
+
 
   const audioCtxRef = useRef<AudioContext | null>(null);
   const sourceNodeRef = useRef<AudioBufferSourceNode | null>(null);
@@ -588,6 +626,7 @@ export function Slide3EfficacyScreen({
   const buildRequestIdRef = useRef(0);
   const pauseOffsetRef = useRef(0);
   const startedAtRef = useRef(0);
+
 
   const stopWebAudio = () => {
     try {
@@ -600,6 +639,7 @@ export function Slide3EfficacyScreen({
     } catch {}
   };
 
+
   useEffect(() => {
     buildRequestIdRef.current += 1;
     stitchedBufferRef.current = null;
@@ -607,6 +647,7 @@ export function Slide3EfficacyScreen({
     stopWebAudio();
     setAudioPlaying(false);
   }, [medicationName, isEs]);
+
 
   // Sync audio element events & clean up on unmount / step change
   useEffect(() => {
@@ -629,6 +670,7 @@ export function Slide3EfficacyScreen({
     };
   }, [effectiveAudioSrc, stepId]);
 
+
   const toggleAudio = async () => {
     const el = audioRef.current;
     const willPlay = !audioPlaying;
@@ -637,6 +679,7 @@ export function Slide3EfficacyScreen({
         ? isEs ? "Reproduciendo narración de audio" : "Audio narration playing"
         : isEs ? "Narración de audio pausada" : "Audio narration paused"
     );
+
 
     if (willPlay) {
       try {
@@ -698,6 +741,7 @@ export function Slide3EfficacyScreen({
     }
   };
 
+
   const toggleCaptions = () => {
     const next = !showCaptions;
     setShowCaptions(next);
@@ -707,6 +751,7 @@ export function Slide3EfficacyScreen({
         : isEs ? "Subtítulos ocultados" : "Closed captions hidden"
     );
   };
+
 
   return (
     <div
@@ -720,10 +765,12 @@ export function Slide3EfficacyScreen({
     >
       <style dangerouslySetInnerHTML={{ __html: SLIDE3_CSS }} />
 
+
       {/* Screen Reader Live Region */}
       <div className="s3-sr-only" role="status" aria-live="polite" aria-atomic="true">
         {liveAnnouncement}
       </div>
+
 
       {/* Hidden HTML5 Audio */}
       <audio
@@ -733,6 +780,7 @@ export function Slide3EfficacyScreen({
         className="s3-sr-only"
         aria-hidden="true"
       />
+
 
       {/* ── Scale-locked desktop stage ── */}
       <div
@@ -751,6 +799,7 @@ export function Slide3EfficacyScreen({
             {headingText}
           </h1>
         </div>
+
 
         {/* 2. Wide Mint-Teal Speech Bubble */}
         <figure
@@ -787,6 +836,7 @@ export function Slide3EfficacyScreen({
             />
           </svg>
 
+
           <div className="s3-bubble-text-wrap">
             <blockquote
               className={`s3-bubble-text${bubbleText.length > 115 ? " s3-bubble-text--long" : ""}`}
@@ -795,6 +845,7 @@ export function Slide3EfficacyScreen({
             </blockquote>
           </div>
         </figure>
+
 
         {/* 3. Nurse Anna */}
         <div className="s3-nurse" aria-hidden="true">
@@ -806,10 +857,13 @@ export function Slide3EfficacyScreen({
           />
         </div>
 
+
         </div>
 
+
         {/* Closed Captions Panel */}
-        
+       
+
 
         {/* 4. Bottom Navigation & Audio Controls */}
         <footer
@@ -838,6 +892,7 @@ export function Slide3EfficacyScreen({
               {loading ? "..." : isEs ? "Siguiente" : "Next"}
             </button>
           </nav>
+
 
           <div className="s3-audio-controls">
             <button
@@ -888,6 +943,7 @@ export function Slide3EfficacyScreen({
                 </text>
               </svg>
             </button>
+
 
             <button
               type="button"
@@ -986,4 +1042,9 @@ export function Slide3EfficacyScreen({
   );
 }
 
+
 export default Slide3EfficacyScreen;
+
+
+
+

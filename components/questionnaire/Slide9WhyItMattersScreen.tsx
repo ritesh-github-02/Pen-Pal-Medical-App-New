@@ -1,10 +1,9 @@
 "use client";
 
+
 import React, { useEffect, useRef, useState } from "react";
-import { SlideFooter } from "./SlideFooter";
-import { CaptionsPanel } from "./CaptionsPanel";
 import { resolveMedicineToken } from "@/lib/token-engine";
-import { buildStitchedBuffer, getSlide8Clips } from "@/lib/stitched-audio";
+
 
 // ============================================================================
 // Types & Interfaces
@@ -22,25 +21,27 @@ export interface Slide9WhyItMattersScreenProps {
   transcriptText?: string;
 }
 
+
 // ============================================================================
 // Constants (matches reference tablet aspect 827x577 = 1.433)
 // ============================================================================
 const STAGE_W = 760;
 const STAGE_H = 530;
 
+
 const COPY = {
   title: {
     en: "Why does this matter?",
-    es: "¿Por qué esto es importante?",
+    es: "¿Por qué es importante esto?",
   },
   intro: {
     en: "When a child needs antibiotics and is believed to have an allergy to [name], they receive different antibiotics that...",
-    es: "Cuando un niño necesita antibióticos y se cree que tiene alergia a [name], recibe antibióticos diferentes que...",
+    es: "Cuando un niño necesita antibióticos y se cree que tiene alergia a [name], recibe diferentes antibióticos que...",
   },
   bullets: [
     {
       en: "Are more likely to cause diarrhea or other side effects",
-      es: "Tienen mayor probabilidad de causar diarrea u otros efectos secundarios.",
+      es: "Tienen más probabilidades de causar diarrea u otros efectos secundarios",
     },
     {
       en: "Cost more than [name]",
@@ -52,10 +53,11 @@ const COPY = {
     },
     {
       en: "May make an infection harder to treat in the future",
-      es: "Pueden provocar que una infección sea más difícil de tratar en el futuro",
+      es: "Pueden hacer que una infección sea más difícil de tratar en el futuro",
     },
   ],
 } as const;
+
 
 // ============================================================================
 // Shared Mobile Layout CSS
@@ -75,7 +77,6 @@ const mobileLayoutCSS = (scope: string) => `
     min-height: 100% !important;
     border-radius: 0 !important;
     transform: none !important;
-    zoom: 1 !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -86,24 +87,17 @@ const mobileLayoutCSS = (scope: string) => `
     overflow: visible !important;
     background-color: transparent !important;
   }
-  ${scope} .s9-stage-body { display: contents !important; min-height: 0 !important; }
   ${scope} .s9-badge {
     position: static !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    width: auto !important;
-    height: auto !important;
-    min-height: 44px !important;
-    padding: 8px 18px !important;
+    min-width: 220px !important;
+    height: 48px !important;
+    padding: 0 24px !important;
     border-radius: 9999px !important;
     margin: 0 auto !important;
     flex-shrink: 0 !important;
-    box-sizing: border-box !important;
   }
   ${scope} .s9-heading {
-    font-size: 24px !important;
-    text-align: center !important;
-    white-space: normal !important;
+    font-size: 20px !important;
   }
   ${scope} .s9-content {
     order: 2 !important;
@@ -156,7 +150,6 @@ const mobileLayoutCSS = (scope: string) => `
     position: static !important;
     order: 2 !important;
     transform: none !important;
-    zoom: 1 !important;
     width: 100% !important;
     gap: 14px !important;
     justify-content: space-between !important;
@@ -176,6 +169,7 @@ const mobileLayoutCSS = (scope: string) => `
   }
 `;
 
+
 // ============================================================================
 // Styles
 // ============================================================================
@@ -194,6 +188,7 @@ const SLIDE9_CSS = `
   }
   .s9-heading:focus, .s9-heading:focus-visible { outline: none !important; }
 
+
   .s9-root,
   .s9-root *,
   .s9-root *::before,
@@ -201,43 +196,35 @@ const SLIDE9_CSS = `
     box-sizing: border-box;
   }
 
+
   /* ---- Root ---- */
   .s9-root {
     position: relative;
     display: flex;
     flex: 1 1 0%;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
     width: 100%;
-    min-height: 100%;
-    height: auto;
+    height: 100%;
     min-height: 0;
     background-color: transparent;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    overflow-x: hidden;
-    overflow-y: auto;
+    overflow: hidden;
     color: #1d2423;
   }
+
 
   /* ---- Scale-locked desktop stage ---- */
   .s9-stage {
     position: relative;
     width: ${STAGE_W}px;
-    min-height: ${STAGE_H}px;
-    height: auto;
+    height: ${STAGE_H}px;
     flex: none;
-    margin: auto 0;
-    display: flex;
-    flex-direction: column;
     transform-origin: center center;
     background-color: transparent;
-    overflow: visible;
+    overflow: hidden;
   }
-  .s9-stage-body {
-    position: relative;
-    min-height: 446px;
-    flex: 1 0 auto;
-  }
+
 
   /* ---- 1. Yellow Pill Title Badge — top-left ---- */
   .s9-badge {
@@ -268,6 +255,7 @@ const SLIDE9_CSS = `
     outline: none;
   }
 
+
   /* ---- 2. Nurse Anna — left side gesturing toward text ---- */
   .s9-nurse {
     position: absolute;
@@ -290,6 +278,7 @@ const SLIDE9_CSS = `
     display: block;
     user-select: none;
   }
+
 
   /* ---- 3. Right Content Column (Intro + Bullet List) ---- */
   .s9-content {
@@ -336,19 +325,21 @@ const SLIDE9_CSS = `
     background-color: #1d2423;
   }
 
+
   /* ---- 4. Bottom Bar (matches Slides 2–7 pixel-for-pixel) ---- */
   .s9-bottom-bar {
-    position: relative;
-    width: 100%;
-    flex: none;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
     height: 74px;
-    margin-top: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
     z-index: 20;
     padding: 0 24px;
   }
+
 
   .s9-nav-center {
     display: flex;
@@ -384,6 +375,7 @@ const SLIDE9_CSS = `
   .s9-btn-next { background-color: #f9fa9a; color: #142724; border-color: #3c7c87; }
   .s9-btn-next:hover:not(:disabled) { background-color: #f2f380; }
 
+
   /* Audio controls — bottom-right */
   .s9-audio-controls {
     position: absolute;
@@ -411,15 +403,18 @@ const SLIDE9_CSS = `
   }
   .s9-audio-btn:hover { transform: scale(1.08); opacity: 0.85; }
 
+
   /* Closed Captions Panel */
   .s9-captions-panel {
-    position: relative;
-    margin: 14px 52px 0;
+    position: absolute;
+    bottom: 66px;
+    left: 52px;
+    right: 52px;
     background: #143833;
     color: #fff;
     border: 1.5px solid #bddfd8;
     border-radius: 12px;
-    padding: 10px 14px;
+    padding: 8px 14px;
     display: flex;
     align-items: flex-start;
     gap: 10px;
@@ -439,6 +434,7 @@ const SLIDE9_CSS = `
   }
   .s9-captions-text { font-size: 13.5px; line-height: 1.4; margin: 0; font-weight: 500; color: #fff; }
 
+
   /* ================================================================
      MOBILE LAYOUT  (is-mobile class  OR  ≤767px viewport)
      ================================================================ */
@@ -446,6 +442,7 @@ const SLIDE9_CSS = `
     ${mobileLayoutCSS(".s9-root:not(.is-desktop)")}
   }
   ${mobileLayoutCSS(".s9-root.is-mobile")}
+
 
   /* Reduced motion */
   @media (prefers-reduced-motion: reduce) {
@@ -456,6 +453,7 @@ const SLIDE9_CSS = `
     }
   }
 `;
+
 
 // ============================================================================
 // Main Component: Slide9WhyItMattersScreen (Slide 8 in flow)
@@ -476,18 +474,22 @@ export function Slide9WhyItMattersScreen({
   const headingRef = useRef<HTMLHeadingElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
+
   const [scale, setScale] = useState<number>(1);
   const [audioPlaying, setAudioPlaying] = useState<boolean>(false);
   const [showCaptions, setShowCaptions] = useState<boolean>(false);
   const [liveAnnouncement, setLiveAnnouncement] = useState<string>("");
 
+
   const isEs = (locale ?? "").startsWith("es") || isSpanish;
   const activeLocale = isEs ? "es" : "en";
   const medName = medicationName?.trim();
 
+
   const isMobile = variant === "mobile";
   const isDesktop = variant === "desktop";
   const variantClass = isMobile ? " is-mobile" : isDesktop ? " is-desktop" : "";
+
 
   // Focus heading on mount (WCAG 2.4.3)
   useEffect(() => {
@@ -497,10 +499,12 @@ export function Slide9WhyItMattersScreen({
     return () => cancelAnimationFrame(frame);
   }, []);
 
+
   // Scale-locked stage — proportionally fills desktop tablet frame
   useEffect(() => {
     const el = rootRef.current;
     if (!el || typeof ResizeObserver === "undefined") return;
+
 
     const update = () => {
       if (variant === "mobile" || (variant !== "desktop" && window.innerWidth < 768)) {
@@ -514,6 +518,7 @@ export function Slide9WhyItMattersScreen({
       setScale(Math.min(safeW / STAGE_W, safeH / STAGE_H));
     };
 
+
     update();
     const observer = new ResizeObserver(update);
     observer.observe(el);
@@ -523,6 +528,7 @@ export function Slide9WhyItMattersScreen({
       window.removeEventListener("resize", update);
     };
   }, [variant]);
+
 
   // Escape dismisses captions (WCAG 1.4.13)
   useEffect(() => {
@@ -536,14 +542,18 @@ export function Slide9WhyItMattersScreen({
     return () => window.removeEventListener("keydown", handleKey);
   }, [showCaptions, isEs]);
 
+
   const resolve = (value: string) => resolveMedicineToken(value, medName, isEs);
+
 
   const title = isEs ? COPY.title.es : COPY.title.en;
   const intro = resolve(isEs ? COPY.intro.es : COPY.intro.en);
   const bullets = COPY.bullets.map((bullet) => resolve(isEs ? bullet.es : bullet.en));
 
+
   const effectiveTranscript =
     transcriptText || `${title} ${intro} ${bullets.join(", ")}.`;
+
 
   const effectiveAudioSrc =
     audioSrc ||
@@ -551,33 +561,8 @@ export function Slide9WhyItMattersScreen({
       ? "/audio/exported/slide9_why_it_matters_es.mp3"
       : "/audio/exported/slide9_why_it_matters_en.mp3");
 
+
   // Sync audio element events & clean up on unmount / step change
-  const audioCtxRef = useRef<AudioContext | null>(null);
-  const sourceNodeRef = useRef<AudioBufferSourceNode | null>(null);
-  const stitchedBufferRef = useRef<AudioBuffer | null>(null);
-  const buildRequestIdRef = useRef(0);
-  const pauseOffsetRef = useRef(0);
-  const startedAtRef = useRef(0);
-
-  const stopWebAudio = () => {
-    try {
-      if (sourceNodeRef.current) {
-        sourceNodeRef.current.onended = null;
-        sourceNodeRef.current.stop();
-        sourceNodeRef.current.disconnect();
-        sourceNodeRef.current = null;
-      }
-    } catch {}
-  };
-
-  useEffect(() => {
-    buildRequestIdRef.current += 1;
-    stitchedBufferRef.current = null;
-    pauseOffsetRef.current = 0;
-    stopWebAudio();
-    setAudioPlaying(false);
-  }, [medicationName, isEs]);
-
   useEffect(() => {
     const el = audioRef.current;
     if (!el) return;
@@ -592,13 +577,15 @@ export function Slide9WhyItMattersScreen({
       el.removeEventListener("pause", onPause);
       el.removeEventListener("ended", onEnded);
       el.pause();
-      try { el.currentTime = 0; } catch {}
-      setAudioPlaying(false);
-      stopWebAudio();
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
     };
   }, [effectiveAudioSrc, stepId]);
 
-  const toggleAudio = async () => {
+
+  const toggleAudio = () => {
+    const el = audioRef.current;
     const willPlay = !audioPlaying;
     setLiveAnnouncement(
       willPlay
@@ -606,64 +593,38 @@ export function Slide9WhyItMattersScreen({
         : isEs ? "Narración de audio pausada" : "Audio narration paused"
     );
     if (willPlay) {
-      try {
-        const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-        if (!audioCtxRef.current || audioCtxRef.current.state === "closed") {
-          audioCtxRef.current = new AudioCtx();
-        }
-        let ctx = audioCtxRef.current;
-        if (ctx.state !== "running") {
-          try {
-            await ctx.resume();
-          } catch {
-            audioCtxRef.current = new AudioCtx();
-            ctx = audioCtxRef.current;
-            if (ctx.state !== "running") await ctx.resume();
+      if (el && el.src && !el.src.endsWith(".undefined")) {
+        el.play().catch(() => {
+          if (typeof window !== "undefined" && "speechSynthesis" in window) {
+            const utt = new SpeechSynthesisUtterance(effectiveTranscript);
+            utt.lang = isEs ? "es-US" : "en-US";
+            utt.rate = 0.95;
+            utt.onstart = () => setAudioPlaying(true);
+            utt.onend = () => setAudioPlaying(false);
+            utt.onerror = () => setAudioPlaying(false);
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(utt);
           }
-        }
-        if (!stitchedBufferRef.current) {
-          const reqId = ++buildRequestIdRef.current;
-          let resolvedMed = medicationName;
-          if (!resolvedMed || !String(resolvedMed).trim()) {
-            try {
-              const cached = localStorage.getItem("penpal_progress");
-              if (cached) {
-                const parsed = JSON.parse(cached);
-                resolvedMed = parsed?.medicationName || parsed?.screen2_naming || "";
-              }
-            } catch {}
-          }
-          const clips = getSlide8Clips(resolvedMed, isEs);
-          const buffer = await buildStitchedBuffer(ctx, clips);
-          if (reqId !== buildRequestIdRef.current) return;
-          stitchedBufferRef.current = buffer;
-          if (ctx.state !== "running") await ctx.resume();
-        }
-        stopWebAudio();
-        const source = ctx.createBufferSource();
-        source.buffer = stitchedBufferRef.current;
-        source.connect(ctx.destination);
-        const offset = pauseOffsetRef.current;
-        source.onended = () => {
-          sourceNodeRef.current = null;
-          pauseOffsetRef.current = 0;
-          setAudioPlaying(false);
-        };
-        startedAtRef.current = ctx.currentTime - offset;
-        source.start(0, offset);
-        sourceNodeRef.current = source;
-        setAudioPlaying(true);
-      } catch {
-        setAudioPlaying(false);
+        });
+      } else if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        const utt = new SpeechSynthesisUtterance(effectiveTranscript);
+        utt.lang = isEs ? "es-US" : "en-US";
+        utt.rate = 0.95;
+        utt.onstart = () => setAudioPlaying(true);
+        utt.onend = () => setAudioPlaying(false);
+        utt.onerror = () => setAudioPlaying(false);
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utt);
       }
     } else {
-      if (audioCtxRef.current && sourceNodeRef.current) {
-        pauseOffsetRef.current = Math.max(0, audioCtxRef.current.currentTime - startedAtRef.current);
+      el?.pause();
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
       }
-      stopWebAudio();
       setAudioPlaying(false);
     }
   };
+
 
   const toggleCaptions = () => {
     const next = !showCaptions;
@@ -674,6 +635,7 @@ export function Slide9WhyItMattersScreen({
         : isEs ? "Subtítulos ocultados" : "Closed captions hidden"
     );
   };
+
 
   return (
     <div
@@ -687,10 +649,12 @@ export function Slide9WhyItMattersScreen({
     >
       <style dangerouslySetInnerHTML={{ __html: SLIDE9_CSS }} />
 
+
       {/* Screen Reader Live Region */}
       <div className="s9-sr-only" role="status" aria-live="polite" aria-atomic="true">
         {liveAnnouncement}
       </div>
+
 
       {/* Hidden HTML5 Audio */}
       <audio
@@ -701,18 +665,19 @@ export function Slide9WhyItMattersScreen({
         aria-hidden="true"
       />
 
+
       {/* ── Scale-locked desktop stage ── */}
       <div
         className="s9-stage"
-        style={!isMobile ? { zoom: scale } : undefined}
+        style={!isMobile ? { transform: `scale(${scale})` } : undefined}
       >
-        <div className="s9-stage-body">
-          {/* 1. Yellow Pill Title Badge */}
+        {/* 1. Yellow Pill Title Badge */}
         <div className="s9-badge">
           <h1 id="s9-heading" ref={headingRef} tabIndex={-1} className="s9-heading">
             {title}
           </h1>
         </div>
+
 
         {/* 2. Nurse Anna — left side gesturing toward text */}
         <div className="s9-nurse" aria-hidden="true">
@@ -724,9 +689,11 @@ export function Slide9WhyItMattersScreen({
           />
         </div>
 
+
         {/* 3. Right Content Column */}
         <div className="s9-content">
           <p className="s9-intro">{intro}</p>
+
 
           <ul className="s9-bullets">
             {bullets.map((bullet, idx) => (
@@ -736,13 +703,25 @@ export function Slide9WhyItMattersScreen({
               </li>
             ))}
           </ul>
-          </div>
         </div>
+
+
+        {/* Closed Captions Panel */}
+        {showCaptions && (
+          <div
+            className="s9-captions-panel"
+            role="region"
+            aria-label={isEs ? "Subtítulos de narración" : "Closed captions"}
+          >
+            <span className="s9-captions-tag" aria-hidden="true">CC</span>
+            <p className="s9-captions-text">{effectiveTranscript}</p>
+          </div>
+        )}
+
 
         {/* 4. Bottom Navigation & Audio Controls */}
         <footer
           className="s9-bottom-bar"
-          style={{ display: "none" }}
           role="toolbar"
           aria-label={isEs ? "Controles de navegación y audio" : "Slide navigation and media controls"}
         >
@@ -766,6 +745,7 @@ export function Slide9WhyItMattersScreen({
               {loading ? "..." : isEs ? "Siguiente" : "Next"}
             </button>
           </nav>
+
 
           <div className="s9-audio-controls">
             <button
@@ -816,6 +796,7 @@ export function Slide9WhyItMattersScreen({
                 </text>
               </svg>
             </button>
+
 
             <button
               type="button"
@@ -893,25 +874,13 @@ export function Slide9WhyItMattersScreen({
           </div>
         </footer>
       </div>
-      {showCaptions && (
-        <CaptionsPanel
-          text={effectiveTranscript}
-          onClose={() => setShowCaptions(false)}
-          isSpanish={isEs}
-        />
-      )}
-      <SlideFooter
-        isSpanish={isEs}
-        showCaptions={showCaptions}
-        audioPlaying={audioPlaying}
-        onToggleCaptions={toggleCaptions}
-        onToggleAudio={toggleAudio}
-        onBack={onBack}
-        onNext={onNext}
-        loading={loading}
-      />
     </div>
   );
 }
 
+
 export default Slide9WhyItMattersScreen;
+
+
+
+

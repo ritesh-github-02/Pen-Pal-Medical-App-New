@@ -1,8 +1,8 @@
 "use client";
 
+
 import React, { useRef, useEffect, useState } from "react";
-import { SlideFooter } from "./SlideFooter";
-import { CaptionsPanel } from "./CaptionsPanel";
+
 
 // ============================================================================
 // Types & Interfaces
@@ -19,11 +19,13 @@ export interface Slide10SurveyIntroScreenProps {
   variant?: "auto" | "desktop" | "mobile";
 }
 
+
 // ============================================================================
 // Constants & Vectors (matches reference tablet aspect 827x577 = 1.433)
 // ============================================================================
 const STAGE_W = 760;
 const STAGE_H = 530;
+
 
 // Wide smooth oval speech bubble on the right with crisp lower-left tail
 // pointing directly at Nurse Anna's outstretched hand (viewBox 0 0 492 256)
@@ -37,6 +39,7 @@ const BUBBLE_PATH_DESKTOP =
   "C 40 138, 44 68, 120 34 " +
   "C 168 14, 226 10, 286 10 Z";
 
+
 // Mobile portrait oval speech bubble with tail pointing down-left toward Nurse Anna
 const BUBBLE_PATH_MOBILE =
   "M 180 8 " +
@@ -47,6 +50,7 @@ const BUBBLE_PATH_MOBILE =
   "Q 76 214, 82 188 " +
   "C 28 170, 6 142, 6 106 " +
   "C 6 42, 65 8, 180 8 Z";
+
 
 // ============================================================================
 // Shared Mobile Layout CSS
@@ -64,7 +68,6 @@ const mobileLayoutCSS = (scope: string) => `
     min-height: 100% !important;
     border-radius: 0 !important;
     transform: none !important;
-    zoom: 1 !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -75,7 +78,6 @@ const mobileLayoutCSS = (scope: string) => `
     overflow: visible !important;
     background-color: transparent !important;
   }
-  ${scope} .s10b-stage-body { display: contents !important; min-height: 0 !important; }
   ${scope} .s10b-bubble {
     order: 1 !important;
     position: relative !important;
@@ -105,7 +107,7 @@ const mobileLayoutCSS = (scope: string) => `
     width: 78% !important;
   }
   ${scope} .s10b-bubble-text {
-    font-size: clamp(15px, 4.4vw, 18px) !important;
+    font-size: clamp(15px, 4.2vw, 18px) !important;
     line-height: 1.4 !important;
     text-align: center !important;
     text-wrap: balance !important;
@@ -144,7 +146,6 @@ const mobileLayoutCSS = (scope: string) => `
     position: static !important;
     order: 2 !important;
     transform: none !important;
-    zoom: 1 !important;
     width: 100% !important;
     gap: 14px !important;
     justify-content: space-between !important;
@@ -164,6 +165,7 @@ const mobileLayoutCSS = (scope: string) => `
   }
 `;
 
+
 // ============================================================================
 // Styles
 // ============================================================================
@@ -182,6 +184,7 @@ const SLIDE10_SURVEY_INTRO_CSS = `
   }
   .s10b-bubble-text:focus, .s10b-bubble-text:focus-visible { outline: none !important; }
 
+
   .s10b-root,
   .s10b-root *,
   .s10b-root *::before,
@@ -189,43 +192,35 @@ const SLIDE10_SURVEY_INTRO_CSS = `
     box-sizing: border-box;
   }
 
+
   /* ---- Root ---- */
   .s10b-root {
     position: relative;
     display: flex;
     flex: 1 1 0%;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
     width: 100%;
-    min-height: 100%;
-    height: auto;
+    height: 100%;
     min-height: 0;
     background-color: transparent;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    overflow-x: hidden;
-    overflow-y: auto;
+    overflow: hidden;
     color: #1d2423;
   }
+
 
   /* ---- Scale-locked desktop stage ---- */
   .s10b-stage {
     position: relative;
     width: ${STAGE_W}px;
-    min-height: ${STAGE_H}px;
-    height: auto;
+    height: ${STAGE_H}px;
     flex: none;
     transform-origin: center center;
     background-color: transparent;
-    margin: auto 0;
-    display: flex;
-    flex-direction: column;
-    overflow: visible;
+    overflow: hidden;
   }
-  .s10b-stage-body {
-    position: relative;
-    min-height: 446px;
-    flex: 1 0 auto;
-  }
+
 
   /* ---- 1. Nurse Anna on Left gesturing right toward bubble ---- */
   .s10b-nurse {
@@ -249,6 +244,7 @@ const SLIDE10_SURVEY_INTRO_CSS = `
     display: block;
     user-select: none;
   }
+
 
   /* ---- 2. Large Mint-Teal Speech Bubble on Right ---- */
   .s10b-bubble {
@@ -299,12 +295,13 @@ const SLIDE10_SURVEY_INTRO_CSS = `
     display: block;
   }
 
+
   /* ---- 3. Bottom Bar (matches Slides 2–9 pixel-for-pixel) ---- */
   .s10b-bottom-bar {
-    position: relative;
-    width: 100%;
-    flex: none;
-    margin-top: 10px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
     height: 74px;
     display: flex;
     align-items: center;
@@ -312,6 +309,7 @@ const SLIDE10_SURVEY_INTRO_CSS = `
     z-index: 20;
     padding: 0 24px;
   }
+
 
   .s10b-nav-center {
     display: flex;
@@ -347,6 +345,7 @@ const SLIDE10_SURVEY_INTRO_CSS = `
   .s10b-btn-next { background-color: #f9fa9a; color: #142724; border-color: #3c7c87; }
   .s10b-btn-next:hover:not(:disabled) { background-color: #f2f380; }
 
+
   /* Audio controls — bottom-right */
   .s10b-audio-controls {
     position: absolute;
@@ -374,10 +373,13 @@ const SLIDE10_SURVEY_INTRO_CSS = `
   }
   .s10b-audio-btn:hover { transform: scale(1.08); opacity: 0.85; }
 
+
   /* Closed Captions Panel */
   .s10b-captions-panel {
-    position: relative;
-    margin: 14px 52px 0;
+    position: absolute;
+    bottom: 66px;
+    left: 52px;
+    right: 52px;
     background: #143833;
     color: #fff;
     border: 1.5px solid #bddfd8;
@@ -402,6 +404,7 @@ const SLIDE10_SURVEY_INTRO_CSS = `
   }
   .s10b-captions-text { font-size: 13.5px; line-height: 1.4; margin: 0; font-weight: 500; color: #fff; }
 
+
   /* ================================================================
      MOBILE LAYOUT  (is-mobile class  OR  ≤767px viewport)
      ================================================================ */
@@ -409,6 +412,7 @@ const SLIDE10_SURVEY_INTRO_CSS = `
     ${mobileLayoutCSS(".s10b-root:not(.is-desktop)")}
   }
   ${mobileLayoutCSS(".s10b-root.is-mobile")}
+
 
   /* Reduced motion */
   @media (prefers-reduced-motion: reduce) {
@@ -419,6 +423,7 @@ const SLIDE10_SURVEY_INTRO_CSS = `
     }
   }
 `;
+
 
 // ============================================================================
 // Main Component: Slide10SurveyIntroScreen (Slide 10 in flow)
@@ -438,15 +443,18 @@ export function Slide10SurveyIntroScreen({
   const headingRef = useRef<HTMLHeadingElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
+
   const [scale, setScale] = useState<number>(1);
   const [audioPlaying, setAudioPlaying] = useState<boolean>(false);
   const [showCaptions, setShowCaptions] = useState<boolean>(false);
   const [liveAnnouncement, setLiveAnnouncement] = useState<string>("");
 
+
   const isEs = (locale ?? "").startsWith("es") || isSpanish;
   const isMobile = variant === "mobile";
   const isDesktop = variant === "desktop";
   const variantClass = isMobile ? " is-mobile" : isDesktop ? " is-desktop" : "";
+
 
   // Focus heading on mount (WCAG 2.4.3)
   useEffect(() => {
@@ -454,10 +462,12 @@ export function Slide10SurveyIntroScreen({
     return () => clearTimeout(timer);
   }, []);
 
+
   // Scale-locked stage — proportionally fills desktop tablet frame
   useEffect(() => {
     const el = rootRef.current;
     if (!el || typeof ResizeObserver === "undefined") return;
+
 
     const update = () => {
       if (variant === "mobile" || (variant !== "desktop" && window.innerWidth < 768)) {
@@ -471,6 +481,7 @@ export function Slide10SurveyIntroScreen({
       setScale(Math.min(safeW / STAGE_W, safeH / STAGE_H));
     };
 
+
     update();
     const ro = new ResizeObserver(update);
     ro.observe(el);
@@ -480,6 +491,7 @@ export function Slide10SurveyIntroScreen({
       window.removeEventListener("resize", update);
     };
   }, [variant]);
+
 
   // Escape dismisses captions (WCAG 1.4.13)
   useEffect(() => {
@@ -493,16 +505,20 @@ export function Slide10SurveyIntroScreen({
     return () => window.removeEventListener("keydown", handleKey);
   }, [showCaptions, isEs]);
 
-  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
-  const effectiveAudioSrc = isEs
-    ? `${basePath}/audio/es/slides/slide10_es.mp3`
-    : `${basePath}/audio/en/slides/slide10_en.mp3`;
+
+  const effectiveAudioSrc =
+    audioSrc ||
+    (isEs
+      ? "/audio/exported/screen6_survey_intro_es.mp3"
+      : "/audio/exported/screen6_survey_intro_en.mp3");
+
 
   const effectiveTranscript =
     transcriptText ||
     (isEs
-      ? "El siguiente grupo de preguntas puede ayudarle a usted y al médico a determinar qué es lo mejor para su hijo."
+      ? "El siguiente conjunto de preguntas puede ayudarlo a usted y al médico a decidir qué es lo mejor para su hijo."
       : "The next set of questions can help you and the doctor see what\u2019s best for your child.");
+
 
   // Sync audio element events & clean up on unmount / step change
   useEffect(() => {
@@ -519,10 +535,12 @@ export function Slide10SurveyIntroScreen({
       el.removeEventListener("pause", onPause);
       el.removeEventListener("ended", onEnded);
       el.pause();
-      try { el.currentTime = 0; } catch {}
-      setAudioPlaying(false);
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
     };
   }, [effectiveAudioSrc, stepId]);
+
 
   const toggleAudio = () => {
     const el = audioRef.current;
@@ -534,13 +552,37 @@ export function Slide10SurveyIntroScreen({
     );
     if (willPlay) {
       if (el && el.src && !el.src.endsWith(".undefined")) {
-        el.play().catch(() => setAudioPlaying(false));
+        el.play().catch(() => {
+          if (typeof window !== "undefined" && "speechSynthesis" in window) {
+            const utt = new SpeechSynthesisUtterance(effectiveTranscript);
+            utt.lang = isEs ? "es-US" : "en-US";
+            utt.rate = 0.95;
+            utt.onstart = () => setAudioPlaying(true);
+            utt.onend = () => setAudioPlaying(false);
+            utt.onerror = () => setAudioPlaying(false);
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(utt);
+          }
+        });
+      } else if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        const utt = new SpeechSynthesisUtterance(effectiveTranscript);
+        utt.lang = isEs ? "es-US" : "en-US";
+        utt.rate = 0.95;
+        utt.onstart = () => setAudioPlaying(true);
+        utt.onend = () => setAudioPlaying(false);
+        utt.onerror = () => setAudioPlaying(false);
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utt);
       }
     } else {
       el?.pause();
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
       setAudioPlaying(false);
     }
   };
+
 
   const toggleCaptions = () => {
     const next = !showCaptions;
@@ -551,6 +593,7 @@ export function Slide10SurveyIntroScreen({
         : isEs ? "Subtítulos ocultados" : "Closed captions hidden"
     );
   };
+
 
   return (
     <div
@@ -564,10 +607,12 @@ export function Slide10SurveyIntroScreen({
     >
       <style dangerouslySetInnerHTML={{ __html: SLIDE10_SURVEY_INTRO_CSS }} />
 
+
       {/* Screen Reader Live Region */}
       <div className="s10b-sr-only" role="status" aria-live="polite" aria-atomic="true">
         {liveAnnouncement}
       </div>
+
 
       {/* Hidden HTML5 Audio */}
       <audio
@@ -578,12 +623,12 @@ export function Slide10SurveyIntroScreen({
         aria-hidden="true"
       />
 
+
       {/* ── Scale-locked desktop stage ── */}
       <div
         className="s10b-stage"
-        style={!isMobile ? { zoom: scale } : undefined}
+        style={!isMobile ? { transform: `scale(${scale})` } : undefined}
       >
-        <div className="s10b-stage-body">
         {/* 1. Nurse Anna on Left gesturing right toward bubble */}
         <div className="s10b-nurse" aria-hidden="true">
           <img
@@ -593,6 +638,7 @@ export function Slide10SurveyIntroScreen({
             draggable={false}
           />
         </div>
+
 
         {/* 2. Large Mint-Teal Speech Bubble on Right */}
         <figure
@@ -627,6 +673,7 @@ export function Slide10SurveyIntroScreen({
             />
           </svg>
 
+
           {/* Mobile SVG (Tail pointing down-left toward Nurse Anna below) */}
           <svg
             className="s10b-bubble-mobile-svg"
@@ -654,13 +701,14 @@ export function Slide10SurveyIntroScreen({
             />
           </svg>
 
+
           <div className="s10b-bubble-text-wrap">
             <h1 id="s10b-heading" ref={headingRef} tabIndex={-1} className="s10b-bubble-text">
               {isEs ? (
                 <>
-                  <span className="s10b-bubble-line">El siguiente grupo de preguntas</span>{" "}
-                  <span className="s10b-bubble-line">puede ayudarle a usted y al médico</span>{" "}
-                  <span className="s10b-bubble-line">a determinar qué es lo mejor para su hijo.</span>
+                  <span className="s10b-bubble-line">El siguiente conjunto de preguntas</span>{" "}
+                  <span className="s10b-bubble-line">puede ayudarlo a usted y al médico</span>{" "}
+                  <span className="s10b-bubble-line">a decidir qué es mejor para su hijo.</span>
                 </>
               ) : (
                 <>
@@ -673,15 +721,23 @@ export function Slide10SurveyIntroScreen({
           </div>
         </figure>
 
-        </div>
 
         {/* Closed Captions Panel */}
-        
+        {showCaptions && (
+          <div
+            className="s10b-captions-panel"
+            role="region"
+            aria-label={isEs ? "Subtítulos de narración" : "Closed captions"}
+          >
+            <span className="s10b-captions-tag" aria-hidden="true">CC</span>
+            <p className="s10b-captions-text">{effectiveTranscript}</p>
+          </div>
+        )}
+
 
         {/* 3. Bottom Navigation & Audio Controls */}
         <footer
           className="s10b-bottom-bar"
-          style={{ display: "none" }}
           role="toolbar"
           aria-label={isEs ? "Controles de navegación y audio" : "Slide navigation and media controls"}
         >
@@ -705,6 +761,7 @@ export function Slide10SurveyIntroScreen({
               {loading ? "..." : isEs ? "Siguiente" : "Next"}
             </button>
           </nav>
+
 
           <div className="s10b-audio-controls">
             <button
@@ -755,6 +812,7 @@ export function Slide10SurveyIntroScreen({
                 </text>
               </svg>
             </button>
+
 
             <button
               type="button"
@@ -832,25 +890,13 @@ export function Slide10SurveyIntroScreen({
           </div>
         </footer>
       </div>
-      {showCaptions && (
-        <CaptionsPanel
-          text={effectiveTranscript}
-          onClose={() => setShowCaptions(false)}
-          isSpanish={isSpanish}
-        />
-      )}
-      <SlideFooter
-        isSpanish={isEs}
-        showCaptions={showCaptions}
-        audioPlaying={audioPlaying}
-        onToggleCaptions={toggleCaptions}
-        onToggleAudio={toggleAudio}
-        onBack={onBack}
-        onNext={onNext}
-        loading={loading}
-      />
     </div>
   );
 }
 
+
 export default Slide10SurveyIntroScreen;
+
+
+
+

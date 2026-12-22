@@ -1,8 +1,8 @@
 "use client";
 
+
 import React, { useRef, useEffect, useState } from "react";
-import { SlideFooter } from "./SlideFooter";
-import { CaptionsPanel } from "./CaptionsPanel";
+
 
 // ============================================================================
 // Types & Interfaces
@@ -20,11 +20,13 @@ export interface Slide8MilestoneScreenProps {
   transcriptText?: string;
 }
 
+
 // ============================================================================
 // Constants & Vectors (matches reference tablet aspect 827x577 = 1.433)
 // ============================================================================
 const STAGE_W = 760;
 const STAGE_H = 530;
+
 
 // Large wider & taller oval speech bubble on the left with smooth curved lower-right tail
 // pointing toward Nurse Anna's raised hand (viewBox 0 0 472 312)
@@ -38,6 +40,7 @@ const BUBBLE_PATH_DESKTOP =
   "C 454 166, 452 84, 382 40 " +
   "C 338 14, 284 8, 228 8 Z";
 
+
 // Mobile portrait taller/rounder oval speech bubble with smooth tail pointing down-right
 const BUBBLE_PATH_MOBILE =
   "M 180 8 " +
@@ -48,6 +51,7 @@ const BUBBLE_PATH_MOBILE =
   "Q 290 230, 284 200 " +
   "C 336 182, 354 152, 354 116 " +
   "C 354 46, 298 8, 180 8 Z";
+
 
 // ============================================================================
 // Shared Mobile Layout CSS
@@ -65,7 +69,6 @@ const mobileLayoutCSS = (scope: string) => `
     min-height: 100% !important;
     border-radius: 0 !important;
     transform: none !important;
-    zoom: 1 !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -76,7 +79,6 @@ const mobileLayoutCSS = (scope: string) => `
     overflow: visible !important;
     background-color: transparent !important;
   }
-  ${scope} .s8-stage-body { display: contents !important; min-height: 0 !important; }
   ${scope} .s8-bubble {
     order: 1 !important;
     position: relative !important;
@@ -106,11 +108,8 @@ const mobileLayoutCSS = (scope: string) => `
     width: 82% !important;
   }
   ${scope} .s8-heading {
-    font-size: clamp(15.5px, 4.37vw, 18px) !important;
+    font-size: clamp(15.5px, 4.3vw, 18px) !important;
     line-height: 1.42 !important;
-  }
-  ${scope} .s8-heading--es {
-    font-size: 3.9vw !important;
   }
   ${scope} .s8-nurse {
     order: 2 !important;
@@ -143,7 +142,6 @@ const mobileLayoutCSS = (scope: string) => `
     position: static !important;
     order: 2 !important;
     transform: none !important;
-    zoom: 1 !important;
     width: 100% !important;
     gap: 14px !important;
     justify-content: space-between !important;
@@ -163,6 +161,7 @@ const mobileLayoutCSS = (scope: string) => `
   }
 `;
 
+
 // ============================================================================
 // Styles
 // ============================================================================
@@ -181,6 +180,7 @@ const SLIDE8_CSS = `
   }
   .s8-heading:focus, .s8-heading:focus-visible { outline: none !important; }
 
+
   .s8-root,
   .s8-root *,
   .s8-root *::before,
@@ -188,43 +188,35 @@ const SLIDE8_CSS = `
     box-sizing: border-box;
   }
 
+
   /* ---- Root ---- */
   .s8-root {
     position: relative;
     display: flex;
     flex: 1 1 0%;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
     width: 100%;
-    min-height: 100%;
-    height: auto;
+    height: 100%;
     min-height: 0;
     background-color: transparent;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    overflow-x: hidden;
-    overflow-y: auto;
+    overflow: hidden;
     color: #1d2423;
   }
+
 
   /* ---- Scale-locked desktop stage ---- */
   .s8-stage {
     position: relative;
     width: ${STAGE_W}px;
-    min-height: ${STAGE_H}px;
-    height: auto;
+    height: ${STAGE_H}px;
     flex: none;
     transform-origin: center center;
     background-color: transparent;
-    margin: auto 0;
-    display: flex;
-    flex-direction: column;
-    overflow: visible;
+    overflow: hidden;
   }
-  .s8-stage-body {
-    position: relative;
-    min-height: 446px;
-    flex: 1 0 auto;
-  }
+
 
   /* ---- 1. Large Mint-Teal Speech Bubble on Left ---- */
   .s8-bubble {
@@ -277,6 +269,7 @@ const SLIDE8_CSS = `
     text-align: center;
   }
 
+
   /* ---- 2. Nurse Anna holding bottle on Right ---- */
   .s8-nurse {
     position: absolute;
@@ -300,12 +293,13 @@ const SLIDE8_CSS = `
     user-select: none;
   }
 
+
   /* ---- 3. Bottom Bar (matches Slides 2–6 pixel-for-pixel) ---- */
   .s8-bottom-bar {
-    position: relative;
-    width: 100%;
-    flex: none;
-    margin-top: 10px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
     height: 74px;
     display: flex;
     align-items: center;
@@ -313,6 +307,7 @@ const SLIDE8_CSS = `
     z-index: 20;
     padding: 0 24px;
   }
+
 
   .s8-nav-center {
     display: flex;
@@ -348,6 +343,7 @@ const SLIDE8_CSS = `
   .s8-btn-next { background-color: #f9fa9a; color: #142724; border-color: #3c7c87; }
   .s8-btn-next:hover:not(:disabled) { background-color: #f2f380; }
 
+
   /* Audio controls — bottom-right */
   .s8-audio-controls {
     position: absolute;
@@ -375,10 +371,13 @@ const SLIDE8_CSS = `
   }
   .s8-audio-btn:hover { transform: scale(1.08); opacity: 0.85; }
 
+
   /* Closed Captions Panel */
   .s8-captions-panel {
-    position: relative;
-    margin: 14px 52px 0;
+    position: absolute;
+    bottom: 66px;
+    left: 52px;
+    right: 52px;
     background: #143833;
     color: #fff;
     border: 1.5px solid #bddfd8;
@@ -403,6 +402,7 @@ const SLIDE8_CSS = `
   }
   .s8-captions-text { font-size: 13.5px; line-height: 1.4; margin: 0; font-weight: 500; color: #fff; }
 
+
   /* ================================================================
      MOBILE LAYOUT  (is-mobile class  OR  ≤767px viewport)
      ================================================================ */
@@ -410,6 +410,7 @@ const SLIDE8_CSS = `
     ${mobileLayoutCSS(".s8-root:not(.is-desktop)")}
   }
   ${mobileLayoutCSS(".s8-root.is-mobile")}
+
 
   /* Reduced motion */
   @media (prefers-reduced-motion: reduce) {
@@ -420,6 +421,7 @@ const SLIDE8_CSS = `
     }
   }
 `;
+
 
 // ============================================================================
 // Main Component: Slide8MilestoneScreen (Slide 7 in flow)
@@ -439,17 +441,21 @@ export function Slide8MilestoneScreen({
   const headingRef = useRef<HTMLHeadingElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
+
   const [scale, setScale] = useState<number>(1);
   const [audioPlaying, setAudioPlaying] = useState<boolean>(false);
   const [showCaptions, setShowCaptions] = useState<boolean>(false);
   const [liveAnnouncement, setLiveAnnouncement] = useState<string>("");
 
+
   const activeLocale = locale || (isSpanish ? "es" : "en");
   const isEs = activeLocale.startsWith("es") || isSpanish;
+
 
   const isMobile = variant === "mobile";
   const isDesktop = variant === "desktop";
   const variantClass = isMobile ? " is-mobile" : isDesktop ? " is-desktop" : "";
+
 
   // Focus heading on mount (WCAG 2.4.3)
   useEffect(() => {
@@ -457,10 +463,12 @@ export function Slide8MilestoneScreen({
     return () => clearTimeout(timer);
   }, []);
 
+
   // Scale-locked stage — proportionally fills desktop tablet frame
   useEffect(() => {
     const el = rootRef.current;
     if (!el || typeof ResizeObserver === "undefined") return;
+
 
     const update = () => {
       if (variant === "mobile" || (variant !== "desktop" && window.innerWidth < 768)) {
@@ -474,6 +482,7 @@ export function Slide8MilestoneScreen({
       setScale(Math.min(safeW / STAGE_W, safeH / STAGE_H));
     };
 
+
     update();
     const ro = new ResizeObserver(update);
     ro.observe(el);
@@ -483,6 +492,7 @@ export function Slide8MilestoneScreen({
       window.removeEventListener("resize", update);
     };
   }, [variant]);
+
 
   // Escape dismisses captions (WCAG 1.4.13)
   useEffect(() => {
@@ -496,16 +506,18 @@ export function Slide8MilestoneScreen({
     return () => window.removeEventListener("keydown", handleKey);
   }, [showCaptions, isEs]);
 
-  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
-  const effectiveAudioSrc = isEs
-    ? `${basePath}/audio/es/slides/slide7_es.mp3`
-    : `${basePath}/audio/en/slides/slide7_en.mp3`;
+
+  const effectiveAudioSrc =
+    audioSrc ||
+    (isEs ? "/audio/exported/slide8_milestone_es.mp3" : "/audio/exported/slide8_milestone_en.mp3");
+
 
   const effectiveTranscript =
     transcriptText ||
     (isEs
-      ? "¡Buen trabajo! ¡Ahora ya sabe lo que es cierto sobre las alergias a la penicilina!"
+      ? "¡Buen trabajo! ¡Ahora ya sabe lo que es verdad sobre las alergias a la penicilina!"
       : "Great job! Now you know what is true about penicillin allergies!");
+
 
   // Sync audio element events & clean up on unmount / step change
   useEffect(() => {
@@ -522,10 +534,12 @@ export function Slide8MilestoneScreen({
       el.removeEventListener("pause", onPause);
       el.removeEventListener("ended", onEnded);
       el.pause();
-      try { el.currentTime = 0; } catch {}
-      setAudioPlaying(false);
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
     };
   }, [effectiveAudioSrc, stepId]);
+
 
   const toggleAudio = () => {
     const el = audioRef.current;
@@ -537,13 +551,37 @@ export function Slide8MilestoneScreen({
     );
     if (willPlay) {
       if (el && el.src && !el.src.endsWith(".undefined")) {
-        el.play().catch(() => setAudioPlaying(false));
+        el.play().catch(() => {
+          if (typeof window !== "undefined" && "speechSynthesis" in window) {
+            const utt = new SpeechSynthesisUtterance(effectiveTranscript);
+            utt.lang = isEs ? "es-US" : "en-US";
+            utt.rate = 0.95;
+            utt.onstart = () => setAudioPlaying(true);
+            utt.onend = () => setAudioPlaying(false);
+            utt.onerror = () => setAudioPlaying(false);
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(utt);
+          }
+        });
+      } else if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        const utt = new SpeechSynthesisUtterance(effectiveTranscript);
+        utt.lang = isEs ? "es-US" : "en-US";
+        utt.rate = 0.95;
+        utt.onstart = () => setAudioPlaying(true);
+        utt.onend = () => setAudioPlaying(false);
+        utt.onerror = () => setAudioPlaying(false);
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utt);
       }
     } else {
       el?.pause();
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
       setAudioPlaying(false);
     }
   };
+
 
   const toggleCaptions = () => {
     const next = !showCaptions;
@@ -554,6 +592,7 @@ export function Slide8MilestoneScreen({
         : isEs ? "Subtítulos ocultados" : "Closed captions hidden"
     );
   };
+
 
   return (
     <div
@@ -567,10 +606,12 @@ export function Slide8MilestoneScreen({
     >
       <style dangerouslySetInnerHTML={{ __html: SLIDE8_CSS }} />
 
+
       {/* Screen Reader Live Region */}
       <div className="s8-sr-only" role="status" aria-live="polite" aria-atomic="true">
         {liveAnnouncement}
       </div>
+
 
       {/* Hidden HTML5 Audio */}
       <audio
@@ -581,12 +622,12 @@ export function Slide8MilestoneScreen({
         aria-hidden="true"
       />
 
+
       {/* ── Scale-locked desktop stage ── */}
       <div
         className="s8-stage"
-        style={!isMobile ? { zoom: scale } : undefined}
+        style={!isMobile ? { transform: `scale(${scale})` } : undefined}
       >
-        <div className="s8-stage-body">
         {/* 1. Large Mint-Teal Speech Bubble on Left */}
         <figure
           className="s8-bubble"
@@ -620,6 +661,7 @@ export function Slide8MilestoneScreen({
             />
           </svg>
 
+
           {/* Mobile SVG (Tail pointing down-right toward Nurse Anna below) */}
           <svg
             className="s8-bubble-mobile-svg"
@@ -647,8 +689,9 @@ export function Slide8MilestoneScreen({
             />
           </svg>
 
+
           <div className="s8-bubble-text-wrap">
-            <h1 ref={headingRef} tabIndex={-1} className={`s8-heading${isEs ? " s8-heading--es" : ""}`} id="slide8-heading">
+            <h1 ref={headingRef} tabIndex={-1} className="s8-heading" id="slide8-heading">
               {isEs ? (
                 <>
                   <span className="s8-heading-line">¡Buen trabajo! ¡Ahora ya sabe lo que</span>
@@ -664,6 +707,7 @@ export function Slide8MilestoneScreen({
           </div>
         </figure>
 
+
         {/* 2. Nurse Anna on Right holding bottle */}
         <div className="s8-nurse" aria-hidden="true">
           <img
@@ -674,15 +718,23 @@ export function Slide8MilestoneScreen({
           />
         </div>
 
-        </div>
 
         {/* Closed Captions Panel */}
-        
+        {showCaptions && (
+          <div
+            className="s8-captions-panel"
+            role="region"
+            aria-label={isEs ? "Subtítulos de narración" : "Closed captions"}
+          >
+            <span className="s8-captions-tag" aria-hidden="true">CC</span>
+            <p className="s8-captions-text">{effectiveTranscript}</p>
+          </div>
+        )}
+
 
         {/* 3. Bottom Navigation & Audio Controls */}
         <footer
           className="s8-bottom-bar"
-          style={{ display: "none" }}
           role="toolbar"
           aria-label={isEs ? "Controles de navegación y audio" : "Slide navigation and media controls"}
         >
@@ -706,6 +758,7 @@ export function Slide8MilestoneScreen({
               {loading ? "..." : isEs ? "Siguiente" : "Next"}
             </button>
           </nav>
+
 
           <div className="s8-audio-controls">
             <button
@@ -756,6 +809,7 @@ export function Slide8MilestoneScreen({
                 </text>
               </svg>
             </button>
+
 
             <button
               type="button"
@@ -833,25 +887,13 @@ export function Slide8MilestoneScreen({
           </div>
         </footer>
       </div>
-      {showCaptions && (
-        <CaptionsPanel
-          text={effectiveTranscript}
-          onClose={() => setShowCaptions(false)}
-          isSpanish={isSpanish}
-        />
-      )}
-      <SlideFooter
-        isSpanish={isEs}
-        showCaptions={showCaptions}
-        audioPlaying={audioPlaying}
-        onToggleCaptions={toggleCaptions}
-        onToggleAudio={toggleAudio}
-        onBack={onBack}
-        onNext={onNext}
-        loading={loading}
-      />
     </div>
   );
 }
 
+
 export default Slide8MilestoneScreen;
+
+
+
+

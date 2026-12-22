@@ -1,16 +1,19 @@
 "use client";
 
+
 import React, { useRef, useEffect, useState } from "react";
 import { SlideFooter } from "./SlideFooter";
 import { CaptionsPanel } from "./CaptionsPanel";
 import { resolveMedicineToken, MEDICINE_OPTIONS } from "@/lib/token-engine";
 import { buildStitchedBuffer, getSlide17Clips } from "@/lib/stitched-audio";
 
+
 // ============================================================================
 // Constants (matches reference tablet aspect 827x577 = 1.433)
 // ============================================================================
 const STAGE_W = 760;
 const STAGE_H = 530;
+
 
 export interface Slide21WhatNowScreenProps {
   variant?: "auto" | "desktop" | "mobile";
@@ -31,6 +34,7 @@ export interface Slide21WhatNowScreenProps {
   transcriptText?: string;
 }
 
+
 const BULLETS = [
   {
     en: "The test can help you learn the truth about your child’s past reaction.",
@@ -41,6 +45,7 @@ const BULLETS = [
     es: "La prueba puede ayudar a su hijo a recibir un mejor medicamento en el futuro.",
   },
 ];
+
 
 const mobileLayoutCSS = (scope: string) => `
   ${scope} {
@@ -134,6 +139,7 @@ const mobileLayoutCSS = (scope: string) => `
   ${scope} .s21-captions-panel { position: static !important; width: 100% !important; max-width: 360px !important; margin: 0 auto !important; bottom: auto !important; }
 `;
 
+
 const SLIDE21_CSS = `
   .s21-root button:focus-visible,
   .s21-root [tabindex="0"]:focus-visible {
@@ -142,7 +148,9 @@ const SLIDE21_CSS = `
   }
   .s21-badge-title:focus, .s21-badge-title:focus-visible { outline: none !important; }
 
+
   .s21-root, .s21-root *, .s21-root *::before, .s21-root *::after { box-sizing: border-box; }
+
 
   .s21-root {
     position: relative;
@@ -160,6 +168,7 @@ const SLIDE21_CSS = `
     overflow-y: auto;
     color: #1d2423;
   }
+
 
   .s21-stage {
     position: relative;
@@ -179,6 +188,7 @@ const SLIDE21_CSS = `
     min-height: 446px;
     flex: 1 0 auto;
   }
+
 
   /* ---- 1. Top-Left Yellow Pill Badge "What Now?" ---- */
   .s21-badge {
@@ -207,6 +217,7 @@ const SLIDE21_CSS = `
     color: #1d2423;
     outline: none;
   }
+
 
   /* ---- 2. Intro Copy & 2 Bullets ---- */
   .s21-copy-block {
@@ -242,6 +253,7 @@ const SLIDE21_CSS = `
   .s21-bullet::marker {
     color: #1d2423;
   }
+
 
   /* ---- 3. Doctor Consultation Illustration ---- */
   .s21-figure {
@@ -284,6 +296,7 @@ const SLIDE21_CSS = `
     }
   }
 
+
   /* ---- Captions Drawer ---- */
   .s21-captions-panel {
     position: relative;
@@ -311,6 +324,7 @@ const SLIDE21_CSS = `
     letter-spacing: 0.05em;
   }
   .s21-captions-text { font-size: 13.5px; line-height: 1.4; margin: 0; font-weight: 500; color: #fff; }
+
 
   /* ---- 4. Unified Bottom Bar ---- */
   .s21-bottom-bar {
@@ -356,6 +370,7 @@ const SLIDE21_CSS = `
   .s21-btn-next:hover:not(:disabled) { background-color: #f5f77a; }
   .s21-btn-nav:disabled { opacity: 0.48; cursor: not-allowed; }
 
+
   .s21-audio-controls {
     position: absolute;
     right: 52px;
@@ -383,11 +398,13 @@ const SLIDE21_CSS = `
   .s21-icon-btn:active { transform: scale(0.95); }
   .s21-icon-btn[aria-pressed="true"] { background-color: transparent; }
 
+
   ${mobileLayoutCSS(".s21-root.is-mobile")}
   @media (max-width: 767px) {
     ${mobileLayoutCSS(".s21-root:not(.is-desktop)")}
   }
 `;
+
 
 export function Slide21WhatNowScreen({
   variant = "auto",
@@ -406,9 +423,11 @@ export function Slide21WhatNowScreen({
   const headingRef = useRef<HTMLHeadingElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
+
   const [scale, setScale] = useState(1);
   const [isPlaying, setIsPlaying] = useState(false);
   const [captionsOpen, setCaptionsOpen] = useState(false);
+
 
   // Scale-locked desktop stage
   useEffect(() => {
@@ -431,10 +450,12 @@ export function Slide21WhatNowScreen({
     return () => window.removeEventListener("resize", update);
   }, []);
 
+
   useEffect(() => {
     const timer = setTimeout(() => headingRef.current?.focus(), 50);
     return () => clearTimeout(timer);
   }, []);
+
 
   const audioCtxRef = useRef<AudioContext | null>(null);
   const sourceNodeRef = useRef<AudioBufferSourceNode | null>(null);
@@ -442,6 +463,7 @@ export function Slide21WhatNowScreen({
   const buildRequestIdRef = useRef(0);
   const pauseOffsetRef = useRef(0);
   const startedAtRef = useRef(0);
+
 
   const stopWebAudio = () => {
     try {
@@ -454,6 +476,7 @@ export function Slide21WhatNowScreen({
     } catch {}
   };
 
+
   useEffect(() => {
     buildRequestIdRef.current += 1;
     stitchedBufferRef.current = null;
@@ -462,6 +485,7 @@ export function Slide21WhatNowScreen({
     setIsPlaying(false);
   }, [medicationName, isSpanish]);
 
+
   useEffect(() => {
     return () => {
       audioRef.current?.pause();
@@ -469,26 +493,32 @@ export function Slide21WhatNowScreen({
     };
   }, []);
 
+
   const localizedMedName = isSpanish && medicationName
     ? (MEDICINE_OPTIONS.find((m) => m.value.toLowerCase() === medicationName.trim().toLowerCase())?.labelEs.replace(/"/g, "") || medicationName)
     : medicationName;
+
 
   const rawTitle = isSpanish
     ? "Si su hijo se sometió a pruebas formales de alergia a [name], aquí tiene dos razones para considerar hacer las pruebas de alergia ahora."
     : "If your child was not given formal [name] allergy testing, here are two reasons to consider allergy testing now.";
 
+
   const titleText = resolveMedicineToken(rawTitle, localizedMedName, isSpanish);
   const bottleLabelText = resolveMedicineToken("[name]", localizedMedName, isSpanish);
+
 
   const effectiveAudioSrc =
     audioSrc ||
     (isSpanish ? "/audio/es/step-21.mp3" : "/audio/en/step-21.mp3");
+
 
   const effectiveTranscript =
     transcriptText ||
     (isSpanish
       ? `¿Y ahora? ${titleText}`
       : `What Now? ${titleText}`);
+
 
   const stopAudio = () => {
     if (audioRef.current) {
@@ -499,6 +529,7 @@ export function Slide21WhatNowScreen({
     stopWebAudio();
     setIsPlaying(false);
   };
+
 
   const handleTogglePlay = async () => {
     if (isPlaying) {
@@ -561,11 +592,13 @@ export function Slide21WhatNowScreen({
     }
   };
 
+
   const handleNext = () => {
     stopAudio();
     if (onNext) onNext();
     else navProps?.onNext();
   };
+
 
   const handleBack = () => {
     stopAudio();
@@ -573,7 +606,9 @@ export function Slide21WhatNowScreen({
     else navProps?.onBack();
   };
 
+
   const isLoading = loading || navProps?.loading || false;
+
 
   const variantClass =
     variant === "mobile"
@@ -582,9 +617,11 @@ export function Slide21WhatNowScreen({
         ? " is-desktop"
         : "";
 
+
   return (
     <div id="slide-content" ref={rootRef} className={`s21-root${variantClass}`} data-step-id={stepId || "slide21_what_now"}>
       <style>{SLIDE21_CSS}</style>
+
 
       <audio
         ref={audioRef}
@@ -592,6 +629,7 @@ export function Slide21WhatNowScreen({
         preload="none"
         onEnded={() => setIsPlaying(false)}
       />
+
 
       <div
         className="s21-stage"
@@ -610,9 +648,11 @@ export function Slide21WhatNowScreen({
           </h2>
         </div>
 
+
         {/* 2. Intro Copy & 2 Bullets */}
         <div className="s21-copy-block">
           <h1 className="s21-heading">{titleText}</h1>
+
 
           <ul className="s21-bullets" aria-label={titleText}>
             {BULLETS.map((b) => {
@@ -629,6 +669,7 @@ export function Slide21WhatNowScreen({
             })}
           </ul>
         </div>
+
 
         {/* 3. Doctor Consultation Illustration */}
         <figure className="s21-figure" aria-hidden="true">
@@ -687,10 +728,13 @@ export function Slide21WhatNowScreen({
           </svg>
         </figure>
 
+
         {/* Captions Drawer */}
         </div>
 
-        
+
+       
+
 
         {/* 4. Unified Bottom Bar */}
         <div className="s21-bottom-bar" style={{ display: "none" }}>
@@ -714,6 +758,7 @@ export function Slide21WhatNowScreen({
               {isSpanish ? "Siguiente" : "Next"}
             </button>
           </div>
+
 
           <div className="s21-audio-controls">
             <button
@@ -750,6 +795,7 @@ export function Slide21WhatNowScreen({
                 </text>
               </svg>
             </button>
+
 
             <button
               type="button"
@@ -810,4 +856,9 @@ export function Slide21WhatNowScreen({
   );
 }
 
+
 export default Slide21WhatNowScreen;
+
+
+
+

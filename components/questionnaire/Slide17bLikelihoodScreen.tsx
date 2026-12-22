@@ -1,10 +1,12 @@
 "use client";
 
+
 import React, { useRef, useEffect, useState } from "react";
 import { SlideFooter } from "./SlideFooter";
 import { CaptionsPanel } from "./CaptionsPanel";
 import { resolveMedicineToken } from "@/lib/token-engine";
 import { buildStitchedBuffer, getSlide19Clips } from "@/lib/stitched-audio";
+
 
 // ============================================================================
 // Constants (matches reference tablet aspect 827x577 = 1.433)
@@ -12,11 +14,13 @@ import { buildStitchedBuffer, getSlide19Clips } from "@/lib/stitched-audio";
 const STAGE_W = 760;
 const STAGE_H = 530;
 
+
 export interface LikelihoodOption {
   value: string;
   labelEn: string;
   labelEs: string;
 }
+
 
 export const LIKELIHOOD_OPTIONS: LikelihoodOption[] = [
   {
@@ -46,6 +50,7 @@ export const LIKELIHOOD_OPTIONS: LikelihoodOption[] = [
   },
 ];
 
+
 function isLikelihoodSelected(optValue: string, currentSelected?: string): boolean {
   if (!currentSelected) return false;
   const s = currentSelected.trim().toLowerCase();
@@ -57,6 +62,7 @@ function isLikelihoodSelected(optValue: string, currentSelected?: string): boole
   if (optValue === "extremely_unlikely" && (s === "extremely unlikely" || s === "extremadamente improbable")) return true;
   return false;
 }
+
 
 export interface Slide17bLikelihoodScreenProps {
   variant?: "auto" | "desktop" | "mobile";
@@ -78,6 +84,7 @@ export interface Slide17bLikelihoodScreenProps {
   locale?: string;
   transcriptText?: string;
 }
+
 
 const mobileLayoutCSS = (scope: string) => `
   ${scope} {
@@ -214,6 +221,7 @@ const mobileLayoutCSS = (scope: string) => `
   ${scope} .s17b-captions-panel { position: static !important; width: 100% !important; max-width: 360px !important; margin: 0 auto !important; bottom: auto !important; }
 `;
 
+
 const SLIDE17B_CSS = `
   .s17b-root button:focus-visible,
   .s17b-root [tabindex="0"]:focus-visible {
@@ -222,7 +230,9 @@ const SLIDE17B_CSS = `
   }
   .s17b-banner-title:focus, .s17b-banner-title:focus-visible { outline: none !important; }
 
+
   .s17b-root, .s17b-root *, .s17b-root *::before, .s17b-root *::after { box-sizing: border-box; }
+
 
   .s17b-root {
     position: relative;
@@ -242,6 +252,7 @@ const SLIDE17B_CSS = `
     color: #1d2423;
   }
 
+
   .s17b-stage {
     position: relative;
     width: ${STAGE_W}px;
@@ -260,6 +271,7 @@ const SLIDE17B_CSS = `
     min-height: 446px;
     flex: 1 0 auto;
   }
+
 
   /* ---- 1. Top Yellow Banner (Question Title) ---- */
   .s17b-banner {
@@ -290,6 +302,7 @@ const SLIDE17B_CSS = `
     outline: none;
   }
 
+
   /* ---- 2. Left Column: 5 Likert Choice Options ---- */
   .s17b-options-col {
     position: absolute;
@@ -301,6 +314,7 @@ const SLIDE17B_CSS = `
     gap: 7px;
     z-index: 5;
   }
+
 
   .s17b-option-row {
     display: flex;
@@ -321,6 +335,7 @@ const SLIDE17B_CSS = `
   .s17b-option-row:active {
     transform: scale(0.98);
   }
+
 
   .s17b-checkbox {
     width: 25px;
@@ -354,6 +369,7 @@ const SLIDE17B_CSS = `
     stroke-linejoin: round;
   }
 
+
   .s17b-option-label {
     font-size: 19px;
     font-weight: 500;
@@ -367,6 +383,7 @@ const SLIDE17B_CSS = `
     color: #142724;
   }
 
+
   /* ---- 3. Right Column: Speech Bubble + Nurse Anna Waving ---- */
   .s17b-right-col {
     position: absolute;
@@ -377,6 +394,7 @@ const SLIDE17B_CSS = `
     z-index: 5;
     pointer-events: none;
   }
+
 
   .s17b-bubble-container {
     position: absolute;
@@ -407,6 +425,7 @@ const SLIDE17B_CSS = `
     letter-spacing: -0.01em;
   }
 
+
   .s17b-nurse-wrap {
     position: absolute;
     right: 1px;
@@ -425,6 +444,7 @@ const SLIDE17B_CSS = `
     user-select: none;
     pointer-events: none;
   }
+
 
   /* ---- Captions Drawer ---- */
   .s17b-captions-panel {
@@ -453,6 +473,7 @@ const SLIDE17B_CSS = `
     letter-spacing: 0.05em;
   }
   .s17b-captions-text { font-size: 13.5px; line-height: 1.4; margin: 0; font-weight: 500; color: #fff; }
+
 
   /* ---- 4. Unified Bottom Bar ---- */
   .s17b-bottom-bar {
@@ -499,6 +520,7 @@ const SLIDE17B_CSS = `
   .s17b-btn-next:hover:not(:disabled) { background-color: #f5f77a; }
   .s17b-btn-nav:disabled { opacity: 0.48; cursor: not-allowed; }
 
+
   .s17b-audio-controls {
     position: absolute;
     right: 52px;
@@ -525,11 +547,13 @@ const SLIDE17B_CSS = `
   .s17b-icon-btn:hover { opacity: 0.82; transform: scale(1.04); }
   .s17b-icon-btn:active { transform: scale(0.96); }
 
+
   @media (max-width: 767px) {
     ${mobileLayoutCSS(".s17b-root.is-auto")}
   }
   ${mobileLayoutCSS(".s17b-root.is-mobile")}
 `;
+
 
 export function Slide17bLikelihoodScreen({
   variant = "auto",
@@ -550,10 +574,12 @@ export function Slide17bLikelihoodScreen({
   const headingRef = useRef<HTMLHeadingElement>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
+
   const [scale, setScale] = useState(1);
   const [isPlaying, setIsPlaying] = useState(false);
   const [captionsOpen, setCaptionsOpen] = useState(false);
   const [localSelected, setLocalSelected] = useState<string | undefined>(selected);
+
 
   // Sync internal selection with incoming selected prop
   useEffect(() => {
@@ -561,6 +587,7 @@ export function Slide17bLikelihoodScreen({
       setLocalSelected(selected);
     }
   }, [selected]);
+
 
   // Stage scaling
   useEffect(() => {
@@ -587,10 +614,12 @@ export function Slide17bLikelihoodScreen({
     return () => window.removeEventListener("resize", update);
   }, [variant]);
 
+
   useEffect(() => {
     const timer = setTimeout(() => headingRef.current?.focus(), 50);
     return () => clearTimeout(timer);
   }, []);
+
 
   const audioCtxRef = useRef<AudioContext | null>(null);
   const sourceNodeRef = useRef<AudioBufferSourceNode | null>(null);
@@ -598,6 +627,7 @@ export function Slide17bLikelihoodScreen({
   const buildRequestIdRef = useRef(0);
   const pauseOffsetRef = useRef(0);
   const startedAtRef = useRef(0);
+
 
   const stopWebAudio = () => {
     try {
@@ -610,6 +640,7 @@ export function Slide17bLikelihoodScreen({
     } catch {}
   };
 
+
   useEffect(() => {
     buildRequestIdRef.current += 1;
     stitchedBufferRef.current = null;
@@ -618,6 +649,7 @@ export function Slide17bLikelihoodScreen({
     setIsPlaying(false);
   }, [medicationName, isSpanish]);
 
+
   useEffect(() => {
     return () => {
       audioRef.current?.pause();
@@ -625,11 +657,14 @@ export function Slide17bLikelihoodScreen({
     };
   }, []);
 
+
   const rawQuestion = isSpanish
     ? "¿Qué tan probable es que hable con el médico de su hijo sobre las pruebas de alergia a [name]?"
     : "How likely are you to speak to your child's doctor about [name] allergy testing?";
 
+
   const questionTitle = resolveMedicineToken(rawQuestion, medicationName, isSpanish);
+
 
   const effectiveAudioSrc =
     audioSrc ||
@@ -637,11 +672,13 @@ export function Slide17bLikelihoodScreen({
       ? "/audio/exported/slide17b_likelihood_es.mp3"
       : "/audio/exported/slide17b_likelihood_en.mp3");
 
+
   const effectiveTranscript =
     transcriptText ||
     (isSpanish
       ? `${questionTitle}. Muy probable, Probable, No estoy seguro/a, Improbable, Muy improbable. Gracias por completar PEN-PAL.`
       : `${questionTitle}. Extremely likely, Likely, Unsure, Unlikely, Extremely unlikely. Thank you for completing PEN-PAL.`);
+
 
   const stopAudio = () => {
     if (audioRef.current) {
@@ -652,6 +689,7 @@ export function Slide17bLikelihoodScreen({
     stopWebAudio();
     setIsPlaying(false);
   };
+
 
   const handleTogglePlay = async () => {
     if (isPlaying) {
@@ -714,6 +752,7 @@ export function Slide17bLikelihoodScreen({
     }
   };
 
+
   const handleSelectOption = (value: string) => {
     setLocalSelected(value);
     if (onSelect) {
@@ -721,11 +760,13 @@ export function Slide17bLikelihoodScreen({
     }
   };
 
+
   const handleNext = () => {
     stopAudio();
     if (onNext) onNext(localSelected);
     else navProps?.onNext(localSelected);
   };
+
 
   const handleBack = () => {
     stopAudio();
@@ -733,8 +774,10 @@ export function Slide17bLikelihoodScreen({
     else navProps?.onBack();
   };
 
+
   const isLoading = loading || navProps?.loading || false;
   const isNextEnabled = !!localSelected && !isLoading;
+
 
   const variantClass =
     variant === "mobile"
@@ -742,6 +785,7 @@ export function Slide17bLikelihoodScreen({
       : variant === "desktop"
         ? " is-desktop"
         : " is-auto";
+
 
   return (
     <div
@@ -752,6 +796,7 @@ export function Slide17bLikelihoodScreen({
     >
       <style>{SLIDE17B_CSS}</style>
 
+
       <audio
         ref={audioRef}
         src={effectiveAudioSrc}
@@ -761,6 +806,7 @@ export function Slide17bLikelihoodScreen({
           // Graceful fallback to speech synthesis when pre-rendered audio is missing
         }}
       />
+
 
       <div
         className="s17b-stage"
@@ -781,6 +827,7 @@ export function Slide17bLikelihoodScreen({
             {questionTitle}
           </h1>
         </header>
+
 
         {/* Desktop Content Group / Mobile Main Content */}
         <div className="s17b-main-content">
@@ -828,6 +875,7 @@ export function Slide17bLikelihoodScreen({
             })}
           </div>
 
+
           {/* 3. Right Column: Speech Bubble + Nurse Anna Waving */}
           <div className="s17b-right-col" aria-hidden="true">
             {/* Oval speech bubble with curved tail pointing toward Nurse Anna */}
@@ -870,6 +918,7 @@ export function Slide17bLikelihoodScreen({
               </div>
             </div>
 
+
             {/* Nurse Anna waving illustration */}
             <div className="s17b-nurse-wrap">
               <img
@@ -882,10 +931,13 @@ export function Slide17bLikelihoodScreen({
           </div>
         </div>
 
+
         {/* Captions Drawer */}
         </div>
 
-        
+
+       
+
 
         {/* 4. Unified Bottom Bar */}
         <div className="s17b-bottom-bar" style={{ display: "none" }}>
@@ -910,6 +962,7 @@ export function Slide17bLikelihoodScreen({
               {isSpanish ? "Finalizar Encuesta" : "Finish Survey"}
             </button>
           </div>
+
 
           <div className="s17b-audio-controls">
             <button
@@ -950,6 +1003,7 @@ export function Slide17bLikelihoodScreen({
                 </text>
               </svg>
             </button>
+
 
             <button
               type="button"
@@ -1040,4 +1094,10 @@ export function Slide17bLikelihoodScreen({
   );
 }
 
+
 export default Slide17bLikelihoodScreen;
+
+
+
+
+

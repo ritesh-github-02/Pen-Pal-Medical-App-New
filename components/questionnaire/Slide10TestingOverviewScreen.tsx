@@ -1,10 +1,9 @@
 "use client";
 
+
 import React, { useEffect, useRef, useState } from "react";
-import { SlideFooter } from "./SlideFooter";
-import { CaptionsPanel } from "./CaptionsPanel";
 import { resolveMedicineToken } from "@/lib/token-engine";
-import { buildStitchedBuffer, getSlide9Clips } from "@/lib/stitched-audio";
+
 
 // ============================================================================
 // Types & Interfaces
@@ -22,11 +21,13 @@ export interface Slide10TestingOverviewScreenProps {
   transcriptText?: string;
 }
 
+
 // ============================================================================
 // Constants (matches reference tablet aspect 827x577 = 1.433)
 // ============================================================================
 const STAGE_W = 760;
 const STAGE_H = 530;
+
 
 const COPY = {
   banner: {
@@ -35,27 +36,28 @@ const COPY = {
   },
   intro: {
     en: "There is a test that can determine if your child can safely take penicillin.",
-    es: "Existe una prueba que puede determinar si su hijo puede tomar penicilina de forma segura.",
+    es: "Existe una prueba que puede determinar si su hijo puede tomar penicilina de manera segura.",
   },
   subtitle: {
     en: "Testing is safe and done in the office",
-    es: "La prueba es segura y se realiza en el consultorio",
+    es: "Las pruebas son seguras y se realizan en el consultorio",
   },
   bullets: [
     {
       en: "For the test, kids take [name] by mouth and are monitored in a doctor\u2019s office for about an hour.",
-      es: "Para la prueba, los niños toman [name] por vía oral y se les mantiene bajo observación en el consultorio del médico durante aproximadamente una hora.",
+      es: "Para la prueba, los niños toman [name] por vía oral y se les monitorea en el consultorio médico durante aproximadamente una hora.",
     },
     {
       en: "Your child can help decide whether they want to take [name] as a liquid or chewable tablet.",
-      es: "Su hijo puede ayudar a decidir si quiere tomar [name] en forma líquida o en comprimidos masticables.",
+      es: "Su hijo puede ayudar a decidir si quiere tomar [name] en forma líquida o en tabletas masticables.",
     },
     {
       en: "Fortunately, kids tend to like the way [name] tastes!",
-      es: "¡Afortunadamente, a los niños suele gustarles el sabor de [name]!",
+      es: "¡Afortunadamente, a los niños les suele gustar el sabor de [name]!",
     },
   ],
 } as const;
+
 
 // ============================================================================
 // Shared Mobile Layout CSS
@@ -73,7 +75,6 @@ const mobileLayoutCSS = (scope: string) => `
     min-height: 100% !important;
     border-radius: 0 !important;
     transform: none !important;
-    zoom: 1 !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -84,7 +85,6 @@ const mobileLayoutCSS = (scope: string) => `
     overflow: visible !important;
     background-color: transparent !important;
   }
-  ${scope} .s10-stage-body { display: contents !important; min-height: 0 !important; }
   ${scope} .s10-badge {
     position: static !important;
     width: 100% !important;
@@ -154,7 +154,6 @@ const mobileLayoutCSS = (scope: string) => `
     position: static !important;
     order: 2 !important;
     transform: none !important;
-    zoom: 1 !important;
     width: 100% !important;
     gap: 14px !important;
     justify-content: space-between !important;
@@ -172,6 +171,7 @@ const mobileLayoutCSS = (scope: string) => `
     bottom: auto !important;
   }
 `;
+
 
 // ============================================================================
 // Styles
@@ -191,6 +191,7 @@ const SLIDE10_CSS = `
   }
   .s10-heading:focus, .s10-heading:focus-visible { outline: none !important; }
 
+
   .s10-root,
   .s10-root *,
   .s10-root *::before,
@@ -198,43 +199,35 @@ const SLIDE10_CSS = `
     box-sizing: border-box;
   }
 
+
   /* ---- Root ---- */
   .s10-root {
     position: relative;
     display: flex;
     flex: 1 1 0%;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
     width: 100%;
-    min-height: 100%;
-    height: auto;
+    height: 100%;
     min-height: 0;
     background-color: transparent;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    overflow-x: hidden;
-    overflow-y: auto;
+    overflow: hidden;
     color: #1d2423;
   }
+
 
   /* ---- Scale-locked desktop stage ---- */
   .s10-stage {
     position: relative;
     width: ${STAGE_W}px;
-    min-height: ${STAGE_H}px;
-    height: auto;
+    height: ${STAGE_H}px;
     flex: none;
     transform-origin: center center;
     background-color: transparent;
-    margin: auto 0;
-    display: flex;
-    flex-direction: column;
-    overflow: visible;
+    overflow: hidden;
   }
-  .s10-stage-body {
-    position: relative;
-    min-height: 446px;
-    flex: 1 0 auto;
-  }
+
 
   /* ---- 1. Yellow Pill Banner — top-left ---- */
   .s10-badge {
@@ -264,6 +257,7 @@ const SLIDE10_CSS = `
     white-space: nowrap;
     outline: none;
   }
+
 
   /* ---- 2. Left Information Column ---- */
   .s10-left {
@@ -322,6 +316,7 @@ const SLIDE10_CSS = `
     background-color: #1d2423;
   }
 
+
   /* ---- 3. Nurse Anna — right side gesturing toward bullets ---- */
   .s10-nurse {
     position: absolute;
@@ -345,12 +340,13 @@ const SLIDE10_CSS = `
     user-select: none;
   }
 
+
   /* ---- 4. Bottom Bar (matches Slides 2–8 pixel-for-pixel) ---- */
   .s10-bottom-bar {
-    position: relative;
-    width: 100%;
-    flex: none;
-    margin-top: 10px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
     height: 74px;
     display: flex;
     align-items: center;
@@ -358,6 +354,7 @@ const SLIDE10_CSS = `
     z-index: 20;
     padding: 0 24px;
   }
+
 
   .s10-nav-center {
     display: flex;
@@ -393,6 +390,7 @@ const SLIDE10_CSS = `
   .s10-btn-next { background-color: #f9fa9a; color: #142724; border-color: #3c7c87; }
   .s10-btn-next:hover:not(:disabled) { background-color: #f2f380; }
 
+
   /* Audio controls — bottom-right */
   .s10-audio-controls {
     position: absolute;
@@ -420,10 +418,13 @@ const SLIDE10_CSS = `
   }
   .s10-audio-btn:hover { transform: scale(1.08); opacity: 0.85; }
 
+
   /* Closed Captions Panel */
   .s10-captions-panel {
-    position: relative;
-    margin: 23px 52px 0;
+    position: absolute;
+    bottom: 66px;
+    left: 52px;
+    right: 52px;
     background: #143833;
     color: #fff;
     border: 1.5px solid #bddfd8;
@@ -448,6 +449,7 @@ const SLIDE10_CSS = `
   }
   .s10-captions-text { font-size: 13.5px; line-height: 1.4; margin: 0; font-weight: 500; color: #fff; }
 
+
   /* ================================================================
      MOBILE LAYOUT  (is-mobile class  OR  ≤767px viewport)
      ================================================================ */
@@ -455,6 +457,7 @@ const SLIDE10_CSS = `
     ${mobileLayoutCSS(".s10-root:not(.is-desktop)")}
   }
   ${mobileLayoutCSS(".s10-root.is-mobile")}
+
 
   /* Reduced motion */
   @media (prefers-reduced-motion: reduce) {
@@ -465,6 +468,7 @@ const SLIDE10_CSS = `
     }
   }
 `;
+
 
 // ============================================================================
 // Main Component: Slide10TestingOverviewScreen (Slide 9 in flow)
@@ -485,19 +489,23 @@ export function Slide10TestingOverviewScreen({
   const headingRef = useRef<HTMLHeadingElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
+
   const [scale, setScale] = useState<number>(1);
   const [audioPlaying, setAudioPlaying] = useState<boolean>(false);
   const [showCaptions, setShowCaptions] = useState<boolean>(false);
   const [liveAnnouncement, setLiveAnnouncement] = useState<string>("");
+
 
   const isEs = (locale ?? "").startsWith("es") || isSpanish;
   const activeLocale = isEs ? "es" : "en";
   const medName = medicationName?.trim();
   const resolve = (value: string) => resolveMedicineToken(value, medName, isEs);
 
+
   const isMobile = variant === "mobile";
   const isDesktop = variant === "desktop";
   const variantClass = isMobile ? " is-mobile" : isDesktop ? " is-desktop" : "";
+
 
   // Focus heading on mount (WCAG 2.4.3)
   useEffect(() => {
@@ -507,10 +515,12 @@ export function Slide10TestingOverviewScreen({
     return () => cancelAnimationFrame(frame);
   }, []);
 
+
   // Scale-locked stage — proportionally fills desktop tablet frame
   useEffect(() => {
     const el = rootRef.current;
     if (!el || typeof ResizeObserver === "undefined") return;
+
 
     const update = () => {
       if (variant === "mobile" || (variant !== "desktop" && window.innerWidth < 768)) {
@@ -524,6 +534,7 @@ export function Slide10TestingOverviewScreen({
       setScale(Math.min(safeW / STAGE_W, safeH / STAGE_H));
     };
 
+
     update();
     const observer = new ResizeObserver(update);
     observer.observe(el);
@@ -533,6 +544,7 @@ export function Slide10TestingOverviewScreen({
       window.removeEventListener("resize", update);
     };
   }, [variant]);
+
 
   // Escape dismisses captions (WCAG 1.4.13)
   useEffect(() => {
@@ -546,44 +558,23 @@ export function Slide10TestingOverviewScreen({
     return () => window.removeEventListener("keydown", handleKey);
   }, [showCaptions, isEs]);
 
+
   const bannerText = COPY.banner[activeLocale];
   const introText = resolve(COPY.intro[activeLocale]);
   const subtitleText = resolve(COPY.subtitle[activeLocale]);
   const bullets = COPY.bullets.map((bullet) => resolve(bullet[activeLocale]));
 
-  const effectiveTranscript = `${bannerText} ${introText} ${subtitleText}. ${bullets.join(" ")}`;
+
+  const effectiveTranscript =
+    transcriptText || `${bannerText} ${introText} ${subtitleText}. ${bullets.join(" ")}`;
+
 
   const effectiveAudioSrc =
     audioSrc ||
     (isEs ? "/audio/exported/screen4_testing_es.mp3" : "/audio/exported/screen4_testing_en.mp3");
 
+
   // Sync audio element events & clean up on unmount / step change
-  const audioCtxRef = useRef<AudioContext | null>(null);
-  const sourceNodeRef = useRef<AudioBufferSourceNode | null>(null);
-  const stitchedBufferRef = useRef<AudioBuffer | null>(null);
-  const buildRequestIdRef = useRef(0);
-  const pauseOffsetRef = useRef(0);
-  const startedAtRef = useRef(0);
-
-  const stopWebAudio = () => {
-    try {
-      if (sourceNodeRef.current) {
-        sourceNodeRef.current.onended = null;
-        sourceNodeRef.current.stop();
-        sourceNodeRef.current.disconnect();
-        sourceNodeRef.current = null;
-      }
-    } catch {}
-  };
-
-  useEffect(() => {
-    buildRequestIdRef.current += 1;
-    stitchedBufferRef.current = null;
-    pauseOffsetRef.current = 0;
-    stopWebAudio();
-    setAudioPlaying(false);
-  }, [medicationName, isEs]);
-
   useEffect(() => {
     const el = audioRef.current;
     if (!el) return;
@@ -598,13 +589,15 @@ export function Slide10TestingOverviewScreen({
       el.removeEventListener("pause", onPause);
       el.removeEventListener("ended", onEnded);
       el.pause();
-      try { el.currentTime = 0; } catch {}
-      setAudioPlaying(false);
-      stopWebAudio();
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
     };
   }, [effectiveAudioSrc, stepId]);
 
-  const toggleAudio = async () => {
+
+  const toggleAudio = () => {
+    const el = audioRef.current;
     const willPlay = !audioPlaying;
     setLiveAnnouncement(
       willPlay
@@ -612,64 +605,38 @@ export function Slide10TestingOverviewScreen({
         : isEs ? "Narración de audio pausada" : "Audio narration paused"
     );
     if (willPlay) {
-      try {
-        const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-        if (!audioCtxRef.current || audioCtxRef.current.state === "closed") {
-          audioCtxRef.current = new AudioCtx();
-        }
-        let ctx = audioCtxRef.current;
-        if (ctx.state !== "running") {
-          try {
-            await ctx.resume();
-          } catch {
-            audioCtxRef.current = new AudioCtx();
-            ctx = audioCtxRef.current;
-            if (ctx.state !== "running") await ctx.resume();
+      if (el && el.src && !el.src.endsWith(".undefined")) {
+        el.play().catch(() => {
+          if (typeof window !== "undefined" && "speechSynthesis" in window) {
+            const utt = new SpeechSynthesisUtterance(effectiveTranscript);
+            utt.lang = isEs ? "es-US" : "en-US";
+            utt.rate = 0.95;
+            utt.onstart = () => setAudioPlaying(true);
+            utt.onend = () => setAudioPlaying(false);
+            utt.onerror = () => setAudioPlaying(false);
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(utt);
           }
-        }
-        if (!stitchedBufferRef.current) {
-          const reqId = ++buildRequestIdRef.current;
-          let resolvedMed = medicationName;
-          if (!resolvedMed || !String(resolvedMed).trim()) {
-            try {
-              const cached = localStorage.getItem("penpal_progress");
-              if (cached) {
-                const parsed = JSON.parse(cached);
-                resolvedMed = parsed?.medicationName || parsed?.screen2_naming || "";
-              }
-            } catch {}
-          }
-          const clips = getSlide9Clips(resolvedMed, isEs);
-          const buffer = await buildStitchedBuffer(ctx, clips);
-          if (reqId !== buildRequestIdRef.current) return;
-          stitchedBufferRef.current = buffer;
-          if (ctx.state !== "running") await ctx.resume();
-        }
-        stopWebAudio();
-        const source = ctx.createBufferSource();
-        source.buffer = stitchedBufferRef.current;
-        source.connect(ctx.destination);
-        const offset = pauseOffsetRef.current;
-        source.onended = () => {
-          sourceNodeRef.current = null;
-          pauseOffsetRef.current = 0;
-          setAudioPlaying(false);
-        };
-        startedAtRef.current = ctx.currentTime - offset;
-        source.start(0, offset);
-        sourceNodeRef.current = source;
-        setAudioPlaying(true);
-      } catch {
-        setAudioPlaying(false);
+        });
+      } else if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        const utt = new SpeechSynthesisUtterance(effectiveTranscript);
+        utt.lang = isEs ? "es-US" : "en-US";
+        utt.rate = 0.95;
+        utt.onstart = () => setAudioPlaying(true);
+        utt.onend = () => setAudioPlaying(false);
+        utt.onerror = () => setAudioPlaying(false);
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utt);
       }
     } else {
-      if (audioCtxRef.current && sourceNodeRef.current) {
-        pauseOffsetRef.current = Math.max(0, audioCtxRef.current.currentTime - startedAtRef.current);
+      el?.pause();
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
       }
-      stopWebAudio();
       setAudioPlaying(false);
     }
   };
+
 
   const toggleCaptions = () => {
     const next = !showCaptions;
@@ -680,6 +647,7 @@ export function Slide10TestingOverviewScreen({
         : isEs ? "Subtítulos ocultados" : "Closed captions hidden"
     );
   };
+
 
   return (
     <div
@@ -693,10 +661,12 @@ export function Slide10TestingOverviewScreen({
     >
       <style dangerouslySetInnerHTML={{ __html: SLIDE10_CSS }} />
 
+
       {/* Screen Reader Live Region */}
       <div className="s10-sr-only" role="status" aria-live="polite" aria-atomic="true">
         {liveAnnouncement}
       </div>
+
 
       {/* Hidden HTML5 Audio */}
       <audio
@@ -707,12 +677,12 @@ export function Slide10TestingOverviewScreen({
         aria-hidden="true"
       />
 
+
       {/* ── Scale-locked desktop stage ── */}
       <div
         className="s10-stage"
-        style={!isMobile ? { zoom: scale } : undefined}
+        style={!isMobile ? { transform: `scale(${scale})` } : undefined}
       >
-        <div className="s10-stage-body">
         {/* 1. Yellow Pill Banner — top-left */}
         <div className="s10-badge">
           <h1 id="s10-heading" ref={headingRef} tabIndex={-1} className="s10-heading">
@@ -720,10 +690,12 @@ export function Slide10TestingOverviewScreen({
           </h1>
         </div>
 
+
         {/* 2. Left Information Column */}
         <div className="s10-left">
           <p className="s10-intro">{introText}</p>
           <h2 className="s10-subheading">{subtitleText}</h2>
+
 
           <ul className="s10-bullets" role="list">
             {bullets.map((text, idx) => (
@@ -735,6 +707,7 @@ export function Slide10TestingOverviewScreen({
           </ul>
         </div>
 
+
         {/* 3. Nurse Anna — right side */}
         <div className="s10-nurse" aria-hidden="true">
           <img
@@ -745,15 +718,23 @@ export function Slide10TestingOverviewScreen({
           />
         </div>
 
-        </div>
 
         {/* Closed Captions Panel */}
-        
+        {showCaptions && (
+          <div
+            className="s10-captions-panel"
+            role="region"
+            aria-label={isEs ? "Subtítulos de narración" : "Closed captions"}
+          >
+            <span className="s10-captions-tag" aria-hidden="true">CC</span>
+            <p className="s10-captions-text">{effectiveTranscript}</p>
+          </div>
+        )}
+
 
         {/* 4. Bottom Navigation & Audio Controls */}
         <footer
           className="s10-bottom-bar"
-          style={{ display: "none" }}
           role="toolbar"
           aria-label={isEs ? "Controles de navegación y audio" : "Slide navigation and media controls"}
         >
@@ -777,6 +758,7 @@ export function Slide10TestingOverviewScreen({
               {loading ? "..." : isEs ? "Siguiente" : "Next"}
             </button>
           </nav>
+
 
           <div className="s10-audio-controls">
             <button
@@ -827,6 +809,7 @@ export function Slide10TestingOverviewScreen({
                 </text>
               </svg>
             </button>
+
 
             <button
               type="button"
@@ -904,25 +887,13 @@ export function Slide10TestingOverviewScreen({
           </div>
         </footer>
       </div>
-      {showCaptions && (
-        <CaptionsPanel
-          text={effectiveTranscript}
-          onClose={() => setShowCaptions(false)}
-          isSpanish={isSpanish}
-        />
-      )}
-      <SlideFooter
-        isSpanish={isEs}
-        showCaptions={showCaptions}
-        audioPlaying={audioPlaying}
-        onToggleCaptions={toggleCaptions}
-        onToggleAudio={toggleAudio}
-        onBack={onBack}
-        onNext={onNext}
-        loading={loading}
-      />
     </div>
   );
 }
 
+
 export default Slide10TestingOverviewScreen;
+
+
+
+

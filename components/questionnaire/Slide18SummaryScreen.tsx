@@ -1,5 +1,6 @@
 "use client";
 
+
 import React, { useRef, useEffect, useState } from "react";
 import { CaptionsPanel } from "./CaptionsPanel";
 import { Loader2 } from "lucide-react";
@@ -10,11 +11,13 @@ import { buildStitchedBuffer, getSlide18Clips } from "@/lib/stitched-audio";
 import { toPng } from "html-to-image";
 import { submitAnswer } from "./actions";
 
+
 // ============================================================================
 // Constants (matches reference tablet aspect 827x577 = 1.433)
 // ============================================================================
 const STAGE_W = 760;
 const STAGE_H = 530;
+
 
 export interface Slide18SummaryScreenProps {
   variant?: "auto" | "desktop" | "mobile";
@@ -33,6 +36,7 @@ export interface Slide18SummaryScreenProps {
   locale?: string;
   transcriptText?: string;
 }
+
 
 const mobileLayoutCSS = (scope: string) => `
   ${scope} {
@@ -149,6 +153,7 @@ const mobileLayoutCSS = (scope: string) => `
   ${scope} .s18-captions-panel { position: static !important; width: 100% !important; max-width: 360px !important; margin: 0 auto !important; bottom: auto !important; }
 `;
 
+
 const SLIDE18_CSS = `
   .s18-root button:focus-visible,
   .s18-root [tabindex="0"]:focus-visible {
@@ -157,7 +162,9 @@ const SLIDE18_CSS = `
   }
   .s18-badge-title:focus, .s18-badge-title:focus-visible { outline: none !important; }
 
+
   .s18-root, .s18-root *, .s18-root *::before, .s18-root *::after { box-sizing: border-box; }
+
 
   .s18-root {
     position: relative;
@@ -175,6 +182,7 @@ const SLIDE18_CSS = `
     overflow-y: auto;
     color: #1d2423;
   }
+
 
   .s18-stage {
     position: relative;
@@ -195,6 +203,7 @@ const SLIDE18_CSS = `
     flex: 1 0 auto;
   }
 
+
   .s18-capture-surface {
     position: relative;
     width: 100%;
@@ -203,11 +212,13 @@ const SLIDE18_CSS = `
     background-color: transparent;
   }
 
+
   /* Print-only elements hidden on screen */
   .s18-print-header,
   .s18-print-footer {
     display: none;
   }
+
 
   /* ---- 1. Yellow Pill Badge "Action Steps for Parents" ---- */
   .s18-badge {
@@ -236,6 +247,7 @@ const SLIDE18_CSS = `
     color: #1d2423;
     outline: none;
   }
+
 
   /* ---- 2. Numbered Steps 1–3 ---- */
   .s18-steps-list {
@@ -271,6 +283,7 @@ const SLIDE18_CSS = `
   .s18-quote-text {
     font-style: italic;
   }
+
 
   /* ---- 3. 2-Column Alternating Summary Table ---- */
   .s18-table-container {
@@ -355,6 +368,7 @@ const SLIDE18_CSS = `
     background-color: #ffffff;
   }
 
+
   /* ---- Captions Drawer ---- */
   .s18-captions-panel {
     position: relative;
@@ -382,6 +396,7 @@ const SLIDE18_CSS = `
     letter-spacing: 0.05em;
   }
   .s18-captions-text { font-size: 13.5px; line-height: 1.4; margin: 0; font-weight: 500; color: #fff; }
+
 
   /* ---- 4. Bottom Bar: Print + Save as Picture + CC/Play ---- */
   .s18-bottom-bar {
@@ -447,6 +462,7 @@ const SLIDE18_CSS = `
     flex-shrink: 0;
   }
 
+
   .s18-audio-controls {
     position: absolute;
     right: 52px;
@@ -474,10 +490,12 @@ const SLIDE18_CSS = `
   .s18-icon-btn:active { transform: scale(0.95); }
   .s18-icon-btn[aria-pressed="true"] { background-color: transparent; }
 
+
   ${mobileLayoutCSS(".s18-root.is-mobile")}
   @media (max-width: 767px) {
     ${mobileLayoutCSS(".s18-root:not(.is-desktop)")}
   }
+
 
   /* ---- Clinical Print Layout ---- */
   /* ---- Clinical Print Layout ---- */
@@ -727,6 +745,7 @@ const SLIDE18_CSS = `
   }
 `;
 
+
 export function Slide18SummaryScreen({
   variant = "auto",
   isSpanish = false,
@@ -747,11 +766,13 @@ export function Slide18SummaryScreen({
   const cardRef = useRef<HTMLDivElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
+
   const [scale, setScale] = useState(1);
   const [isSavingPicture, setIsSavingPicture] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [captionsOpen, setCaptionsOpen] = useState(false);
+
 
   // Scale-locked desktop stage
   useEffect(() => {
@@ -774,10 +795,12 @@ export function Slide18SummaryScreen({
     return () => window.removeEventListener("resize", update);
   }, []);
 
+
   useEffect(() => {
     const timer = setTimeout(() => summaryTitleRef.current?.focus(), 50);
     return () => clearTimeout(timer);
   }, []);
+
 
   useEffect(() => {
     return () => {
@@ -787,6 +810,7 @@ export function Slide18SummaryScreen({
       }
     };
   }, []);
+
 
   // Unified clinical data formatting across Slide 18, Report Page, and PDF
   const formatted = formatAssessmentData(answers, isSpanish);
@@ -799,8 +823,10 @@ export function Slide18SummaryScreen({
   const effectiveMedName = localizeMedicineName(formatted.medicationName, isSpanish) || formatted.medicationName;
   const tableRows = formatted.summaryTableRows;
 
+
   const effectiveAudioSrc =
     audioSrc || (isSpanish ? "/audio/es/step-7.mp3" : "/audio/en/step-7.mp3");
+
 
   const effectiveTranscript =
     transcriptText ||
@@ -808,12 +834,14 @@ export function Slide18SummaryScreen({
       ? "Pasos que deben seguir los padres. Hable con el médico de su hijo sobre la alergia en su próxima visita, comparta imágenes de la reacción de su hijo con el médico y entregue la siguiente tabla al médico de su hijo."
       : "Action Steps for Parents. Talk to your child's doctor about the allergy at their next visit, share pictures of your child's reaction with the doctor, and give the table below to your child's doctor.");
 
+
   const audioCtxRef = useRef<AudioContext | null>(null);
   const sourceNodeRef = useRef<AudioBufferSourceNode | null>(null);
   const stitchedBufferRef = useRef<AudioBuffer | null>(null);
   const buildRequestIdRef = useRef(0);
   const pauseOffsetRef = useRef(0);
   const startedAtRef = useRef(0);
+
 
   const stopWebAudio = () => {
     try {
@@ -826,6 +854,7 @@ export function Slide18SummaryScreen({
     } catch {}
   };
 
+
   useEffect(() => {
     buildRequestIdRef.current += 1;
     stitchedBufferRef.current = null;
@@ -834,12 +863,14 @@ export function Slide18SummaryScreen({
     setIsPlaying(false);
   }, [effectiveMedName, isSpanish]);
 
+
   useEffect(() => {
     return () => {
       audioRef.current?.pause();
       stopWebAudio();
     };
   }, []);
+
 
   const stopAudio = () => {
     if (audioRef.current) {
@@ -850,6 +881,7 @@ export function Slide18SummaryScreen({
     stopWebAudio();
     setIsPlaying(false);
   };
+
 
   const handleTogglePlay = async () => {
     if (isPlaying) {
@@ -912,13 +944,16 @@ export function Slide18SummaryScreen({
     }
   };
 
+
   const handleSaveAsPicture = async () => {
     if (isSavingPicture) return;
     setIsSavingPicture(true);
 
+
     try {
       const element = cardRef.current;
       if (!element) return;
+
 
       // Render directly onto an A4 portrait canvas (1240x1754 px @ 150 DPI)
       // with larger fonts and balanced spacing, without modifying the slide UI.
@@ -928,14 +963,17 @@ export function Slide18SummaryScreen({
       const CONTENT_W = A4_W - MARGIN * 2;
       const FONT = '"Plus Jakarta Sans", Inter, system-ui, -apple-system, sans-serif';
 
+
       const canvas = document.createElement("canvas");
       canvas.width = A4_W;
       canvas.height = A4_H;
       const ctx2d = canvas.getContext("2d");
       if (!ctx2d) throw new Error("Canvas 2D context unavailable");
 
+
       ctx2d.fillStyle = "#fcfdf3";
       ctx2d.fillRect(0, 0, A4_W, A4_H);
+
 
       const wrapLines = (text: string, maxWidth: number, font: string): string[] => {
         ctx2d.font = font;
@@ -955,6 +993,7 @@ export function Slide18SummaryScreen({
         return lines;
       };
 
+
       const drawRoundRect = (x: number, y: number, w: number, h: number, r: number) => {
         ctx2d.beginPath();
         ctx2d.moveTo(x + r, y);
@@ -969,7 +1008,9 @@ export function Slide18SummaryScreen({
         ctx2d.closePath();
       };
 
+
       let y = 96;
+
 
       // 1. Yellow Pill Badge "Action Steps for Parents"
       const titleText = isSpanish ? "Pasos que deben seguir los padres" : "Action Steps for Parents";
@@ -990,12 +1031,14 @@ export function Slide18SummaryScreen({
       ctx2d.fillText(titleText, MARGIN + badgeW / 2, y + badgeH / 2 + 2);
       y += badgeH + 60;
 
+
       // 2. Numbered Steps 1-3
       ctx2d.textAlign = "left";
       ctx2d.textBaseline = "top";
       const stepFont = `700 28px ${FONT}`;
       const quoteFont = `400 25px ${FONT}`;
       const quoteItalicFont = `italic 400 25px ${FONT}`;
+
 
       const drawWrappedBlock = (text: string, font: string, color: string, lineH: number, gapAfter: number) => {
         ctx2d.font = font;
@@ -1007,6 +1050,7 @@ export function Slide18SummaryScreen({
         }
         y += gapAfter;
       };
+
 
       drawWrappedBlock(
         isSpanish
@@ -1045,6 +1089,7 @@ export function Slide18SummaryScreen({
         48
       );
 
+
       // 3. Summary Table
       const col1W = Math.round(CONTENT_W * 0.44);
       const col2W = CONTENT_W - col1W;
@@ -1055,6 +1100,7 @@ export function Slide18SummaryScreen({
       const valItalicFont = `italic 400 24px ${FONT}`;
       const tableLineH = 34;
 
+
       tableRows.forEach((row, idx) => {
         const isEven = idx % 2 === 0;
         const isUnanswered = row.value === "Not answered" || row.value === "Sin respuesta";
@@ -1063,17 +1109,20 @@ export function Slide18SummaryScreen({
         const rowLines = Math.max(labelLines.length, valueLines.length, 1);
         const rowH = Math.max(112, rowLines * tableLineH + cellPadY * 2);
 
+
         // Cell backgrounds
         ctx2d.fillStyle = isEven ? "#cfe0de" : "#ffffff";
         ctx2d.fillRect(MARGIN, y, col1W, rowH);
         ctx2d.fillStyle = isEven ? "#eaf2f1" : "#ffffff";
         ctx2d.fillRect(MARGIN + col1W, y, col2W, rowH);
 
+
         // Borders
         ctx2d.strokeStyle = "#b7cbc8";
         ctx2d.lineWidth = 2;
         ctx2d.strokeRect(MARGIN, y, col1W, rowH);
         ctx2d.strokeRect(MARGIN + col1W, y, col2W, rowH);
+
 
         // Label text (vertically centered)
         ctx2d.font = tableFont;
@@ -1084,6 +1133,7 @@ export function Slide18SummaryScreen({
           ctx2d.fillText(line, MARGIN + cellPadX, labelStartY + i * tableLineH);
         });
 
+
         // Value text (vertically centered)
         ctx2d.font = isUnanswered ? valItalicFont : valFont;
         ctx2d.fillStyle = isUnanswered ? "#5f716e" : "#142724";
@@ -1092,14 +1142,18 @@ export function Slide18SummaryScreen({
           ctx2d.fillText(line, MARGIN + col1W + cellPadX, valStartY + i * tableLineH);
         });
 
+
         y += rowH;
       });
 
+
       const dataUrl = canvas.toDataURL("image/png");
+
 
       const filename = isSpanish
         ? `PEN-PAL-Resumen-Acciones-${effectiveMedName || "Alergia"}.png`
         : `PEN-PAL-Action-Steps-${effectiveMedName || "Allergy"}.png`;
+
 
       const isIOS =
         typeof navigator !== "undefined" &&
@@ -1116,6 +1170,7 @@ export function Slide18SummaryScreen({
         }
       }
 
+
       const link = document.createElement("a");
       link.download = filename;
       link.href = dataUrl;
@@ -1123,8 +1178,10 @@ export function Slide18SummaryScreen({
       link.click();
       document.body.removeChild(link);
 
+
       setSaveSuccess(true);
       setTimeout(() => setSaveSuccess(false), 2500);
+
 
       // Persist summary view/save status in the background
       submitAnswer("screen7_summary", "completed", 0).catch(() => {});
@@ -1163,6 +1220,7 @@ export function Slide18SummaryScreen({
     }
   };
 
+
   const variantClass =
     variant === "mobile"
       ? " is-mobile"
@@ -1170,9 +1228,11 @@ export function Slide18SummaryScreen({
       ? " is-desktop"
       : "";
 
+
   return (
     <div id="" ref={rootRef} className={`s18-root${variantClass}`} data-step-id={stepId || "screen7_summary"}>
       <style>{SLIDE18_CSS}</style>
+
 
       <audio
         ref={audioRef}
@@ -1180,6 +1240,7 @@ export function Slide18SummaryScreen({
         preload="none"
         onEnded={() => setIsPlaying(false)}
       />
+
 
       <div
         className="s18-stage"
@@ -1204,6 +1265,7 @@ export function Slide18SummaryScreen({
             </div>
           </div>
 
+
           {/* 1. Yellow Pill Badge "Action Steps for Parents" */}
           <div className="s18-badge">
             <h1
@@ -1215,6 +1277,7 @@ export function Slide18SummaryScreen({
               {isSpanish ? "Pasos que deben seguir los padres" : "Action Steps for Parents"}
             </h1>
           </div>
+
 
           {/* 2. Numbered Steps 1–3 */}
           <div className="s18-steps-list">
@@ -1232,11 +1295,13 @@ export function Slide18SummaryScreen({
               </span>
             </p>
 
+
             <p className="s18-step-line">
               {isSpanish
                 ? "2. Comparta imágenes de la reacción de su hijo con el médico."
                 : "2. Share pictures of your child’s reaction with the doctor."}
             </p>
+
 
             <p className="s18-step-line">
               {isSpanish
@@ -1244,6 +1309,7 @@ export function Slide18SummaryScreen({
                 : `3. Give the table below to your child’s doctor. This says what happened when your child took ${effectiveMedName}.`}
             </p>
           </div>
+
 
           {/* 3. 2-Column Alternating Summary Table */}
           <div className="s18-table-container">
@@ -1286,6 +1352,7 @@ export function Slide18SummaryScreen({
             </table>
           </div>
 
+
           {/* Printable Footer (Visible ONLY when printing) */}
           <div className="s18-print-footer" aria-hidden="true">
             <p className="s18-print-footer-text">
@@ -1295,8 +1362,10 @@ export function Slide18SummaryScreen({
             </p>
           </div>
 
+
           {/* Captions Drawer */}
           </div>
+
 
         {captionsOpen && (
           <CaptionsPanel
@@ -1305,6 +1374,7 @@ export function Slide18SummaryScreen({
             isSpanish={isSpanish}
           />
         )}
+
 
           {/* 4. Bottom Bar: Print + Save as Picture + Finish + CC / Play */}
           <div className="s18-bottom-bar no-print">
@@ -1318,6 +1388,7 @@ export function Slide18SummaryScreen({
               >
                 {isSpanish ? "Imprimir" : "Print"}
               </button>
+
 
               <button
                 type="button"
@@ -1339,6 +1410,7 @@ export function Slide18SummaryScreen({
                 </span>
               </button>
 
+
               {(onFinish || onNext) && (
                 <button
                   type="button"
@@ -1354,6 +1426,7 @@ export function Slide18SummaryScreen({
                 </button>
               )}
             </div>
+
 
             <div className="s18-audio-controls">
               <button
@@ -1392,6 +1465,7 @@ export function Slide18SummaryScreen({
                   </text>
                 </svg>
               </button>
+
 
               <button
                 type="button"
@@ -1453,4 +1527,9 @@ export function Slide18SummaryScreen({
   );
 }
 
+
 export default Slide18SummaryScreen;
+
+
+
+

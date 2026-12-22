@@ -1,16 +1,16 @@
 "use client";
 
+
 import React, { useRef, useEffect, useState } from "react";
-import { SlideFooter } from "./SlideFooter";
-import { CaptionsPanel } from "./CaptionsPanel";
 import { resolveMedicineToken } from "@/lib/token-engine";
-import { buildStitchedBuffer, getSlide12Clips } from "@/lib/stitched-audio";
+
 
 // ============================================================================
 // Constants (matches reference tablet aspect 827x577 = 1.433)
 // ============================================================================
 const STAGE_W = 760;
 const STAGE_H = 530;
+
 
 export interface AgeCohortOption {
   value: string;
@@ -22,6 +22,7 @@ export interface AgeCohortOption {
   altEn: string;
   altEs: string;
 }
+
 
 export const AGE_COHORTS: AgeCohortOption[] = [
   {
@@ -76,6 +77,7 @@ export const AGE_COHORTS: AgeCohortOption[] = [
   },
 ];
 
+
 function isCohortSelected(cohortId: string, currentSelected?: string): boolean {
   if (!currentSelected) return false;
   const s = currentSelected.trim().toLowerCase();
@@ -87,6 +89,7 @@ function isCohortSelected(cohortId: string, currentSelected?: string): boolean {
   if (cohortId === "adult" && (s.includes("adult") || s.includes("adulto"))) return true;
   return false;
 }
+
 
 // ============================================================================
 // Shared Mobile Layout CSS
@@ -104,7 +107,6 @@ const mobileLayoutCSS = (scope: string) => `
     min-height: 100% !important;
     border-radius: 0 !important;
     transform: none !important;
-    zoom: 1 !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -115,7 +117,6 @@ const mobileLayoutCSS = (scope: string) => `
     overflow: visible !important;
     background-color: transparent !important;
   }
-  ${scope} .s12-stage-body { display: contents !important; min-height: 0 !important; }
   ${scope} .s12-heading {
     position: static !important;
     width: 100% !important;
@@ -171,7 +172,6 @@ const mobileLayoutCSS = (scope: string) => `
     position: static !important;
     order: 2 !important;
     transform: none !important;
-    zoom: 1 !important;
     width: 100% !important;
     gap: 14px !important;
     justify-content: space-between !important;
@@ -189,6 +189,7 @@ const mobileLayoutCSS = (scope: string) => `
     bottom: auto !important;
   }
 `;
+
 
 // ============================================================================
 // Styles
@@ -208,6 +209,7 @@ const SLIDE12_CSS = `
   }
   .s12-heading:focus, .s12-heading:focus-visible { outline: none !important; }
 
+
   .s12-root,
   .s12-root *,
   .s12-root *::before,
@@ -215,43 +217,35 @@ const SLIDE12_CSS = `
     box-sizing: border-box;
   }
 
+
   /* ---- Root ---- */
   .s12-root {
     position: relative;
     display: flex;
     flex: 1 1 0%;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
     width: 100%;
-    min-height: 100%;
-    height: auto;
+    height: 100%;
     min-height: 0;
     background-color: transparent;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    overflow-x: hidden;
-    overflow-y: auto;
+    overflow: hidden;
     color: #1d2423;
   }
+
 
   /* ---- Scale-locked desktop stage ---- */
   .s12-stage {
     position: relative;
     width: ${STAGE_W}px;
-    min-height: ${STAGE_H}px;
-    height: auto;
+    height: ${STAGE_H}px;
     flex: none;
     transform-origin: center center;
     background-color: transparent;
-    margin: auto 0;
-    display: flex;
-    flex-direction: column;
-    overflow: visible;
+    overflow: hidden;
   }
-  .s12-stage-body {
-    position: relative;
-    min-height: 446px;
-    flex: 1 0 auto;
-  }
+
 
   /* ---- 1. Left-aligned Bold Heading ---- */
   .s12-heading {
@@ -271,6 +265,7 @@ const SLIDE12_CSS = `
     z-index: 5;
   }
 
+
   /* ---- 2. Five Age Cohort Columns ---- */
   .s12-cohorts-grid {
     position: absolute;
@@ -284,6 +279,7 @@ const SLIDE12_CSS = `
     z-index: 5;
   }
 
+
   .s12-cohort-col {
     flex: 1 1 0%;
     display: flex;
@@ -294,6 +290,7 @@ const SLIDE12_CSS = `
     user-select: none;
   }
 
+
   .s12-cohort-img-wrap {
     width: 100%;
     height: 152px;
@@ -303,6 +300,7 @@ const SLIDE12_CSS = `
     margin-bottom: 14px;
     pointer-events: none;
   }
+
 
   .s12-cohort-img {
     height: 100%;
@@ -316,6 +314,7 @@ const SLIDE12_CSS = `
   .s12-cohort-col:hover .s12-cohort-img {
     transform: translateY(-3px);
   }
+
 
   /* Dark Teal Buttons matching Reference */
   .s12-cohort-btn {
@@ -343,6 +342,7 @@ const SLIDE12_CSS = `
   }
   .s12-cohort-btn:active { transform: scale(0.98); }
 
+
   /* Selected State: Yellow with dark text & teal border */
   .s12-cohort-btn--selected {
     background-color: #ffd41d !important;
@@ -353,6 +353,7 @@ const SLIDE12_CSS = `
   .s12-cohort-btn--selected:hover {
     background-color: #f7ca12 !important;
   }
+
 
   .s12-cohort-title {
     font-size: 14px;
@@ -368,12 +369,13 @@ const SLIDE12_CSS = `
     opacity: 0.95;
   }
 
+
   /* ---- 3. Bottom Bar ---- */
   .s12-bottom-bar {
-    position: relative;
-    width: 100%;
-    flex: none;
-    margin-top: 10px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
     height: 74px;
     display: flex;
     align-items: center;
@@ -414,6 +416,7 @@ const SLIDE12_CSS = `
   .s12-btn-next { background-color: #f9fa9a; color: #142724; border-color: #3c7c87; }
   .s12-btn-next:hover:not(:disabled) { background-color: #f2f380; }
 
+
   .s12-audio-controls {
     position: absolute;
     right: 52px;
@@ -440,9 +443,12 @@ const SLIDE12_CSS = `
   }
   .s12-audio-btn:hover { transform: scale(1.08); opacity: 0.85; }
 
+
   .s12-captions-panel {
-    position: relative;
-    margin: 14px 52px 0;
+    position: absolute;
+    bottom: 66px;
+    left: 52px;
+    right: 52px;
     background: #143833;
     color: #fff;
     border: 1.5px solid #bddfd8;
@@ -466,10 +472,12 @@ const SLIDE12_CSS = `
   }
   .s12-captions-text { font-size: 13.5px; line-height: 1.4; margin: 0; font-weight: 500; color: #fff; }
 
+
   @media (max-width: 767px) {
     ${mobileLayoutCSS(".s12-root:not(.is-desktop)")}
   }
   ${mobileLayoutCSS(".s12-root.is-mobile")}
+
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -479,6 +487,7 @@ const SLIDE12_CSS = `
     }
   }
 `;
+
 
 export interface Slide12AgeCohortScreenProps {
   isSpanish?: boolean;
@@ -501,6 +510,7 @@ export interface Slide12AgeCohortScreenProps {
   };
 }
 
+
 export function Slide12AgeCohortScreen({
   isSpanish = false,
   selected,
@@ -521,20 +531,24 @@ export function Slide12AgeCohortScreen({
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const buttonRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
+
   const [scale, setScale] = useState<number>(1);
   const [audioPlaying, setAudioPlaying] = useState<boolean>(false);
   const [showCaptions, setShowCaptions] = useState<boolean>(false);
   const [liveAnnouncement, setLiveAnnouncement] = useState<string>("");
+
 
   const isEs = (locale ?? "").startsWith("es") || isSpanish;
   const isMobile = variant === "mobile";
   const isDesktop = variant === "desktop";
   const variantClass = isMobile ? " is-mobile" : isDesktop ? " is-desktop" : "";
 
+
   useEffect(() => {
     const timer = setTimeout(() => slideTitleRef.current?.focus({ preventScroll: true }), 50);
     return () => clearTimeout(timer);
   }, []);
+
 
   useEffect(() => {
     const el = rootRef.current;
@@ -558,6 +572,7 @@ export function Slide12AgeCohortScreen({
     };
   }, [variant]);
 
+
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === "Escape" && showCaptions) {
@@ -569,44 +584,17 @@ export function Slide12AgeCohortScreen({
     return () => window.removeEventListener("keydown", handleKey);
   }, [showCaptions, isEs]);
 
+
   const rawTitle = isEs
     ? "¿Qué edad tenía su hijo cuando tuvo una reacción a [name]?"
     : "How old was your child when they had a reaction to [name]?";
   const titleText = resolveMedicineToken(rawTitle, medicationName, isEs);
 
+
   const effectiveAudioSrc =
     audioSrc || (isEs ? "/audio/es/step-6-2.mp3" : "/audio/en/step-6-2.mp3");
-  const effectiveTranscript = `${titleText} ${
-    isEs
-      ? "Bebé (0-12 meses), Niño pequeño (1-3 años), En edad escolar (4-12 años), Adolescente (13-17 años), Adulto (18+)."
-      : "Baby (0-12 months), Toddler (1-3 years), School-aged (4-12 years), Teen (13-17 years), Adult (18+)."
-  }`;
+  const effectiveTranscript = transcriptText || titleText;
 
-  const audioCtxRef = useRef<AudioContext | null>(null);
-  const sourceNodeRef = useRef<AudioBufferSourceNode | null>(null);
-  const stitchedBufferRef = useRef<AudioBuffer | null>(null);
-  const buildRequestIdRef = useRef(0);
-  const pauseOffsetRef = useRef(0);
-  const startedAtRef = useRef(0);
-
-  const stopWebAudio = () => {
-    try {
-      if (sourceNodeRef.current) {
-        sourceNodeRef.current.onended = null;
-        sourceNodeRef.current.stop();
-        sourceNodeRef.current.disconnect();
-        sourceNodeRef.current = null;
-      }
-    } catch {}
-  };
-
-  useEffect(() => {
-    buildRequestIdRef.current += 1;
-    stitchedBufferRef.current = null;
-    pauseOffsetRef.current = 0;
-    stopWebAudio();
-    setAudioPlaying(false);
-  }, [medicationName, isEs]);
 
   useEffect(() => {
     const el = audioRef.current;
@@ -622,80 +610,57 @@ export function Slide12AgeCohortScreen({
       el.removeEventListener("pause", onPause);
       el.removeEventListener("ended", onEnded);
       el.pause();
-      try { el.currentTime = 0; } catch {}
-      setAudioPlaying(false);
-      stopWebAudio();
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
     };
   }, [effectiveAudioSrc, stepId]);
 
-  const toggleAudio = async () => {
+
+  const toggleAudio = () => {
+    const el = audioRef.current;
     const willPlay = !audioPlaying;
     setLiveAnnouncement(willPlay ? "Audio narration playing" : "Audio narration paused");
     if (willPlay) {
-      try {
-        const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-        if (!audioCtxRef.current || audioCtxRef.current.state === "closed") {
-          audioCtxRef.current = new AudioCtx();
-        }
-        let ctx = audioCtxRef.current;
-        if (ctx.state !== "running") {
-          try {
-            await ctx.resume();
-          } catch {
-            audioCtxRef.current = new AudioCtx();
-            ctx = audioCtxRef.current;
-            if (ctx.state !== "running") await ctx.resume();
+      if (el && el.src && !el.src.endsWith(".undefined")) {
+        el.play().catch(() => {
+          if (typeof window !== "undefined" && "speechSynthesis" in window) {
+            const utt = new SpeechSynthesisUtterance(effectiveTranscript);
+            utt.lang = isEs ? "es-US" : "en-US";
+            utt.rate = 0.95;
+            utt.onstart = () => setAudioPlaying(true);
+            utt.onend = () => setAudioPlaying(false);
+            utt.onerror = () => setAudioPlaying(false);
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(utt);
           }
-        }
-        if (!stitchedBufferRef.current) {
-          const reqId = ++buildRequestIdRef.current;
-          let resolvedMed = medicationName;
-          if (!resolvedMed || !String(resolvedMed).trim()) {
-            try {
-              const cached = localStorage.getItem("penpal_progress");
-              if (cached) {
-                const parsed = JSON.parse(cached);
-                resolvedMed = parsed?.medicationName || parsed?.screen2_naming || "";
-              }
-            } catch {}
-          }
-          const clips = getSlide12Clips(resolvedMed, isEs);
-          const buffer = await buildStitchedBuffer(ctx, clips);
-          if (reqId !== buildRequestIdRef.current) return;
-          stitchedBufferRef.current = buffer;
-          if (ctx.state !== "running") await ctx.resume();
-        }
-        stopWebAudio();
-        const source = ctx.createBufferSource();
-        source.buffer = stitchedBufferRef.current;
-        source.connect(ctx.destination);
-        const offset = pauseOffsetRef.current;
-        source.onended = () => {
-          sourceNodeRef.current = null;
-          pauseOffsetRef.current = 0;
-          setAudioPlaying(false);
-        };
-        startedAtRef.current = ctx.currentTime - offset;
-        source.start(0, offset);
-        sourceNodeRef.current = source;
-        setAudioPlaying(true);
-      } catch {
-        setAudioPlaying(false);
+        });
+      } else if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        const utt = new SpeechSynthesisUtterance(effectiveTranscript);
+        utt.lang = isEs ? "es-US" : "en-US";
+        utt.rate = 0.95;
+        utt.onstart = () => setAudioPlaying(true);
+        utt.onend = () => setAudioPlaying(false);
+        utt.onerror = () => setAudioPlaying(false);
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utt);
       }
     } else {
-      if (audioCtxRef.current && sourceNodeRef.current) {
-        pauseOffsetRef.current = Math.max(0, audioCtxRef.current.currentTime - startedAtRef.current);
+      el?.pause();
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
       }
-      stopWebAudio();
       setAudioPlaying(false);
     }
   };
+
 
   const toggleCaptions = () => {
     const next = !showCaptions;
     setShowCaptions(next);
     setLiveAnnouncement(next ? "Closed captions displayed" : "Closed captions hidden");
   };
+
 
   const handleNextClick = () => {
     if (onNext) onNext();
@@ -706,8 +671,10 @@ export function Slide12AgeCohortScreen({
     else if (navProps?.onBack) navProps.onBack();
   };
 
+
   const isLoading = loading || navProps?.loading || false;
   const isNextEnabled = !!selected && !isLoading;
+
 
   const handleKeyDown = (e: React.KeyboardEvent, index: number) => {
     let nextIndex = -1;
@@ -730,6 +697,7 @@ export function Slide12AgeCohortScreen({
     }
   };
 
+
   return (
     <div
       id="slide-content"
@@ -742,9 +710,11 @@ export function Slide12AgeCohortScreen({
     >
       <style dangerouslySetInnerHTML={{ __html: SLIDE12_CSS }} />
 
+
       <div className="s12-sr-only" role="status" aria-live="polite" aria-atomic="true">
         {liveAnnouncement}
       </div>
+
 
       <audio
         ref={audioRef}
@@ -754,21 +724,23 @@ export function Slide12AgeCohortScreen({
         aria-hidden="true"
       />
 
+
       {/* ── Scale-locked desktop stage ── */}
       <div
         className="s12-stage"
-        style={!isMobile ? { zoom: scale } : undefined}
+        style={!isMobile ? { transform: `scale(${scale})` } : undefined}
       >
-        <div className="s12-stage-body">
         <h1 ref={slideTitleRef} tabIndex={-1} id="slide12-title" className="s12-heading">
           {titleText}
         </h1>
+
 
         <div role="radiogroup" aria-labelledby="slide12-title" className="s12-cohorts-grid">
           {AGE_COHORTS.map((cohort, index) => {
             const isSelected = isCohortSelected(cohort.value, selected);
             const title = isEs ? cohort.titleEs : cohort.titleEn;
             const subtitle = isEs ? cohort.subtitleEs : cohort.subtitleEn;
+
 
             return (
               <div
@@ -782,6 +754,7 @@ export function Slide12AgeCohortScreen({
                 <div className="s12-cohort-img-wrap">
                   <img src={cohort.imageSrc} alt="" aria-hidden="true" className="s12-cohort-img" draggable={false} />
                 </div>
+
 
                 <button
                   ref={(el) => {
@@ -807,11 +780,16 @@ export function Slide12AgeCohortScreen({
           })}
         </div>
 
-        </div>
 
-        
+        {showCaptions && (
+          <div className="s12-captions-panel" role="region" aria-label={isEs ? "Subtítulos" : "Closed captions"}>
+            <span className="s12-captions-tag" aria-hidden="true">CC</span>
+            <p className="s12-captions-text">{effectiveTranscript}</p>
+          </div>
+        )}
 
-        <footer className="s12-bottom-bar" style={{ display: "none" }} role="toolbar" aria-label="Slide navigation and media controls">
+
+        <footer className="s12-bottom-bar" role="toolbar" aria-label="Slide navigation and media controls">
           <nav className="s12-nav-center" aria-label="Slide pagination">
             <button type="button" onClick={handleBackClick} disabled={isLoading} className="s12-btn-nav s12-btn-back">
               {isEs ? "Atrás" : "Back"}
@@ -827,6 +805,7 @@ export function Slide12AgeCohortScreen({
             </button>
           </nav>
 
+
           <div className="s12-audio-controls">
             <button type="button" className="s12-audio-btn" onClick={toggleCaptions} aria-pressed={showCaptions}
               aria-label={showCaptions ? "Hide closed captions" : "Show closed captions"}>
@@ -841,6 +820,7 @@ export function Slide12AgeCohortScreen({
                   fontFamily="ui-sans-serif, system-ui, sans-serif">CC</text>
               </svg>
             </button>
+
 
             <button type="button" className="s12-audio-btn" onClick={toggleAudio} aria-pressed={audioPlaying}
               aria-label={audioPlaying ? "Pause audio narration" : "Play audio narration"}>
@@ -867,25 +847,13 @@ export function Slide12AgeCohortScreen({
           </div>
         </footer>
       </div>
-      {showCaptions && (
-        <CaptionsPanel
-          text={effectiveTranscript}
-          onClose={() => setShowCaptions(false)}
-          isSpanish={isSpanish}
-        />
-      )}
-      <SlideFooter
-        isSpanish={isEs}
-        showCaptions={showCaptions}
-        audioPlaying={audioPlaying}
-        onToggleCaptions={toggleCaptions}
-        onToggleAudio={toggleAudio}
-        onBack={onBack}
-        onNext={onNext}
-        loading={loading}
-      />
     </div>
   );
 }
 
+
 export default Slide12AgeCohortScreen;
+
+
+
+

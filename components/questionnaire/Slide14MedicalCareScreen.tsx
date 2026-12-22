@@ -1,8 +1,8 @@
 "use client";
 
+
 import React, { useState, useRef, useEffect } from "react";
-import { SlideFooter } from "./SlideFooter";
-import { CaptionsPanel } from "./CaptionsPanel";
+
 
 // ============================================================================
 // Constants (matches reference tablet aspect 827x577 = 1.433)
@@ -10,11 +10,13 @@ import { CaptionsPanel } from "./CaptionsPanel";
 const STAGE_W = 760;
 const STAGE_H = 530;
 
+
 export interface CareOption {
   value: string;
   labelEn: string;
   labelEs: string;
 }
+
 
 export const CARE_OPTIONS: CareOption[] = [
   { value: "yes", labelEn: "Yes", labelEs: "Sí" },
@@ -22,14 +24,16 @@ export const CARE_OPTIONS: CareOption[] = [
   { value: "unsure", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro" },
 ];
 
+
 export const LOCATION_OPTIONS = [
   { value: "emergency_room", labelEn: "Emergency room\n(ER)", labelEs: "Sala de emergencias\n(ER)" },
-  { value: "urgent_care", labelEn: "Urgent care", labelEs: "Atención de urgencias" },
+  { value: "urgent_care", labelEn: "Urgent care", labelEs: "Centro de urgencias" },
   { value: "primary_care_doctor", labelEn: "Primary care doctor", labelEs: "Médico de atención primaria" },
   { value: "hospital", labelEn: "Hospital", labelEs: "Hospital" },
-  { value: "phone_call", labelEn: "Phone call with doctor", labelEs: "Llamada telefónica con el médico" },
-  { value: "unsure", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro/No lo sé" },
+  { value: "phone_call", labelEn: "Phone call with doctor", labelEs: "Llamada con el médico" },
+  { value: "unsure", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro" },
 ];
+
 
 function isCareSelected(optValue: string, currentSelected?: string): boolean {
   if (!currentSelected) return false;
@@ -40,6 +44,7 @@ function isCareSelected(optValue: string, currentSelected?: string): boolean {
   if (optValue === "unsure" && (s.includes("unsure") || s.includes("know") || s.includes("no estoy seguro"))) return true;
   return false;
 }
+
 
 function isLocationSelected(optValue: string, currentLocation?: string): boolean {
   if (!currentLocation) return false;
@@ -54,6 +59,7 @@ function isLocationSelected(optValue: string, currentLocation?: string): boolean
   return false;
 }
 
+
 const mobileLayoutCSS = (scope: string) => `
   ${scope} {
     align-items: flex-start;
@@ -67,7 +73,6 @@ const mobileLayoutCSS = (scope: string) => `
     min-height: 100% !important;
     border-radius: 0 !important;
     transform: none !important;
-    zoom: 1 !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -78,7 +83,6 @@ const mobileLayoutCSS = (scope: string) => `
     overflow: visible !important;
     background-color: transparent !important;
   }
-  ${scope} .s14-stage-body { display: contents !important; min-height: 0 !important; }
   ${scope} .s14-heading {
     position: static !important;
     width: 100% !important;
@@ -86,7 +90,7 @@ const mobileLayoutCSS = (scope: string) => `
     font-size: 18px !important;
     line-height: 1.35 !important;
     text-align: center !important;
-    margin: 0 auto 14px auto !important;
+    margin: 0 auto !important;
   }
   ${scope} .s14-card {
     position: static !important;
@@ -117,11 +121,11 @@ const mobileLayoutCSS = (scope: string) => `
     max-width: 360px !important;
   }
   ${scope} .s14-audio-controls { position: static !important; order: 1 !important; margin: 0 auto !important; }
-  ${scope} .s14-nav-center { position: static !important; order: 2 !important; transform: none !important;
-    zoom: 1 !important; width: 100% !important; gap: 14px !important; justify-content: space-between !important; }
+  ${scope} .s14-nav-center { position: static !important; order: 2 !important; transform: none !important; width: 100% !important; gap: 14px !important; justify-content: space-between !important; }
   ${scope} .s14-btn-nav { flex: 1 1 0% !important; height: 44px !important; min-height: 44px !important; font-size: 16px !important; }
   ${scope} .s14-captions-panel { position: static !important; width: 100% !important; max-width: 360px !important; bottom: auto !important; }
 `;
+
 
 const SLIDE14_CSS = `
   .s14-sr-only {
@@ -138,43 +142,36 @@ const SLIDE14_CSS = `
   }
   .s14-heading:focus, .s14-heading:focus-visible { outline: none !important; }
 
+
   .s14-root, .s14-root *, .s14-root *::before, .s14-root *::after { box-sizing: border-box; }
+
 
   .s14-root {
     position: relative;
     display: flex;
     flex: 1 1 0%;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
     width: 100%;
-    min-height: 100%;
-    height: auto;
+    height: 100%;
     min-height: 0;
     background-color: transparent;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    overflow-x: hidden;
-    overflow-y: auto;
+    overflow: hidden;
     color: #1d2423;
   }
+
 
   .s14-stage {
     position: relative;
     width: ${STAGE_W}px;
-    min-height: ${STAGE_H}px;
-    height: auto;
+    height: ${STAGE_H}px;
     flex: none;
     transform-origin: center center;
     background-color: transparent;
-    margin: auto 0;
-    display: flex;
-    flex-direction: column;
-    overflow: visible;
+    overflow: hidden;
   }
-  .s14-stage-body {
-    position: relative;
-    min-height: 446px;
-    flex: 1 0 auto;
-  }
+
 
   /* ---- 1. Left-aligned Bold Heading ---- */
   .s14-heading {
@@ -194,6 +191,7 @@ const SLIDE14_CSS = `
     z-index: 5;
   }
 
+
   /* ---- 2. Sage-Teal Card ---- */
   .s14-card {
     position: absolute;
@@ -211,6 +209,7 @@ const SLIDE14_CSS = `
     z-index: 5;
   }
 
+
   .s14-options-row {
     display: flex;
     align-items: center;
@@ -218,6 +217,7 @@ const SLIDE14_CSS = `
     gap: 14px;
     width: 100%;
   }
+
 
   .s14-option-btn {
     min-height: 36px;
@@ -246,12 +246,14 @@ const SLIDE14_CSS = `
   }
   .s14-option-btn:active { transform: scale(0.98); }
 
+
   .s14-option-btn--selected {
     background-color: #ffd41d !important;
     border-color: #1c5249 !important;
     color: #142724 !important;
     font-weight: 600;
   }
+
 
   .s14-location-badge {
     display: flex;
@@ -278,6 +280,7 @@ const SLIDE14_CSS = `
     font-size: 12.5px;
   }
 
+
   /* ---- 3. Nurse Anna (hand on heart pose) on Right ---- */
   .s14-nurse {
     position: absolute;
@@ -300,12 +303,13 @@ const SLIDE14_CSS = `
     user-select: none;
   }
 
+
   /* ---- 4. Bottom Bar ---- */
   .s14-bottom-bar {
-    position: relative;
-    width: 100%;
-    flex: none;
-    margin-top: 10px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
     height: 74px;
     display: flex;
     align-items: center;
@@ -346,6 +350,7 @@ const SLIDE14_CSS = `
   .s14-btn-next { background-color: #f9fa9a; color: #142724; border-color: #3c7c87; }
   .s14-btn-next:hover:not(:disabled) { background-color: #f2f380; }
 
+
   .s14-audio-controls {
     position: absolute;
     right: 52px;
@@ -372,9 +377,12 @@ const SLIDE14_CSS = `
   }
   .s14-audio-btn:hover { transform: scale(1.08); opacity: 0.85; }
 
+
   .s14-captions-panel {
-    position: relative;
-    margin: 14px 52px 0;
+    position: absolute;
+    bottom: 66px;
+    left: 52px;
+    right: 52px;
     background: #143833;
     color: #fff;
     border: 1.5px solid #bddfd8;
@@ -398,6 +406,7 @@ const SLIDE14_CSS = `
   }
   .s14-captions-text { font-size: 13.5px; line-height: 1.4; margin: 0; font-weight: 500; color: #fff; }
 
+
   /* ---- Modal 15: Care Location Dialog ---- */
   .s14-modal-overlay {
     position: fixed;
@@ -411,7 +420,6 @@ const SLIDE14_CSS = `
     backdrop-filter: blur(2px);
   }
   .s14-modal-card {
-    position: relative;
     background-color: #fffef2;
     border: 2px solid #142724;
     border-radius: 24px;
@@ -425,35 +433,12 @@ const SLIDE14_CSS = `
     flex-direction: column;
     gap: 1.35rem;
   }
-  .s14-modal-close-x {
-    position: absolute;
-    top: 1rem;
-    right: 1.25rem;
-    width: 36px;
-    height: 36px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 9999px;
-    border: none;
-    background: transparent;
-    color: rgba(20, 39, 36, 0.7);
-    font-size: 1.25rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background-color 0.15s ease, color 0.15s ease;
-  }
-  .s14-modal-close-x:hover {
-    background-color: rgba(0, 0, 0, 0.06);
-    color: #142724;
-  }
   .s14-modal-heading {
     font-size: 1.5rem;
     font-weight: 700;
     line-height: 1.3;
     color: #142724;
     margin: 0;
-    padding: 0 2rem;
     text-align: center;
     outline: none;
   }
@@ -493,18 +478,21 @@ const SLIDE14_CSS = `
     color: #142724 !important;
   }
   .s14-modal-footer { display: flex; justify-content: flex-end; }
-  .s14-done-btn {
-    background-color: #f9fa9a;
-    border: 1.6px solid #2b7a85;
-    border-radius: 9999px;
-    padding: 0.65rem 1.6rem;
+  .s14-modal-close-btn {
+    background-color: #ffffff;
+    border: 1.5px solid #759c92;
+    border-radius: 8px;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #3a5750;
     font-size: 1rem;
     font-weight: 700;
-    color: #142724;
     cursor: pointer;
-    transition: background-color 0.15s ease;
   }
-  .s14-done-btn:hover { background-color: #f5f77a; }
+
 
   @media (max-width: 767px) {
     .s14-modal-card {
@@ -519,6 +507,7 @@ const SLIDE14_CSS = `
   }
   ${mobileLayoutCSS(".s14-root.is-mobile")}
 
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.001ms !important;
@@ -527,6 +516,7 @@ const SLIDE14_CSS = `
     }
   }
 `;
+
 
 export interface Slide14MedicalCareScreenProps {
   isSpanish?: boolean;
@@ -550,6 +540,7 @@ export interface Slide14MedicalCareScreenProps {
   };
 }
 
+
 export function Slide14MedicalCareScreen({
   isSpanish = false,
   selected,
@@ -572,30 +563,37 @@ export function Slide14MedicalCareScreen({
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const buttonRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
+
   const [scale, setScale] = useState<number>(1);
   const [modalOpen, setModalOpen] = useState(false);
   const [audioPlaying, setAudioPlaying] = useState<boolean>(false);
   const [showCaptions, setShowCaptions] = useState<boolean>(false);
   const [liveAnnouncement, setLiveAnnouncement] = useState<string>("");
 
+
   const isEs = isSpanish || (locale ? locale.startsWith("es") : false);
   const isMobile = variant === "mobile";
   const isDesktop = variant === "desktop";
   const variantClass = isMobile ? " is-mobile" : isDesktop ? " is-desktop" : "";
 
-  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
-  const effectiveAudioSrc = isEs
-    ? `${basePath}/audio/es/slides/slide14_es.mp3`
-    : `${basePath}/audio/en/slides/slide14_en.mp3`;
 
-  const effectiveTranscript = isEs
-    ? "¿Su hijo recibió atención médica por su reacción? Sí, No, No estoy seguro/No lo sé."
-    : "Did your child receive medical care for their reaction? Yes, No, Unsure/I don't know.";
+  const effectiveAudioSrc =
+    audioSrc ||
+    (isEs ? "/audio/exported/screen6_4_care_es.mp3" : "/audio/exported/screen6_4_care_en.mp3");
+
+
+  const effectiveTranscript =
+    transcriptText ||
+    (isEs
+      ? "¿Su hijo recibió atención médica por su reacción?"
+      : "Did your child receive medical care for their reaction?");
+
 
   useEffect(() => {
     const timer = setTimeout(() => headingRef.current?.focus({ preventScroll: true }), 50);
     return () => clearTimeout(timer);
   }, []);
+
 
   useEffect(() => {
     const el = rootRef.current;
@@ -619,6 +617,7 @@ export function Slide14MedicalCareScreen({
     };
   }, [variant]);
 
+
   useEffect(() => {
     if (!modalOpen) return;
     const timer = setTimeout(() => modalHeadingRef.current?.focus(), 50);
@@ -632,6 +631,7 @@ export function Slide14MedicalCareScreen({
     };
   }, [modalOpen]);
 
+
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === "Escape" && showCaptions && !modalOpen) {
@@ -641,6 +641,7 @@ export function Slide14MedicalCareScreen({
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
   }, [showCaptions, modalOpen]);
+
 
   useEffect(() => {
     const el = audioRef.current;
@@ -656,10 +657,12 @@ export function Slide14MedicalCareScreen({
       el.removeEventListener("pause", onPause);
       el.removeEventListener("ended", onEnded);
       el.pause();
-      try { el.currentTime = 0; } catch {}
-      setAudioPlaying(false);
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
     };
   }, [effectiveAudioSrc, stepId]);
+
 
   const toggleAudio = () => {
     const el = audioRef.current;
@@ -667,13 +670,37 @@ export function Slide14MedicalCareScreen({
     setLiveAnnouncement(willPlay ? "Audio narration playing" : "Audio narration paused");
     if (willPlay) {
       if (el && el.src && !el.src.endsWith(".undefined")) {
-        el.play().catch(() => setAudioPlaying(false));
+        el.play().catch(() => {
+          if (typeof window !== "undefined" && "speechSynthesis" in window) {
+            const utt = new SpeechSynthesisUtterance(effectiveTranscript);
+            utt.lang = isEs ? "es-US" : "en-US";
+            utt.rate = 0.95;
+            utt.onstart = () => setAudioPlaying(true);
+            utt.onend = () => setAudioPlaying(false);
+            utt.onerror = () => setAudioPlaying(false);
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(utt);
+          }
+        });
+      } else if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        const utt = new SpeechSynthesisUtterance(effectiveTranscript);
+        utt.lang = isEs ? "es-US" : "en-US";
+        utt.rate = 0.95;
+        utt.onstart = () => setAudioPlaying(true);
+        utt.onend = () => setAudioPlaying(false);
+        utt.onerror = () => setAudioPlaying(false);
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utt);
       }
     } else {
       el?.pause();
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
       setAudioPlaying(false);
     }
   };
+
 
   const toggleCaptions = () => {
     const next = !showCaptions;
@@ -681,11 +708,13 @@ export function Slide14MedicalCareScreen({
     setLiveAnnouncement(next ? "Closed captions displayed" : "Closed captions hidden");
   };
 
+
   const handleMainOption = (val: string) => {
     onSelect(val);
     if (isCareSelected("yes", val)) setModalOpen(true);
     else onLocationSelect("");
   };
+
 
   const handleNextClick = () => {
     if (onNext) onNext();
@@ -696,8 +725,10 @@ export function Slide14MedicalCareScreen({
     else if (navProps?.onBack) navProps.onBack();
   };
 
+
   const isLoading = loading || navProps?.loading || false;
   const isNextEnabled = !!selected && !isLoading;
+
 
   const handleKeyDown = (e: React.KeyboardEvent, index: number) => {
     let nextIndex = -1;
@@ -714,9 +745,11 @@ export function Slide14MedicalCareScreen({
     }
   };
 
+
   const selectedLocLabel = isEs
     ? LOCATION_OPTIONS.find((l) => isLocationSelected(l.value, locationSelected))?.labelEs || locationSelected
     : LOCATION_OPTIONS.find((l) => isLocationSelected(l.value, locationSelected))?.labelEn?.replace("\n", " ") || locationSelected;
+
 
   return (
     <div
@@ -730,9 +763,11 @@ export function Slide14MedicalCareScreen({
     >
       <style dangerouslySetInnerHTML={{ __html: SLIDE14_CSS }} />
 
+
       <div className="s14-sr-only" role="status" aria-live="polite" aria-atomic="true">
         {liveAnnouncement}
       </div>
+
 
       <audio
         ref={audioRef}
@@ -742,17 +777,18 @@ export function Slide14MedicalCareScreen({
         aria-hidden="true"
       />
 
+
       {/* ── Scale-locked desktop stage ── */}
       <div
         className="s14-stage"
-        style={!isMobile ? { zoom: scale } : undefined}
+        style={!isMobile ? { transform: `scale(${scale})` } : undefined}
       >
-        <div className="s14-stage-body">
         <h1 ref={headingRef} tabIndex={-1} id="slide14-title" className="s14-heading">
           {isEs
             ? "¿Su hijo recibió atención médica por su reacción?"
             : "Did your child receive medical care for their reaction?"}
         </h1>
+
 
         <div className="s14-card">
           <div role="radiogroup" aria-labelledby="slide14-title" className="s14-options-row">
@@ -779,6 +815,7 @@ export function Slide14MedicalCareScreen({
             })}
           </div>
 
+
           {isCareSelected("yes", selected) && locationSelected && (
             <div className="s14-location-badge">
               <span>
@@ -792,15 +829,21 @@ export function Slide14MedicalCareScreen({
           )}
         </div>
 
+
         <div className="s14-nurse" aria-hidden="true">
           <img src="/images/Slide14New.png?v=5" alt="" className="s14-nurse-img" draggable={false} />
         </div>
 
-        </div>
 
-        
+        {showCaptions && (
+          <div className="s14-captions-panel" role="region" aria-label={isEs ? "Subtítulos" : "Closed captions"}>
+            <span className="s14-captions-tag" aria-hidden="true">CC</span>
+            <p className="s14-captions-text">{effectiveTranscript}</p>
+          </div>
+        )}
 
-        <footer className="s14-bottom-bar" style={{ display: "none" }} role="toolbar" aria-label="Slide navigation and media controls">
+
+        <footer className="s14-bottom-bar" role="toolbar" aria-label="Slide navigation and media controls">
           <nav className="s14-nav-center" aria-label="Slide pagination">
             <button type="button" onClick={handleBackClick} disabled={isLoading} className="s14-btn-nav s14-btn-back">
               {isEs ? "Atrás" : "Back"}
@@ -816,6 +859,7 @@ export function Slide14MedicalCareScreen({
             </button>
           </nav>
 
+
           <div className="s14-audio-controls">
             <button type="button" className="s14-audio-btn" onClick={toggleCaptions} aria-pressed={showCaptions}
               aria-label={showCaptions ? "Hide closed captions" : "Show closed captions"}>
@@ -830,6 +874,7 @@ export function Slide14MedicalCareScreen({
                   fontFamily="ui-sans-serif, system-ui, sans-serif">CC</text>
               </svg>
             </button>
+
 
             <button type="button" className="s14-audio-btn" onClick={toggleAudio} aria-pressed={audioPlaying}
               aria-label={audioPlaying ? "Pause audio narration" : "Play audio narration"}>
@@ -856,23 +901,7 @@ export function Slide14MedicalCareScreen({
           </div>
         </footer>
       </div>
-      {showCaptions && (
-        <CaptionsPanel
-          text={effectiveTranscript}
-          onClose={() => setShowCaptions(false)}
-          isSpanish={isSpanish}
-        />
-      )}
-      <SlideFooter
-        isSpanish={isEs}
-        showCaptions={showCaptions}
-        audioPlaying={audioPlaying}
-        onToggleCaptions={toggleCaptions}
-        onToggleAudio={toggleAudio}
-        onBack={onBack}
-        onNext={onNext}
-        loading={loading}
-      />
+
 
       {/* MODAL 15: Where did your child get medical care? */}
       {modalOpen && (
@@ -881,21 +910,17 @@ export function Slide14MedicalCareScreen({
           aria-modal="true"
           aria-labelledby="modal-15-heading"
           className="s14-modal-overlay"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setModalOpen(false);
+          }}
         >
           <div className="s14-modal-card">
-            <button
-              type="button"
-              onClick={() => setModalOpen(false)}
-              className="s14-modal-close-x"
-              aria-label={isEs ? "Cerrar" : "Close"}
-            >
-              ✕
-            </button>
             <h2 id="modal-15-heading" ref={modalHeadingRef} tabIndex={-1} className="s14-modal-heading">
               {isEs
                 ? "¿Dónde recibió atención médica para la reacción?"
                 : "Where did your child get medical care for the reaction?"}
             </h2>
+
 
             <div className="s14-modal-grid">
               {LOCATION_OPTIONS.map((loc) => {
@@ -907,6 +932,7 @@ export function Slide14MedicalCareScreen({
                     type="button"
                     onClick={() => {
                       onLocationSelect(loc.value);
+                      setModalOpen(false);
                     }}
                     className={`s14-modal-btn${isLocChecked ? " s14-modal-btn--selected" : ""}`}
                   >
@@ -916,13 +942,15 @@ export function Slide14MedicalCareScreen({
               })}
             </div>
 
+
             <div className="s14-modal-footer">
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="s14-done-btn"
+                aria-label={isEs ? "Cerrar" : "Close"}
+                className="s14-modal-close-btn"
               >
-                {isEs ? "Listo" : "Done"}
+                ✕
               </button>
             </div>
           </div>
@@ -932,4 +960,9 @@ export function Slide14MedicalCareScreen({
   );
 }
 
+
 export default Slide14MedicalCareScreen;
+
+
+
+

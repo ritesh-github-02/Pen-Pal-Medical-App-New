@@ -1,8 +1,10 @@
 "use client";
 
+
 import React, { useState, useRef, useEffect } from "react";
 import { SlideFooter } from "./SlideFooter";
 import { CaptionsPanel } from "./CaptionsPanel";
+
 
 export interface Slide2MedicineNamingScreenProps {
   isSpanish?: boolean;
@@ -18,6 +20,7 @@ export interface Slide2MedicineNamingScreenProps {
   variant?: "auto" | "desktop" | "mobile";
 }
 
+
 // Option order matches the reference image exactly:
 // Penicillin → "Pink medicine" → Amoxicillin → Amoxicillin Clavulanate → Augmentin
 export const MEDICINE_OPTIONS_DISPLAY = [
@@ -28,9 +31,11 @@ export const MEDICINE_OPTIONS_DISPLAY = [
   { value: "Augmentin", labelEn: "Augmentin", labelEs: "Augmentin" },
 ];
 
+
 // ─── Desktop stage dimensions (matches reference tablet aspect 827x577 = 1.433) ──
 const STAGE_W = 760;
 const STAGE_H = 530;
+
 
 // ─── Shared Mobile CSS Helper ────────────────────────────────────────────────
 const mobileLayoutCSS = (scope: string) => `
@@ -160,6 +165,7 @@ const mobileLayoutCSS = (scope: string) => `
   }
 `;
 
+
 // ─── CSS ─────────────────────────────────────────────────────────────────────
 const CSS = `
   /* ---- Accessibility ---- */
@@ -177,6 +183,7 @@ const CSS = `
   }
   .s2-heading:focus, .s2-heading:focus-visible { outline: none !important; }
 
+
   /* ---- Root ---- */
   .s2-root {
     position: relative;
@@ -193,6 +200,7 @@ const CSS = `
     overflow-y: auto;
     box-sizing: border-box;
   }
+
 
   /* ---- Scale-locked desktop stage (transparent so outer cream shell shows seamlessly) ---- */
   .s2-stage {
@@ -213,6 +221,7 @@ const CSS = `
     min-height: 446px;
     flex: 1 0 auto;
   }
+
 
   /* ---- Yellow banner (top-left, rounded rectangle) ---- */
   .s2-banner {
@@ -237,10 +246,12 @@ const CSS = `
     letter-spacing: -0.01em;
   }
 
+
   /* On desktop, middle-row is transparent to layout so Nurse & Bottle position directly on .s2-stage */
   .s2-middle-row {
     display: contents;
   }
+
 
   /* ---- Nurse Anna (left, using uploaded nurse-anna-s2.png) ---- */
   .s2-nurse-wrap {
@@ -262,6 +273,7 @@ const CSS = `
     user-select: none;
   }
 
+
   /* ---- Pink Amoxicillin Bottle (center, aligned with checklist top & bottom) ---- */
   .s2-bottle-wrap {
     position: absolute;
@@ -280,6 +292,7 @@ const CSS = `
     object-fit: contain;
     user-select: none;
   }
+
 
   /* ---- Checklist (right, top & bottom aligned flush with bottle) ---- */
   .s2-checklist {
@@ -341,6 +354,7 @@ const CSS = `
     color: #0a1c1a;
   }
 
+
   /* ---- Bottom bar ---- */
   .s2-bottom-bar {
     position: relative;
@@ -354,6 +368,7 @@ const CSS = `
     z-index: 20;
     padding: 0 24px;
   }
+
 
   /* Back + Next centered with wide spacing like reference */
   .s2-nav-center {
@@ -388,6 +403,7 @@ const CSS = `
   .s2-btn-next { background-color: #f9fa9a; color: #142724; border-color: #3c7c87; }
   .s2-btn-next:hover:not(:disabled) { background-color: #f2f380; }
 
+
   /* ---- Audio controls — bottom-right ---- */
   .s2-audio-controls {
     position: absolute;
@@ -414,6 +430,7 @@ const CSS = `
     font-family: inherit;
   }
   .s2-audio-btn:hover { transform: scale(1.08); opacity: 0.85; }
+
 
   /* Captions panel */
   .s2-captions-panel {
@@ -443,6 +460,7 @@ const CSS = `
   }
   .s2-captions-text { font-size: 13.5px; line-height: 1.4; margin: 0; font-weight: 500; color: #fff; }
 
+
   /* ================================================================
      MOBILE LAYOUT  (is-mobile class  OR  ≤767px viewport)
      ================================================================ */
@@ -450,6 +468,7 @@ const CSS = `
     ${mobileLayoutCSS(".s2-root:not(.is-desktop)")}
   }
   ${mobileLayoutCSS(".s2-root.is-mobile")}
+
 
   /* Reduced motion */
   @media (prefers-reduced-motion: reduce) {
@@ -460,6 +479,7 @@ const CSS = `
     }
   }
 `;
+
 
 export function Slide2MedicineNamingScreen({
   isSpanish = false,
@@ -479,21 +499,26 @@ export function Slide2MedicineNamingScreen({
   const [liveAnnouncement, setLiveAnnouncement] = useState<string>("");
   const [scale, setScale] = useState<number>(1);
 
+
   const rootRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
 
+
   const activeLocale = locale || (isSpanish ? "es" : "en");
   const isEs = activeLocale.startsWith("es") || isSpanish;
+
 
   const isMobile = variant === "mobile";
   const isDesktop = variant === "desktop";
   const variantClass = isMobile ? " is-mobile" : isDesktop ? " is-desktop" : "";
 
+
   // Scale-locked stage — proportionally fills the tablet container on desktop
   useEffect(() => {
     const root = rootRef.current;
     if (!root || typeof ResizeObserver === "undefined") return;
+
 
     const update = () => {
       if (variant === "mobile" || (variant !== "desktop" && window.innerWidth < 768)) {
@@ -507,6 +532,7 @@ export function Slide2MedicineNamingScreen({
       setScale(Math.min(safeW / STAGE_W, safeH / STAGE_H));
     };
 
+
     update();
     const obs = new ResizeObserver(update);
     obs.observe(root);
@@ -517,10 +543,12 @@ export function Slide2MedicineNamingScreen({
     };
   }, [variant]);
 
+
   // Focus heading on mount (WCAG 2.4.3)
   useEffect(() => {
     headingRef.current?.focus({ preventScroll: true });
   }, []);
+
 
   // Escape dismisses captions (WCAG 1.4.13)
   useEffect(() => {
@@ -534,12 +562,15 @@ export function Slide2MedicineNamingScreen({
     return () => window.removeEventListener("keydown", handleKey);
   }, [showCaptions, isEs]);
 
+
   const nextEnabled = !!selected && !loading;
+
 
   const handleOptionSelect = (val: string, label: string) => {
     onSelect(val);
     setLiveAnnouncement(isEs ? `Seleccionado: ${label}` : `Selected: ${label}`);
   };
+
 
   const handleKeyDown = (e: React.KeyboardEvent, currentIndex: number) => {
     if (e.key === "ArrowDown" || e.key === "ArrowRight") {
@@ -555,14 +586,17 @@ export function Slide2MedicineNamingScreen({
     }
   };
 
+
   const effectiveTranscript =
     transcriptText ||
     (isEs
       ? 'Seleccione cómo le llama a la penicilina. ¡Tiene muchos nombres diferentes! Penicilina, “Medicina rosa”, Amoxicilina, Amoxicilina clavulanato, Augmentin.'
       : 'Select what you call penicillin. It has lots of different names! Penicillin, "Pink medicine", Amoxicillin, Amoxicillin Clavulanate, Augmentin.');
 
+
   const effectiveAudioSrc =
     audioSrc || (isEs ? "/audio/exported/slide2_naming_es.mp3" : "/audio/exported/slide2_naming_en.mp3");
+
 
   // Sync audio element events
   useEffect(() => {
@@ -586,6 +620,7 @@ export function Slide2MedicineNamingScreen({
       }
     };
   }, [effectiveAudioSrc, stepId]);
+
 
   const toggleAudio = () => {
     const el = audioRef.current;
@@ -628,6 +663,7 @@ export function Slide2MedicineNamingScreen({
     }
   };
 
+
   const toggleCaptions = () => {
     const next = !showCaptions;
     setShowCaptions(next);
@@ -637,6 +673,7 @@ export function Slide2MedicineNamingScreen({
         : isEs ? "Subtítulos ocultados" : "Closed captions hidden"
     );
   };
+
 
   return (
     <div
@@ -650,10 +687,12 @@ export function Slide2MedicineNamingScreen({
     >
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
 
+
       {/* SR live region */}
       <div className="s2-sr-only" role="status" aria-live="polite" aria-atomic="true">
         {liveAnnouncement}
       </div>
+
 
       {/* Hidden audio */}
       <audio
@@ -663,6 +702,7 @@ export function Slide2MedicineNamingScreen({
         className="s2-sr-only"
         aria-hidden="true"
       />
+
 
       {/* ── Scale-locked stage ── */}
       <div
@@ -679,6 +719,7 @@ export function Slide2MedicineNamingScreen({
           </h1>
         </div>
 
+
         {/* 2. Nurse Anna (left) + Amoxicillin Bottle (center) */}
         <div className="s2-middle-row">
           <div className="s2-nurse-wrap" aria-hidden="true">
@@ -690,6 +731,7 @@ export function Slide2MedicineNamingScreen({
             />
           </div>
 
+
           <div className="s2-bottle-wrap">
             <img
               src="/images/bottle.png"
@@ -699,6 +741,7 @@ export function Slide2MedicineNamingScreen({
             />
           </div>
         </div>
+
 
         {/* 3. Checklist — right, flush with bottle top & bottom */}
         <div
@@ -738,10 +781,13 @@ export function Slide2MedicineNamingScreen({
           })}
         </div>
 
+
         {/* Captions panel */}
         </div>
 
-        
+
+       
+
 
         {/* 4. Bottom bar */}
         <footer
@@ -771,6 +817,7 @@ export function Slide2MedicineNamingScreen({
               {loading ? "..." : isEs ? "Siguiente" : "Next"}
             </button>
           </nav>
+
 
           <div className="s2-audio-controls">
             <button
@@ -821,6 +868,7 @@ export function Slide2MedicineNamingScreen({
                 </text>
               </svg>
             </button>
+
 
             <button
               type="button"
@@ -920,4 +968,9 @@ export function Slide2MedicineNamingScreen({
   );
 }
 
+
 export default Slide2MedicineNamingScreen;
+
+
+
+
