@@ -1,7 +1,9 @@
 "use client";
 
+
 import React, { useRef, useEffect, useCallback, memo, useState } from "react";
 import AudioPlayer from "./AudioPlayer";
+
 
 export interface Slide1IntroScreenProps {
   title?: string;
@@ -20,9 +22,11 @@ export interface Slide1IntroScreenProps {
   variant?: "auto" | "desktop" | "mobile";
 }
 
+
 /** Fixed design canvas dimensions */
 const STAGE_W = 760;
 const STAGE_H = 480;
+
 
 const SLIDE1_COMPONENT_CSS = `
   .s1-root,
@@ -31,6 +35,7 @@ const SLIDE1_COMPONENT_CSS = `
   .s1-root *::after {
     box-sizing: border-box;
   }
+
 
   .s1-root {
     position: relative;
@@ -46,6 +51,7 @@ const SLIDE1_COMPONENT_CSS = `
     font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
   }
 
+
   .s1-sr-only {
     position: absolute !important;
     width: 1px !important;
@@ -58,6 +64,7 @@ const SLIDE1_COMPONENT_CSS = `
     border: 0 !important;
   }
 
+
   .s1-root button:focus-visible,
   .s1-root a:focus-visible,
   .s1-root [tabindex="0"]:focus-visible {
@@ -65,10 +72,12 @@ const SLIDE1_COMPONENT_CSS = `
     outline-offset: 3px !important;
   }
 
+
   .s1-title:focus,
   .s1-title:focus-visible {
     outline: none !important;
   }
+
 
   /* ---------------- Desktop Scaled Stage ---------------- */
   .s1-stage {
@@ -80,6 +89,7 @@ const SLIDE1_COMPONENT_CSS = `
     background-color: transparent;
     pointer-events: auto;
   }
+
 
   /* Left column: Text & CTA Button */
   .s1-left-col {
@@ -95,6 +105,7 @@ const SLIDE1_COMPONENT_CSS = `
     z-index: 10;
   }
 
+
 .s1-title {
   font-size: 76px;
   font-weight: 900;
@@ -109,6 +120,7 @@ const SLIDE1_COMPONENT_CSS = `
   paint-order: stroke fill;
 }
 
+
   .s1-subtitle {
     font-size: 26px; /* Increased from 19px */
     font-weight: 600;
@@ -120,6 +132,7 @@ const SLIDE1_COMPONENT_CSS = `
     font-family: inherit;
   }
 
+
   .s1-copy {
     font-size: 22px; /* Increased for readability */
     font-weight: 500;
@@ -128,6 +141,7 @@ const SLIDE1_COMPONENT_CSS = `
     max-width: 460px;
     margin: 0 0 36px 0;
   }
+
 
   .s1-btn-start {
     min-height: 46px;
@@ -168,6 +182,7 @@ const SLIDE1_COMPONENT_CSS = `
     box-shadow: none;
   }
 
+
   .s1-nurse-col {
     position: absolute;
     right: 20px;
@@ -181,6 +196,7 @@ const SLIDE1_COMPONENT_CSS = `
     pointer-events: none;
   }
 
+
   .s1-nurse-img {
     max-height: 400px;
     max-width: 100%;
@@ -189,6 +205,7 @@ const SLIDE1_COMPONENT_CSS = `
     object-fit: contain;
     filter: drop-shadow(0 4px 10px rgba(18, 64, 61, 0.12));
   }
+
 
   .s1-audio-desktop {
     position: absolute;
@@ -217,6 +234,7 @@ const SLIDE1_COMPONENT_CSS = `
     opacity: 0.85 !important;
   }
 
+
   .s1-mobile-nav {
     display: none;
   }
@@ -232,6 +250,7 @@ const SLIDE1_COMPONENT_CSS = `
     margin: 0 auto 10px auto !important;
     transform: none !important;
   }
+
 
   /* ---------------- Responsive Mobile Layout (< 768px) ---------------- */
   @media (max-width: 767px) {
@@ -332,6 +351,7 @@ const SLIDE1_COMPONENT_CSS = `
     }
   }
 
+
   /* ---------------- Explicit variant="mobile" ---------------- */
   .s1-root.is-mobile {
     overflow-y: auto !important;
@@ -429,6 +449,7 @@ const SLIDE1_COMPONENT_CSS = `
     font-weight: 700 !important;
   }
 
+
   @media (prefers-reduced-motion: reduce) {
     .s1-root *,
     .s1-root *::before,
@@ -439,6 +460,7 @@ const SLIDE1_COMPONENT_CSS = `
     }
   }
 `;
+
 
 export const Slide1IntroScreen = memo(function Slide1IntroScreen({
   title = "PEN-PAL",
@@ -462,16 +484,19 @@ export const Slide1IntroScreen = memo(function Slide1IntroScreen({
   const rootRef = useRef<HTMLDivElement | null>(null);
   const [scale, setScale] = useState(1);
 
+
   useEffect(() => {
     if (autoFocusHeading) {
       headingRef.current?.focus({ preventScroll: true });
     }
   }, [headingRef, autoFocusHeading]);
 
+
   // Fit the fixed vector design stage into the tablet mockup frame without distorting
   useEffect(() => {
     const el = rootRef.current;
     if (!el || typeof ResizeObserver === "undefined") return;
+
 
     const update = () => {
       if (variant === "mobile" || (variant !== "desktop" && window.innerWidth < 768)) {
@@ -482,10 +507,11 @@ export const Slide1IntroScreen = memo(function Slide1IntroScreen({
       if (!w || !h) return;
       const safeW = Math.max(0, w - 32);
       const safeH = Math.max(0, h - 32);
-      
+     
       // Scales up perfectly on large screens (No cap)
       setScale(Math.min(safeW / STAGE_W, safeH / STAGE_H));
     };
+
 
     update();
     const observer = new ResizeObserver(update);
@@ -497,11 +523,13 @@ export const Slide1IntroScreen = memo(function Slide1IntroScreen({
     };
   }, [variant]);
 
+
   const introSubtitle =
     description ||
     (isSpanish
       ? "Padres informados e involucrados en el tema de las alergias a la penicilina"
       : "Parents Engaged in Penicillin Allergies");
+
 
   const rawCopy =
     content ||
@@ -509,7 +537,9 @@ export const Slide1IntroScreen = memo(function Slide1IntroScreen({
       ? "¡Hola! Soy la enfermera Anna. Hablemos de las alergias a la penicilina en los niños."
       : "Hi! I'm nurse Anna. Let's talk about penicillin allergies in kids.");
 
+
   const mainCopy = rawCopy.replace(/\s*(Get started\.?|¡Comenzar!?)\s*$/i, "").trim();
+
 
   const effectiveAudioSrc =
     audioSrc ||
@@ -517,11 +547,13 @@ export const Slide1IntroScreen = memo(function Slide1IntroScreen({
       ? "/audio/exported/screen1_intro_es.mp3"
       : "/audio/exported/screen1_intro_en.mp3");
 
+
   const effectiveTranscript =
     transcriptText ||
     (isSpanish
       ? "PEN-PAL. Padres informados e involucrados en el tema de las alergias a la penicilina. ¡Hola! Soy la enfermera Anna. Hablemos de las alergias a la penicilina en los niños."
       : "PEN-PAL. Parents Engaged in Penicillin Allergies. Hi! I'm nurse Anna. Let's talk about penicillin allergies in kids.");
+
 
   const handleStart = useCallback(() => {
     if (loading) return;
@@ -529,8 +561,10 @@ export const Slide1IntroScreen = memo(function Slide1IntroScreen({
     if (onNext) onNext("yes");
   }, [loading, onAnswer, onNext]);
 
+
   const variantClass =
     variant === "mobile" ? " is-mobile" : variant === "desktop" ? " is-desktop" : "";
+
 
   const desktopGradient = `
     radial-gradient(circle at 12% 16%, #a1aef2 0%, rgba(161, 174, 242, 0) 55%),
@@ -540,15 +574,19 @@ export const Slide1IntroScreen = memo(function Slide1IntroScreen({
     linear-gradient(135deg, #a6bbf5 0%, #90e1ea 32%, #c2f2ce 68%, #e2f5db 100%)
   `;
 
+
   const isMobileViewport =
     variant === "mobile" ||
     (variant !== "desktop" && typeof window !== "undefined" && window.innerWidth < 768);
+
 
   const ctaLabel = isSpanish
     ? "Comenzar - Iniciar la guía PEN-PAL"
     : "Get Started - Begin the PEN-PAL guide";
 
+
   const ctaText = loading ? "..." : isSpanish ? "¡Comenzar!" : "Get Started!";
+
 
   return (
     <section
@@ -565,6 +603,7 @@ export const Slide1IntroScreen = memo(function Slide1IntroScreen({
     >
       <style dangerouslySetInnerHTML={{ __html: SLIDE1_COMPONENT_CSS }} />
 
+
       <div className="s1-stage" style={{ zoom: scale }}>
         <div className="s1-left-col">
           <h1
@@ -576,9 +615,12 @@ export const Slide1IntroScreen = memo(function Slide1IntroScreen({
             {title || "PEN-PAL"}
           </h1>
 
+
           <p className="s1-subtitle">{introSubtitle}</p>
 
+
           <p className="s1-copy">{mainCopy}</p>
+
 
           <button
             type="button"
@@ -590,6 +632,7 @@ export const Slide1IntroScreen = memo(function Slide1IntroScreen({
             {ctaText}
           </button>
         </div>
+
 
         <div className="s1-nurse-col">
           <img
@@ -603,6 +646,7 @@ export const Slide1IntroScreen = memo(function Slide1IntroScreen({
             draggable={false}
           />
         </div>
+
 
         <footer
           className="s1-audio-desktop"
@@ -622,6 +666,7 @@ export const Slide1IntroScreen = memo(function Slide1IntroScreen({
           />
         </footer>
 
+
         <div className="s1-mobile-nav z-30">
           <div className="s1-audio-wrapper">
             <AudioPlayer
@@ -632,6 +677,7 @@ export const Slide1IntroScreen = memo(function Slide1IntroScreen({
               size="large"
             />
           </div>
+
 
           <button
             type="button"
@@ -648,6 +694,13 @@ export const Slide1IntroScreen = memo(function Slide1IntroScreen({
   );
 });
 
+
 export default Slide1IntroScreen;
+
+
+
+
+
+
 
 
