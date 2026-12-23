@@ -1,10 +1,8 @@
 "use client";
 
-
 import React, { useState, useRef, useEffect } from "react";
 import { SlideFooter } from "./SlideFooter";
 import { CaptionsPanel } from "./CaptionsPanel";
-
 
 // ============================================================================
 // Constants (matches reference tablet aspect 827x577 = 1.433)
@@ -12,14 +10,20 @@ import { CaptionsPanel } from "./CaptionsPanel";
 const STAGE_W = 760;
 const STAGE_H = 530;
 
-
-export interface Slide19RepeatUseScreenProps {
+export interface Slide16ResolutionScreenProps {
   variant?: "auto" | "desktop" | "mobile";
   isSpanish?: boolean;
   selected?: string;
-  reactionDetailSelected?: string;
-  onSelect: (val: string) => void;
-  onReactionDetailSelect: (detail: string) => void;
+  medicines?: string[];
+  resolutionMedicines?: string[];
+  route?: string;
+  resolutionRoute?: string;
+  onSelectResolution?: (val: string) => void;
+  onSelect?: (val: string) => void;
+  onSelectMedicines?: (meds: string[]) => void;
+  onMedicinesSelect?: (meds: string[]) => void;
+  onSelectRoute?: (route: string) => void;
+  onRouteChange?: (route: string) => void;
   onNext?: () => void;
   onBack?: () => void;
   loading?: boolean;
@@ -35,70 +39,64 @@ export interface Slide19RepeatUseScreenProps {
   };
 }
 
-
-export interface RepeatOption {
+interface ResolutionOption {
   value: string;
   labelEn: string;
   labelEs: string;
-  variant?: "compact" | "wide";
 }
 
-
-export const REPEAT_OPTIONS: RepeatOption[] = [
-  { value: "yes", labelEn: "Yes", labelEs: "Sí", variant: "compact" },
-  { value: "no", labelEn: "No", labelEs: "No", variant: "compact" },
-  { value: "unsure", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro/ No lo sé", variant: "wide" },
+export const RESOLUTION_OPTIONS: ResolutionOption[] = [
+  { value: "with_medication", labelEn: "With medication", labelEs: "Con medicación" },
+  { value: "on_its_own", labelEn: "On its own", labelEs: "Por sí sola" },
+  { value: "unsure", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro/ No lo sé" },
 ];
 
-
-export const REPEAT_DETAIL_OPTIONS = [
-  {
-    value: "yes_no_reaction",
-    labelEn: "Yes, and they did not have a reaction",
-    labelEs: "Sí, y no tuvieron reacción",
-  },
-  {
-    value: "yes_had_reaction",
-    labelEn: "Yes, and they had a reaction",
-    labelEs: "Sí, y tuvieron reacción",
-  },
-  {
-    value: "unsure",
-    labelEn: "Unsure / I don't know",
-    labelEs: "No estoy seguro/ No lo sé",
-  },
+export const MEDICATION_OPTIONS = [
+  { value: "allergy_medicine", labelEn: "Allergy medicine\n(Benadryl, Zyrtec)", labelEs: "Medicina para la alergia\n(Benadryl, Zyrtec)" },
+  { value: "steroid_medicine", labelEn: "Steroid medicine\n(Prednisone)", labelEs: "Medicamento esteroide\n(Prednisona)" },
+  { value: "epinephrine", labelEn: "Epinephrine\n(EpiPen)", labelEs: "Epinefrina\n(EpiPen)" },
+  { value: "unsure", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro/ No lo sé" },
 ];
 
+export const ROUTE_OPTIONS = [
+  { value: "mouth", labelEn: "Mouth", labelEs: "Vía oral" },
+  { value: "iv", labelEn: "IV", labelEs: "Intravenosa" },
+  { value: "shot", labelEn: "Shot", labelEs: "Inyección" },
+  { value: "unsure", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro/ No lo sé" },
+];
 
-function isRepeatSelected(optValue: string, currentSelected?: string): boolean {
+function isResolutionSelected(optValue: string, currentSelected?: string): boolean {
   if (!currentSelected) return false;
   const s = currentSelected.trim().toLowerCase();
   if (s === optValue) return true;
-  if (optValue === "yes" && (s === "yes" || s === "sí" || s === "si")) return true;
-  if (optValue === "no" && s === "no") return true;
-  if (optValue === "unsure" && (s.includes("unsure") || s.includes("know") || s.includes("no estoy seguro"))) {
-    return true;
-  }
+  if (optValue === "with_medication" && (s === "with medication" || s.includes("medicación") || s.includes("medicamentos"))) return true;
+  if (optValue === "on_its_own" && (s === "on its own" || s.includes("por sí sola"))) return true;
+  if (optValue === "unsure" && (s.includes("unsure") || s.includes("know") || s.includes("no estoy seguro"))) return true;
   return false;
 }
 
+function isMedSelected(optValue: string, meds: string[]): boolean {
+  return meds.some((m) => {
+    const s = m.trim().toLowerCase();
+    if (s === optValue) return true;
+    if (optValue === "allergy_medicine" && (s.includes("allergy") || s.includes("benadryl") || s.includes("alergia"))) return true;
+    if (optValue === "steroid_medicine" && (s.includes("steroid") || s.includes("prednis") || s.includes("esteroidea"))) return true;
+    if (optValue === "epinephrine" && (s.includes("epi") || s.includes("epinefrina"))) return true;
+    if (optValue === "unsure" && (s.includes("unsure") || s.includes("know") || s.includes("no estoy seguro"))) return true;
+    return false;
+  });
+}
 
-function isDetailSelected(optValue: string, currentSelected?: string): boolean {
-  if (!currentSelected) return false;
-  const s = currentSelected.trim().toLowerCase();
+function isRouteSelected(optValue: string, currentRoute?: string): boolean {
+  if (!currentRoute) return false;
+  const s = currentRoute.trim().toLowerCase();
   if (s === optValue) return true;
-  if (optValue === "yes_no_reaction" && (s.includes("not have a reaction") || s.includes("no tuvieron reacción"))) {
-    return true;
-  }
-  if (optValue === "yes_had_reaction" && ((s.includes("had a reaction") && !s.includes("not")) || s.includes("sí, y tuvieron"))) {
-    return true;
-  }
-  if (optValue === "unsure" && (s.includes("unsure") || s.includes("know") || s.includes("no estoy seguro"))) {
-    return true;
-  }
+  if (optValue === "mouth" && (s === "mouth" || s.includes("boca"))) return true;
+  if (optValue === "iv" && (s === "iv" || s.includes("intravenosa"))) return true;
+  if (optValue === "shot" && (s === "shot" || s.includes("inyección"))) return true;
+  if (optValue === "unsure" && (s.includes("unsure") || s.includes("know") || s.includes("no estoy seguro"))) return true;
   return false;
 }
-
 
 const mobileLayoutCSS = (scope: string) => `
   ${scope} {
@@ -106,7 +104,7 @@ const mobileLayoutCSS = (scope: string) => `
     overflow-y: auto;
     background-color: #fcfdf3;
   }
-  ${scope} .s19-stage {
+  ${scope} .s16-stage {
     position: static !important;
     width: 100% !important;
     height: auto !important;
@@ -118,41 +116,55 @@ const mobileLayoutCSS = (scope: string) => `
     flex-direction: column !important;
     align-items: center !important;
     justify-content: space-between !important;
-    padding: 14px 16px calc(10px + env(safe-area-inset-bottom, 0px)) 16px !important;
+    padding: 14px 12px calc(10px + env(safe-area-inset-bottom, 0px)) 12px !important;
     gap: 14px !important;
     box-sizing: border-box !important;
     overflow: visible !important;
     background-color: transparent !important;
   }
-  ${scope} .s19-stage-body { display: contents !important; min-height: 0 !important; }
-  ${scope} .s19-heading {
+  ${scope} .s16-stage-body { display: contents !important; min-height: 0 !important; }
+  ${scope} .s16-heading {
     position: static !important;
     width: 100% !important;
-    max-width: 360px !important;
+    max-width: 380px !important;
     font-size: 18px !important;
     line-height: 1.35 !important;
     text-align: center !important;
     margin: 0 auto 14px auto !important;
   }
-  ${scope} .s19-card {
+  ${scope} .s16-card {
     position: static !important;
     width: 100% !important;
-    max-width: 360px !important;
+    max-width: 380px !important;
     min-height: auto !important;
-    padding: 16px 14px !important;
+    padding: 14px 10px !important;
     margin: 0 auto !important;
   }
-  ${scope} .s19-options-row {
+  ${scope} .s16-options-row {
+    display: flex !important;
+    flex-direction: row !important;
     flex-wrap: wrap !important;
-    gap: 10px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px 6px !important;
+    width: 100% !important;
   }
-  ${scope} .s19-nurse {
+  ${scope} .s16-option-btn {
+    width: auto !important;
+    flex: 0 1 auto !important;
+    min-height: 36px !important;
+    padding: 6px 8px !important;
+    font-size: clamp(14.5px, 3vw, 13.5px) !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+  }
+  ${scope} .s16-nurse {
     position: static !important;
-    width: 104px !important;
-    height: 212px !important;
+    width: 90px !important;
+    height: 210px !important;
     margin: 0 auto !important;
   }
-  ${scope} .s19-bottom-bar {
+  ${scope} .s16-bottom-bar {
     position: static !important;
     height: auto !important;
     flex-direction: column !important;
@@ -162,34 +174,31 @@ const mobileLayoutCSS = (scope: string) => `
     width: 100% !important;
     max-width: 360px !important;
   }
-  ${scope} .s19-audio-controls { position: static !important; order: 1 !important; margin: 0 auto !important; }
-  ${scope} .s19-nav-center { position: static !important; order: 2 !important; transform: none !important;
+  ${scope} .s16-audio-controls { position: static !important; order: 1 !important; margin: 0 auto !important; }
+  ${scope} .s16-nav-center { position: static !important; order: 2 !important; transform: none !important;
     zoom: 1 !important; width: 100% !important; gap: 14px !important; justify-content: space-between !important; }
-  ${scope} .s19-btn-nav { flex: 1 1 0% !important; height: 44px !important; min-height: 44px !important; font-size: 16px !important; }
-  ${scope} .s19-captions-panel { position: static !important; width: 100% !important; max-width: 360px !important; margin: 0 auto !important; bottom: auto !important; }
+  ${scope} .s16-btn-nav { flex: 1 1 0% !important; height: 44px !important; min-height: 44px !important; font-size: 16px !important; }
+  ${scope} .s16-captions-panel { position: static !important; width: 100% !important; max-width: 360px !important; margin: 0 auto !important; bottom: auto !important; }
 `;
 
-
-const SLIDE19_CSS = `
-  .s19-sr-only {
+const SLIDE16_CSS = `
+  .s16-sr-only {
     position: absolute !important;
     width: 1px !important; height: 1px !important;
     padding: 0 !important; margin: -1px !important;
     overflow: hidden !important; clip: rect(0, 0, 0, 0) !important;
     white-space: nowrap !important; border: 0 !important;
   }
-  .s19-root button:focus-visible,
-  .s19-root [tabindex="0"]:focus-visible {
+  .s16-root button:focus-visible,
+  .s16-root [tabindex="0"]:focus-visible {
     outline: 3px solid #143833 !important;
     outline-offset: 2px !important;
   }
-  .s19-heading:focus, .s19-heading:focus-visible { outline: none !important; }
+  .s16-heading:focus, .s16-heading:focus-visible { outline: none !important; }
 
+  .s16-root, .s16-root *, .s16-root *::before, .s16-root *::after { box-sizing: border-box; }
 
-  .s19-root, .s19-root *, .s19-root *::before, .s19-root *::after { box-sizing: border-box; }
-
-
-  .s19-root {
+  .s16-root {
     position: relative;
     display: flex;
     flex: 1 1 0%;
@@ -206,8 +215,7 @@ const SLIDE19_CSS = `
     color: #1d2423;
   }
 
-
-  .s19-stage {
+  .s16-stage {
     position: relative;
     width: ${STAGE_W}px;
     min-height: ${STAGE_H}px;
@@ -220,17 +228,16 @@ const SLIDE19_CSS = `
     flex-direction: column;
     overflow: visible;
   }
-  .s19-stage-body {
+  .s16-stage-body {
     position: relative;
     min-height: 446px;
     flex: 1 0 auto;
   }
 
-
   /* ---- 1. Left-aligned Bold Heading ---- */
-  .s19-heading {
+  .s16-heading {
     position: absolute;
-    left: 64px;
+    left: 62px;
     top: 72px;
     width: 640px;
     margin: 0;
@@ -245,17 +252,16 @@ const SLIDE19_CSS = `
     z-index: 5;
   }
 
-
   /* ---- 2. Sage-Teal Card ---- */
-  .s19-card {
+  .s16-card {
     position: absolute;
-    left: 64px;
-    top: 150px;
-    width: 478px;
+    left: 62px;
+    top: 152px;
+    width: 476px;
     min-height: 124px;
     background-color: #8bb6b0;
     border-radius: 14px;
-    padding: 20px 24px;
+    padding: 20px 22px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -263,19 +269,18 @@ const SLIDE19_CSS = `
     z-index: 5;
   }
 
-
-  .s19-options-row {
+  .s16-options-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 14px;
+    gap: 10px 12px;
     width: 100%;
   }
 
-
-  .s19-option-btn {
+  .s16-option-btn {
     min-height: 36px;
-    padding: 7px 14px;
+    padding: 7px 12px;
     border-radius: 6px;
     background-color: #ffffff;
     border: 1.3px solid #2b7a85;
@@ -293,33 +298,25 @@ const SLIDE19_CSS = `
     align-items: center;
     justify-content: center;
   }
-  .s19-option-btn--compact {
-    min-width: 44px;
-    padding: 7px 12px;
-  }
-  .s19-option-btn--wide {
-    padding: 7px 14px;
-  }
-  .s19-option-btn:hover {
+  .s16-option-btn:hover {
     background-color: #f3f9f8;
     border-color: #1c5249;
     transform: translateY(-1px);
   }
-  .s19-option-btn:active { transform: scale(0.98); }
+  .s16-option-btn:active { transform: scale(0.98); }
 
-
-  .s19-option-btn--selected {
+  .s16-option-btn--selected {
     background-color: #ffd41d !important;
     border-color: #1c5249 !important;
     color: #142724 !important;
     font-weight: 600;
   }
 
-
-  .s19-detail-badge {
+  .s16-meds-badge {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
     width: 100%;
     background-color: rgba(255, 255, 255, 0.92);
     border: 1px solid rgba(20, 58, 52, 0.25);
@@ -329,12 +326,16 @@ const SLIDE19_CSS = `
     font-size: 12.5px;
     color: #143833;
   }
-  .s19-detail-badge-text {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  .s16-meds-badge-text {
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.3;
+    min-width: 0;
   }
-  .s19-change-btn {
+  .s16-change-btn {
     background: none;
     border: none;
     color: #1f4d45;
@@ -347,28 +348,26 @@ const SLIDE19_CSS = `
     flex-shrink: 0;
   }
 
-
-  /* ---- 3. Nurse Anna (Right, Pointing Left) ---- */
-  .s19-nurse {
+  /* ---- 3. Nurse Anna (Right, Hands Clasped) ---- */
+  .s16-nurse {
     position: absolute;
     left: 551px;
-    top: 153px;
-    width: 161px;
-    height: 273px;
+    top: 120px;
+    width: 176px;
+    height: 285px;
     z-index: 6;
     user-select: none;
     pointer-events: none;
   }
-  .s19-nurse img {
+  .s16-nurse img {
     width: 100%;
     height: 100%;
     object-fit: contain;
     display: block;
   }
 
-
   /* ---- Captions Drawer ---- */
-  .s19-captions-panel {
+  .s16-captions-panel {
     position: relative;
     margin: 14px 52px 0;
     background: #143833;
@@ -382,7 +381,7 @@ const SLIDE19_CSS = `
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
     z-index: 30;
   }
-  .s19-captions-tag {
+  .s16-captions-tag {
     background: #fdee8e;
     color: #1a2624;
     font-size: 11px;
@@ -393,11 +392,10 @@ const SLIDE19_CSS = `
     flex-shrink: 0;
     letter-spacing: 0.05em;
   }
-  .s19-captions-text { font-size: 13.5px; line-height: 1.4; margin: 0; font-weight: 500; color: #fff; }
-
+  .s16-captions-text { font-size: 13.5px; line-height: 1.4; margin: 0; font-weight: 500; color: #fff; }
 
   /* ---- 4. Unified Bottom Bar ---- */
-  .s19-bottom-bar {
+  .s16-bottom-bar {
     position: relative;
     width: 100%;
     flex: none;
@@ -408,7 +406,7 @@ const SLIDE19_CSS = `
     align-items: center;
     justify-content: center;
   }
-  .s19-nav-center {
+  .s16-nav-center {
     position: absolute;
     left: 50%;
     bottom: 20px;
@@ -417,7 +415,7 @@ const SLIDE19_CSS = `
     align-items: center;
     gap: 54px;
   }
-  .s19-btn-nav {
+  .s16-btn-nav {
     height: 38px;
     min-width: 74px;
     padding: 0 20px;
@@ -433,15 +431,14 @@ const SLIDE19_CSS = `
     transition: background-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
     color: #182728;
   }
-  .s19-btn-nav:active:not(:disabled) { transform: scale(0.97); }
-  .s19-btn-back { background-color: #c6dce0; }
-  .s19-btn-back:hover:not(:disabled) { background-color: #b4d1d6; }
-  .s19-btn-next { background-color: #f9fa9a; }
-  .s19-btn-next:hover:not(:disabled) { background-color: #f5f77a; }
-  .s19-btn-nav:disabled { opacity: 0.48; cursor: not-allowed; }
+  .s16-btn-nav:active:not(:disabled) { transform: scale(0.97); }
+  .s16-btn-back { background-color: #c6dce0; }
+  .s16-btn-back:hover:not(:disabled) { background-color: #b4d1d6; }
+  .s16-btn-next { background-color: #f9fa9a; }
+  .s16-btn-next:hover:not(:disabled) { background-color: #f5f77a; }
+  .s16-btn-nav:disabled { opacity: 0.48; cursor: not-allowed; }
 
-
-  .s19-audio-controls {
+  .s16-audio-controls {
     position: absolute;
     right: 52px;
     bottom: 18px;
@@ -449,7 +446,7 @@ const SLIDE19_CSS = `
     align-items: center;
     gap: 14px;
   }
-  .s19-icon-btn {
+  .s16-icon-btn {
     background: transparent;
     border: none;
     padding: 4px;
@@ -464,13 +461,12 @@ const SLIDE19_CSS = `
     border-radius: 8px;
     transition: transform 0.12s ease, opacity 0.15s ease;
   }
-  .s19-icon-btn:hover { opacity: 0.82; transform: scale(1.04); }
-  .s19-icon-btn:active { transform: scale(0.95); }
-  .s19-icon-btn[aria-pressed="true"] { background-color: transparent; }
+  .s16-icon-btn:hover { opacity: 0.82; transform: scale(1.04); }
+  .s16-icon-btn:active { transform: scale(0.95); }
+  .s16-icon-btn[aria-pressed="true"] { background-color: transparent; }
 
-
-  /* ---- Modal 20: Repeat Exposure Detail ---- */
-  .s19-modal-overlay {
+  /* ---- Modals 17 & 18 ---- */
+  .s16-modal-overlay {
     position: fixed;
     inset: 0;
     z-index: 60;
@@ -481,7 +477,8 @@ const SLIDE19_CSS = `
     background-color: rgba(0, 0, 0, 0.45);
     backdrop-filter: blur(2px);
   }
-  .s19-modal-card {
+  .s16-modal17-card,
+  .s16-modal18-card {
     position: relative;
     background-color: #fffef2;
     border: 2px solid #142724;
@@ -495,9 +492,9 @@ const SLIDE19_CSS = `
     display: flex;
     flex-direction: column;
     gap: 1.35rem;
-    animation: s19FadeIn 0.18s ease-out;
+    animation: s16FadeIn 0.18s ease-out;
   }
-  .s19-modal-close-x {
+  .s16-modal-close-x {
     position: absolute;
     top: 1rem;
     right: 1.25rem;
@@ -515,53 +512,32 @@ const SLIDE19_CSS = `
     cursor: pointer;
     transition: background-color 0.15s ease, color 0.15s ease;
   }
-  .s19-modal-close-x:hover {
+  .s16-modal-close-x:hover {
     background-color: rgba(0, 0, 0, 0.06);
     color: #142724;
   }
-  @keyframes s19FadeIn {
+  @keyframes s16FadeIn {
     from { opacity: 0; transform: scale(0.96); }
     to { opacity: 1; transform: scale(1); }
   }
-  .s19-modal-heading {
+  .s16-modal-heading {
     font-size: 1.5rem;
     font-weight: 700;
-    line-height: 1.35;
+    line-height: 1.3;
     color: #142724;
     margin: 0;
     padding: 0 2rem;
     text-align: center;
     outline: none;
   }
-  .s19-modal-footer {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 0.25rem;
-  }
-  .s19-done-btn {
-    background-color: #f9fa9a;
-    border: 1.6px solid #2b7a85;
-    border-radius: 9999px;
-    padding: 0.65rem 1.6rem;
-    font-size: 1rem;
-    font-weight: 700;
-    color: #142724;
-    cursor: pointer;
-    transition: background-color 0.15s ease;
-  }
-  .s19-done-btn:hover { background-color: #f5f77a; }
-  .s19-modal-options {
-    display: flex;
-    flex-direction: column;
+  .s16-modal17-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
     width: 100%;
   }
-  .s19-modal-row {
-    display: flex;
-    gap: 1rem;
-    width: 100%;
-  }
-  .s19-modal-btn {
+  .s16-med-btn,
+  .s16-route-btn {
     min-height: 62px;
     padding: 0.9rem 1.25rem;
     border-radius: 10px;
@@ -571,54 +547,132 @@ const SLIDE19_CSS = `
     font-size: 1.0625rem;
     font-weight: 700;
     line-height: 1.25;
-    text-align: center;
+    text-align: left;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
     cursor: pointer;
     transition: all 0.15s ease;
     outline: none;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
+    gap: 0.65rem;
+    white-space: normal;
     font-family: inherit;
   }
-  .s19-modal-btn--full { width: 100%; }
-  .s19-modal-btn--half { flex: 1 1 0%; }
-  .s19-modal-btn:hover {
+  @media (max-width: 767px) {
+    .s16-modal17-grid {
+      gap: 0.5rem !important;
+    }
+    .s16-med-btn {
+      padding: 0.55rem 0.4rem !important;
+      gap: 0.35rem !important;
+      font-size: 0.875rem !important;
+      line-height: 1.4 !important;
+    }
+  }
+  .s16-checkbox-square {
+    width: 18px;
+    height: 18px;
+    border-radius: 3px;
+    border: 1.8px solid #236f7a;
+    background-color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .s16-med-btn--selected .s16-checkbox-square {
+    background-color: #1c5249;
+    border-color: #142724;
+    color: #ffffff;
+  }
+  .s16-med-btn:hover,
+  .s16-route-btn:hover {
     background-color: #f2f8f6;
     border-color: #1c5249;
     transform: translateY(-1px);
   }
-  .s19-modal-btn--selected {
+  .s16-med-btn--selected,
+  .s16-route-btn--selected {
     background-color: #ffd41d !important;
     border-color: #1c5249 !important;
     color: #142724 !important;
   }
+  .s16-modal17-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+  }
+  .s16-more-questions-btn,
+  .s16-done-btn {
+    background-color: #f9fa9a;
+    border: 1.6px solid #2b7a85;
+    border-radius: 9999px;
+    padding: 0.65rem 1.6rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #142724;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+  .s16-more-questions-btn {
+    background-color: #c6dce0;
+  }
+  .s16-more-questions-btn:hover { background-color: #b4d1d6; }
+  .s16-done-btn:hover { background-color: #f5f77a; }
 
+  .s16-modal18-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    width: 100%;
+  }
+  .s16-route-btn {
+    flex: 1 1 130px;
+    justify-content: center;
+    text-align: center;
+  }
 
-  ${mobileLayoutCSS(".s19-root.is-mobile")}
+  ${mobileLayoutCSS(".s16-root.is-mobile")}
   @media (max-width: 767px) {
-    .s19-modal-card {
+    .s16-modal17-card,
+    .s16-modal18-card {
       padding: 1.5rem 1.25rem 1.25rem 1.25rem;
       border-radius: 20px;
       gap: 1rem;
     }
-    .s19-modal-heading { font-size: 1.25rem; }
-    .s19-modal-options,
-    .s19-modal-row { gap: 0.75rem; }
-    .s19-modal-row { flex-direction: column; }
-    .s19-modal-btn { min-height: 52px; padding: 0.7rem 0.75rem; font-size: 0.95rem; }
-    ${mobileLayoutCSS(".s19-root:not(.is-desktop)")}
+    .s16-modal-heading { font-size: 1.25rem; }
+    .s16-modal17-grid,
+    .s16-modal18-row { gap: 0.75rem; }
+    .s16-med-btn,
+    .s16-route-btn { min-height: 52px; padding: 0.7rem 0.75rem; font-size: 0.95rem; }
+    ${mobileLayoutCSS(".s16-root:not(.is-desktop)")}
   }
 `;
 
-
-export function Slide19RepeatUseScreen({
+export function Slide16ResolutionScreen({
   variant = "auto",
   isSpanish = false,
   selected,
-  reactionDetailSelected,
+  medicines,
+  resolutionMedicines,
+  route,
+  resolutionRoute,
+  onSelectResolution,
   onSelect,
-  onReactionDetailSelect,
+  onSelectMedicines,
+  onMedicinesSelect,
+  onSelectRoute,
+  onRouteChange,
   onNext,
   onBack,
   loading = false,
@@ -627,30 +681,50 @@ export function Slide19RepeatUseScreen({
   stepId,
   locale,
   navProps,
-}: Slide19RepeatUseScreenProps) {
+}: Slide16ResolutionScreenProps) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const headingRef = useRef<HTMLHeadingElement | null>(null);
-  const modalHeadingRef = useRef<HTMLHeadingElement | null>(null);
+  const modal17HeadingRef = useRef<HTMLHeadingElement | null>(null);
+  const modal18HeadingRef = useRef<HTMLHeadingElement | null>(null);
   const buttonRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
-
   const [scale, setScale] = useState(1);
-  const [modalOpen, setModalOpen] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [captionsOpen, setCaptionsOpen] = useState(false);
 
-
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
   const effectiveAudioSrc = isSpanish
-    ? `${basePath}/audio/es/slides/slide16_es.mp3`
-    : `${basePath}/audio/en/slides/slide16_en.mp3`;
-
+    ? `${basePath}/audio/es/slides/slide15_es.mp3`
+    : `${basePath}/audio/en/slides/slide15_en.mp3`;
 
   const effectiveTranscript = isSpanish
-    ? "¿Su hijo volvió a tomar penicilina después de esa reacción? Sí, No, No estoy seguro/No lo sé."
-    : "Has your child received penicillin since the reaction? Yes, No, Unsure/I don't know.";
+    ? "¿Cómo desapareció la reacción de su hijo? Con medicamentos, Por sí sola, No estoy seguro/No lo sé."
+    : "How did your child's reaction go away? With medication, On its own, Unsure/I don't know.";
 
+  const initialMeds = medicines ?? resolutionMedicines ?? [];
+  const initialRoute = route ?? resolutionRoute;
+  const handleResolution = onSelectResolution ?? onSelect ?? (() => {});
+  const handleMedicines = onSelectMedicines ?? onMedicinesSelect;
+  const handleRoute = onSelectRoute ?? onRouteChange;
+
+  const [modal17Open, setModal17Open] = useState(false);
+  const [modal18Open, setModal18Open] = useState(false);
+
+  const [activeMeds, setActiveMeds] = useState<string[]>(initialMeds);
+  const [activeRoute, setActiveRoute] = useState<string | undefined>(initialRoute);
+
+  useEffect(() => {
+    if (medicines !== undefined || resolutionMedicines !== undefined) {
+      setActiveMeds(medicines ?? resolutionMedicines ?? []);
+    }
+  }, [medicines, resolutionMedicines]);
+
+  useEffect(() => {
+    if (route !== undefined || resolutionRoute !== undefined) {
+      setActiveRoute(route ?? resolutionRoute);
+    }
+  }, [route, resolutionRoute]);
 
   // Scale-locked desktop stage
   useEffect(() => {
@@ -673,19 +747,16 @@ export function Slide19RepeatUseScreen({
     return () => window.removeEventListener("resize", update);
   }, []);
 
-
   useEffect(() => {
     const timer = setTimeout(() => headingRef.current?.focus(), 50);
     return () => clearTimeout(timer);
   }, []);
-
 
   useEffect(() => {
     return () => {
       audioRef.current?.pause();
     };
   }, []);
-
 
   const stopAudio = () => {
     if (audioRef.current) {
@@ -694,7 +765,6 @@ export function Slide19RepeatUseScreen({
     }
     setIsPlaying(false);
   };
-
 
   const handleTogglePlay = () => {
     if (isPlaying) {
@@ -712,30 +782,67 @@ export function Slide19RepeatUseScreen({
     }
   };
 
-
+  // Trap focus & Escape for Modal 17 (Medicines)
   useEffect(() => {
-    if (!modalOpen) return;
-    const timer = setTimeout(() => modalHeadingRef.current?.focus(), 50);
+    if (!modal17Open) return;
+    const timer = setTimeout(() => modal17HeadingRef.current?.focus(), 50);
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setModalOpen(false);
+      if (e.key === "Escape") setModal17Open(false);
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => {
       clearTimeout(timer);
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [modalOpen]);
+  }, [modal17Open]);
 
+  // Trap focus & Escape for Modal 18 (Route)
+  useEffect(() => {
+    if (!modal18Open) return;
+    const timer = setTimeout(() => modal18HeadingRef.current?.focus(), 50);
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setModal18Open(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [modal18Open]);
 
   const handleMainOption = (val: string) => {
-    onSelect(val);
-    if (isRepeatSelected("yes", val)) {
-      setModalOpen(true);
+    handleResolution(val);
+    if (isResolutionSelected("with_medication", val)) {
+      setTimeout(() => setModal17Open(true), 150);
     } else {
-      onReactionDetailSelect("");
+      setActiveMeds([]);
+      setActiveRoute(undefined);
+      if (handleMedicines) handleMedicines([]);
+      if (handleRoute) handleRoute("");
     }
   };
 
+  const toggleMed = (val: string) => {
+    let updated: string[];
+    const hasUnsure = isMedSelected("unsure", activeMeds);
+    if (val === "unsure") {
+      updated = hasUnsure ? [] : ["unsure"];
+    } else {
+      const withoutUnsure = activeMeds.filter((m) => !isMedSelected("unsure", [m]));
+      if (isMedSelected(val, withoutUnsure)) {
+        updated = withoutUnsure.filter((m) => !isMedSelected(val, [m]));
+      } else {
+        updated = [...withoutUnsure, val];
+      }
+    }
+    setActiveMeds(updated);
+    if (handleMedicines) handleMedicines(updated);
+  };
+
+  const handleRouteSelect = (val: string) => {
+    setActiveRoute(val);
+    if (handleRoute) handleRoute(val);
+  };
 
   const handleNextClick = () => {
     stopAudio();
@@ -743,50 +850,54 @@ export function Slide19RepeatUseScreen({
     else if (navProps?.onNext) navProps.onNext(selected);
   };
 
-
   const handleBackClick = () => {
     stopAudio();
     if (onBack) onBack();
     else if (navProps?.onBack) navProps.onBack();
   };
 
-
   const isLoading = loading || navProps?.loading || false;
   const isNextEnabled = !!selected && !isLoading;
-
 
   const handleArrowKeyDown = (e: React.KeyboardEvent, index: number) => {
     let nextIndex = -1;
     if (e.key === "ArrowRight" || e.key === "ArrowDown") {
       e.preventDefault();
-      nextIndex = (index + 1) % REPEAT_OPTIONS.length;
+      nextIndex = (index + 1) % RESOLUTION_OPTIONS.length;
     } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
       e.preventDefault();
-      nextIndex = (index - 1 + REPEAT_OPTIONS.length) % REPEAT_OPTIONS.length;
+      nextIndex = (index - 1 + RESOLUTION_OPTIONS.length) % RESOLUTION_OPTIONS.length;
     } else if (e.key === "Home") {
       e.preventDefault();
       nextIndex = 0;
     } else if (e.key === "End") {
       e.preventDefault();
-      nextIndex = REPEAT_OPTIONS.length - 1;
+      nextIndex = RESOLUTION_OPTIONS.length - 1;
     }
 
-
     if (nextIndex !== -1) {
-      const nextOpt = REPEAT_OPTIONS[nextIndex];
+      const nextOpt = RESOLUTION_OPTIONS[nextIndex];
       handleMainOption(nextOpt.value);
       buttonRefs.current[nextIndex]?.focus();
     }
   };
 
+  const medsSummary = activeMeds.length > 0
+    ? activeMeds
+        .map((m) => {
+          const match = MEDICATION_OPTIONS.find((opt) => isMedSelected(opt.value, [m]));
+          if (match) return (isSpanish ? match.labelEs : match.labelEn).split("\n")[0];
+          return m.split(" (")[0];
+        })
+        .join(", ")
+    : "";
 
-  const selectedDetailObj = REPEAT_DETAIL_OPTIONS.find((d) =>
-    isDetailSelected(d.value, reactionDetailSelected)
-  );
-  const selectedDetailLabel = isSpanish
-    ? selectedDetailObj?.labelEs || reactionDetailSelected
-    : selectedDetailObj?.labelEn || reactionDetailSelected;
-
+  const activeRouteDisplay = activeRoute
+    ? (() => {
+        const match = ROUTE_OPTIONS.find((opt) => isRouteSelected(opt.value, activeRoute));
+        return match ? (isSpanish ? match.labelEs : match.labelEn) : activeRoute;
+      })()
+    : "";
 
   const variantClass =
     variant === "mobile"
@@ -795,11 +906,9 @@ export function Slide19RepeatUseScreen({
       ? " is-desktop"
       : "";
 
-
   return (
-    <div id="slide-content" ref={rootRef} className={`s19-root${variantClass}`} data-step-id={stepId || "screen6_5_yetagain"}>
-      <style>{SLIDE19_CSS}</style>
-
+    <div id="slide-content" ref={rootRef} className={`s16-root${variantClass}`} data-step-id={stepId || "screen6_4b_resolution_type"}>
+      <style>{SLIDE16_CSS}</style>
 
       <audio
         ref={audioRef}
@@ -808,40 +917,33 @@ export function Slide19RepeatUseScreen({
         onEnded={() => setIsPlaying(false)}
       />
 
-
       <div
-        className="s19-stage"
+        className="s16-stage"
         style={variant === "mobile" ? undefined : { zoom: scale }}
       >
-        <div className="s19-stage-body">
+        <div className="s16-stage-body">
         {/* 1. Heading */}
         <h1
           ref={headingRef}
           tabIndex={-1}
-          id="slide19-title"
-          className="s19-heading"
+          id="slide16-title"
+          className="s16-heading"
         >
           {isSpanish
-            ? "¿Su hijo volvió a tomar penicilina después de esa reacción?"
-            : "Has your child received penicillin since the reaction?"}
+            ? "¿Cómo desapareció la reacción de su hijo?"
+            : "How did your child's reaction go away?"}
         </h1>
 
-
         {/* 2. Sage-Teal Card */}
-        <div className="s19-card">
+        <div className="s16-card">
           <div
             role="radiogroup"
-            aria-labelledby="slide19-title"
-            className="s19-options-row"
+            aria-labelledby="slide16-title"
+            className="s16-options-row"
           >
-            {REPEAT_OPTIONS.map((opt, index) => {
-              const isChecked = isRepeatSelected(opt.value, selected);
+            {RESOLUTION_OPTIONS.map((opt, index) => {
+              const isChecked = isResolutionSelected(opt.value, selected);
               const label = isSpanish ? opt.labelEs : opt.labelEn;
-              const sizeClass =
-                opt.variant === "compact"
-                  ? " s19-option-btn--compact"
-                  : " s19-option-btn--wide";
-
 
               return (
                 <button
@@ -855,7 +957,7 @@ export function Slide19RepeatUseScreen({
                   tabIndex={isChecked || (!selected && index === 0) ? 0 : -1}
                   onClick={() => handleMainOption(opt.value)}
                   onKeyDown={(e) => handleArrowKeyDown(e, index)}
-                  className={`s19-option-btn${sizeClass}${isChecked ? " s19-option-btn--selected" : ""}`}
+                  className={`s16-option-btn${isChecked ? " s16-option-btn--selected" : ""}`}
                 >
                   {label}
                 </button>
@@ -863,17 +965,19 @@ export function Slide19RepeatUseScreen({
             })}
           </div>
 
-
-          {isRepeatSelected("yes", selected) && reactionDetailSelected && (
-            <div className="s19-detail-badge">
-              <span className="s19-detail-badge-text">
-                <strong>{isSpanish ? "Detalle: " : "Detail: "}</strong>
-                {selectedDetailLabel}
+          {isResolutionSelected("with_medication", selected) && (activeMeds.length > 0 || activeRoute) && (
+            <div className="s16-meds-badge">
+              <span className="s16-meds-badge-text">
+                <strong style={{ flexShrink: 0 }}>{isSpanish ? "Medicamento:" : "Meds:"}</strong>
+                <span>
+                  {medsSummary || (isSpanish ? "Seleccionado" : "Selected")}
+                  {activeRouteDisplay && <span> ({activeRouteDisplay})</span>}
+                </span>
               </span>
               <button
                 type="button"
-                onClick={() => setModalOpen(true)}
-                className="s19-change-btn"
+                onClick={() => setModal17Open(true)}
+                className="s16-change-btn"
               >
                 {isSpanish ? "Cambiar" : "Change"}
               </button>
@@ -881,32 +985,28 @@ export function Slide19RepeatUseScreen({
           )}
         </div>
 
-
-        {/* 3. Nurse Anna (Right, Pointing Left) */}
-        <div className="s19-nurse" aria-hidden="true">
+        {/* 3. Nurse Anna (Right, Hands Clasped) */}
+        <div className="s16-nurse" aria-hidden="true">
           <img
-            src="/images/slide16annanew.png?v=6"
+            src="/images/slide15annanew.png?v=6"
             alt=""
             draggable={false}
           />
         </div>
 
-
         {/* Captions Drawer */}
         </div>
 
-
-       
-
+        
 
         {/* 4. Unified Bottom Bar */}
-        <div className="s19-bottom-bar" style={{ display: "none" }}>
-          <div className="s19-nav-center">
+        <div className="s16-bottom-bar" style={{ display: "none" }}>
+          <div className="s16-nav-center">
             <button
               type="button"
               onClick={handleBackClick}
               disabled={isLoading}
-              className="s19-btn-nav s19-btn-back"
+              className="s16-btn-nav s16-btn-back"
               aria-label={isSpanish ? "Atrás" : "Back"}
             >
               {isSpanish ? "Atrás" : "Back"}
@@ -915,15 +1015,14 @@ export function Slide19RepeatUseScreen({
               type="button"
               onClick={handleNextClick}
               disabled={!isNextEnabled}
-              className="s19-btn-nav s19-btn-next"
+              className="s16-btn-nav s16-btn-next"
               aria-label={isSpanish ? "Siguiente" : "Next"}
             >
               {isSpanish ? "Siguiente" : "Next"}
             </button>
           </div>
 
-
-          <div className="s19-audio-controls">
+          <div className="s16-audio-controls">
             <button
               type="button"
               onClick={() => setCaptionsOpen((v) => !v)}
@@ -934,7 +1033,7 @@ export function Slide19RepeatUseScreen({
                   : isSpanish ? "Mostrar subtítulos" : "Show captions"
               }
               title={isSpanish ? "Subtítulos (CC)" : "Closed Captions (CC)"}
-              className="s19-icon-btn"
+              className="s16-icon-btn"
             >
               <svg width="36" height="34" viewBox="0 0 42 40" fill="none" aria-hidden="true">
                 <path
@@ -959,7 +1058,6 @@ export function Slide19RepeatUseScreen({
               </svg>
             </button>
 
-
             <button
               type="button"
               onClick={handleTogglePlay}
@@ -970,7 +1068,7 @@ export function Slide19RepeatUseScreen({
                   : isSpanish ? "Reproducir narración" : "Play narration"
               }
               title={isPlaying ? (isSpanish ? "Pausar" : "Pause") : (isSpanish ? "Reproducir" : "Play")}
-              className="s19-icon-btn"
+              className="s16-icon-btn"
             >
               <svg width="44" height="36" viewBox="0 0 54 44" fill="none" aria-hidden="true">
                 <path
@@ -1016,83 +1114,153 @@ export function Slide19RepeatUseScreen({
         loading={loading}
       />
 
-
-      {/* MODAL 20: Repeat Exposure Detail */}
-      {modalOpen && (
+      {/* MODAL 17: Medication Selection */}
+      {modal17Open && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-labelledby="modal-20-heading"
-          className="s19-modal-overlay"
+          aria-labelledby="modal-17-heading"
+          className="s16-modal-overlay"
         >
-          <div className="s19-modal-card">
+          <div className="s16-modal17-card" onClick={(e) => e.stopPropagation()}>
             <button
               type="button"
-              onClick={() => setModalOpen(false)}
-              className="s19-modal-close-x"
+              onClick={() => {
+                if (handleMedicines) handleMedicines(activeMeds);
+                setModal17Open(false);
+              }}
+              className="s16-modal-close-x"
               aria-label={isSpanish ? "Cerrar" : "Close"}
             >
               ✕
             </button>
             <h2
-              id="modal-20-heading"
-              ref={modalHeadingRef}
+              id="modal-17-heading"
+              ref={modal17HeadingRef}
               tabIndex={-1}
-              className="s19-modal-heading"
+              className="s16-modal-heading"
             >
               {isSpanish
-                ? "¿Ha tomado su hijo penicilina (amoxicilina) nuevamente desde la reacción?"
-                : "Has your child taken penicillin (amoxicillin) again since the reaction?"}
+                ? "¿Qué medicamento se le administró a su hijo por la reacción?"
+                : "What medicine was given to your child for the reaction?"}
+              <span style={{ display: "block", fontSize: "13px", fontWeight: 500, color: "#4a6b65", marginTop: "4px" }}>
+                {isSpanish ? "Seleccione todo lo que corresponda" : "Select all that apply"}
+              </span>
             </h2>
 
+            <div className="s16-modal17-grid">
+              {MEDICATION_OPTIONS.map((opt) => {
+                const isChecked = isMedSelected(opt.value, activeMeds);
+                const label = isSpanish ? opt.labelEs : opt.labelEn;
 
-            <div className="s19-modal-options">
-              {(() => {
-                const opt1 = REPEAT_DETAIL_OPTIONS[0];
-                const isChecked1 = isDetailSelected(opt1.value, reactionDetailSelected);
-                const label1 = isSpanish ? opt1.labelEs : opt1.labelEn;
                 return (
                   <button
+                    key={opt.value}
                     type="button"
-                    onClick={() => {
-                      onReactionDetailSelect(opt1.value);
-                    }}
-                    className={`s19-modal-btn s19-modal-btn--full${isChecked1 ? " s19-modal-btn--selected" : ""}`}
+                    role="checkbox"
+                    aria-checked={isChecked}
+                    onClick={() => toggleMed(opt.value)}
+                    className={`s16-med-btn${isChecked ? " s16-med-btn--selected" : ""}`}
                   >
-                    {label1}
+                    <span className="s16-checkbox-square" aria-hidden="true">
+                      {isChecked && (
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
+                          <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                      )}
+                    </span>
+                    <span>{label}</span>
                   </button>
                 );
-              })()}
-
-
-              <div className="s19-modal-row">
-                {REPEAT_DETAIL_OPTIONS.slice(1).map((opt) => {
-                  const isChecked = isDetailSelected(opt.value, reactionDetailSelected);
-                  const label = isSpanish ? opt.labelEs : opt.labelEn;
-
-
-                  return (
-                    <button
-                      key={opt.value}
-                      type="button"
-                      onClick={() => {
-                        onReactionDetailSelect(opt.value);
-                      }}
-                      className={`s19-modal-btn s19-modal-btn--half${isChecked ? " s19-modal-btn--selected" : ""}`}
-                    >
-                      {label}
-                    </button>
-                  );
-                })}
-              </div>
+              })}
             </div>
 
-
-            <div className="s19-modal-footer">
+            <div className="s16-modal17-footer">
               <button
                 type="button"
-                onClick={() => setModalOpen(false)}
-                className="s19-done-btn"
+                onClick={() => {
+                  setModal17Open(false);
+                  setTimeout(() => setModal18Open(true), 150);
+                }}
+                className="s16-more-questions-btn"
+                style={{ background: "#2b7a85", color: "#ffffff", borderColor: "#1f5f68" }}
+              >
+                <span>{isSpanish ? "Más preguntas >>" : "More Questions >>"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  if (handleMedicines) handleMedicines(activeMeds);
+                  setModal17Open(false);
+                }}
+                className="s16-done-btn"
+              >
+                {isSpanish ? "Listo" : "Done"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL 18: Route Administered */}
+      {modal18Open && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-18-heading"
+          className="s16-modal-overlay"
+        >
+          <div className="s16-modal18-card" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              onClick={() => {
+                if (activeRoute && handleRoute) handleRoute(activeRoute);
+                setModal18Open(false);
+              }}
+              className="s16-modal-close-x"
+              aria-label={isSpanish ? "Cerrar" : "Close"}
+            >
+              ✕
+            </button>
+            <h2
+              id="modal-18-heading"
+              ref={modal18HeadingRef}
+              tabIndex={-1}
+              className="s16-modal-heading"
+            >
+              {isSpanish
+                ? "¿Cómo recibió su hijo el medicamento?"
+                : "Did your child receive the medicine by:"}
+            </h2>
+
+            <div className="s16-modal18-row">
+              {ROUTE_OPTIONS.map((opt) => {
+                const isChecked = isRouteSelected(opt.value, activeRoute);
+                const label = isSpanish ? opt.labelEs : opt.labelEn;
+
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    role="radio"
+                    aria-checked={isChecked}
+                    onClick={() => handleRouteSelect(opt.value)}
+                    className={`s16-route-btn${isChecked ? " s16-route-btn--selected" : ""}`}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="s16-modal17-footer">
+              <button
+                type="button"
+                onClick={() => {
+                  if (activeRoute && handleRoute) handleRoute(activeRoute);
+                  setModal18Open(false);
+                }}
+                className="s16-done-btn"
               >
                 {isSpanish ? "Listo" : "Done"}
               </button>
@@ -1104,10 +1272,4 @@ export function Slide19RepeatUseScreen({
   );
 }
 
-
-export default Slide19RepeatUseScreen;
-
-
-
-
-
+export default Slide16ResolutionScreen;
