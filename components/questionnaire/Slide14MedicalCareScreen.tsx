@@ -2,6 +2,7 @@
 
 
 import React, { useState, useRef, useEffect } from "react";
+import { SlideFooter } from "./SlideFooter";
 
 
 // ============================================================================
@@ -843,7 +844,7 @@ export function Slide14MedicalCareScreen({
         )}
 
 
-        <footer className="s14-bottom-bar" role="toolbar" aria-label="Slide navigation and media controls">
+        <footer className="s14-bottom-bar" style={{ display: "none" }} role="toolbar" aria-label="Slide navigation and media controls">
           <nav className="s14-nav-center" aria-label="Slide pagination">
             <button type="button" onClick={handleBackClick} disabled={isLoading} className="s14-btn-nav s14-btn-back">
               {isEs ? "Atrás" : "Back"}
@@ -956,6 +957,17 @@ export function Slide14MedicalCareScreen({
           </div>
         </div>
       )}
+      <SlideFooter
+        isSpanish={isEs}
+        showCaptions={showCaptions}
+        audioPlaying={audioPlaying}
+        onToggleCaptions={toggleCaptions}
+        onToggleAudio={toggleAudio}
+        onBack={onBack}
+        onNext={onNext}
+        nextDisabled={!isNextEnabled}
+        loading={isLoading}
+      />
     </div>
   );
 }

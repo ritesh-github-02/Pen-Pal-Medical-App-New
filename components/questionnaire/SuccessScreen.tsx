@@ -71,7 +71,7 @@ export function SuccessScreen({ locale, onSwitchLanguage }: SuccessScreenProps) 
       {/* Main Thank You Card */}
       <main
         aria-labelledby="success-title"
-        className="max-w-md sm:max-w-2xl w-full bg-[#fafdf3] border-[1.5px] border-[#236f7a] px-6 py-8 sm:px-14 sm:py-16 rounded-3xl shadow-[0_12px_32px_rgba(20,39,36,0.12)] flex flex-col items-center justify-center text-center gap-5 sm:gap-7 animate-in fade-in duration-150"
+        className="max-w-md sm:max-w-2xl w-full bg-[#fafdf3] border-[1.5px] border-[#236f7a] px-6 py-8 sm:px-14 sm:py-16 rounded-3xl shadow-[0_12px_32px_rgba(20,39,36,0.12)] flex flex-col items-start text-left sm:items-center sm:text-center justify-center gap-5 sm:gap-7 animate-in fade-in duration-150"
       >
         {/* App-matched Checkmark Icon */}
         <div
@@ -93,7 +93,7 @@ export function SuccessScreen({ locale, onSwitchLanguage }: SuccessScreenProps) 
         </div>
 
         {/* Title & Body Copy */}
-        <div className="flex flex-col items-center gap-3">
+        <div className="flex flex-col items-start sm:items-center gap-3">
           <h1
             ref={headingRef}
             tabIndex={-1}

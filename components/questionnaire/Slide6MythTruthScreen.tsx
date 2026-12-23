@@ -3,6 +3,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { resolveMedicineToken } from "@/lib/token-engine";
+import { SlideFooter } from "./SlideFooter";
 
 
 export interface Slide6MythTruthScreenProps {
@@ -865,6 +866,7 @@ export function Slide6MythTruthScreen({
         {/* 4. Bottom Navigation & Audio Controls */}
         <footer
           className="s6-bottom-bar"
+          style={{ display: "none" }}
           role="toolbar"
           aria-label={isEs ? "Controles de navegación y audio" : "Slide navigation and media controls"}
         >
@@ -1017,6 +1019,16 @@ export function Slide6MythTruthScreen({
           </div>
         </footer>
       </div>
+      <SlideFooter
+        isSpanish={isEs}
+        showCaptions={showCaptions}
+        audioPlaying={audioPlaying}
+        onToggleCaptions={toggleCaptions}
+        onToggleAudio={toggleAudio}
+        onBack={onBack}
+        onNext={onNext}
+        loading={loading}
+      />
     </div>
   );
 }

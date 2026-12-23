@@ -77,7 +77,8 @@ const mobileLayoutCSS = (scope: string) => `
     min-width: 160px !important;
     height: 46px !important;
     padding: 0 22px !important;
-    margin: 0 auto !important;
+    margin: 0 auto 0 0 !important;
+    align-self: flex-start !important;
   }
   ${scope} .s21-badge-title {
     font-size: 18px !important;

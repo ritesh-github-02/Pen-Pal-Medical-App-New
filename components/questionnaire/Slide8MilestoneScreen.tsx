@@ -2,6 +2,7 @@
 
 
 import React, { useRef, useEffect, useState } from "react";
+import { SlideFooter } from "./SlideFooter";
 
 
 // ============================================================================
@@ -735,6 +736,7 @@ export function Slide8MilestoneScreen({
         {/* 3. Bottom Navigation & Audio Controls */}
         <footer
           className="s8-bottom-bar"
+          style={{ display: "none" }}
           role="toolbar"
           aria-label={isEs ? "Controles de navegación y audio" : "Slide navigation and media controls"}
         >
@@ -887,6 +889,16 @@ export function Slide8MilestoneScreen({
           </div>
         </footer>
       </div>
+      <SlideFooter
+        isSpanish={isEs}
+        showCaptions={showCaptions}
+        audioPlaying={audioPlaying}
+        onToggleCaptions={toggleCaptions}
+        onToggleAudio={toggleAudio}
+        onBack={onBack}
+        onNext={onNext}
+        loading={loading}
+      />
     </div>
   );
 }

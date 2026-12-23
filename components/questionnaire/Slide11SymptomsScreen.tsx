@@ -6,6 +6,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { NurseAnna } from "./NurseAnna";
 import { resolveMedicineToken } from "@/lib/token-engine";
+import { SlideFooter } from "./SlideFooter";
 
 
 
@@ -1400,6 +1401,7 @@ export function Slide11SymptomsScreen({
         {/* Bottom Navigation & Audio Controls */}
         <footer
           className="s11-bottom-bar"
+          style={{ display: "none" }}
           role="toolbar"
           aria-label={isSpanish ? "Controles de navegación y audio" : "Slide navigation and media controls"}
         >
@@ -1813,6 +1815,17 @@ export function Slide11SymptomsScreen({
           </div>
         </div>
       )}
+      <SlideFooter
+        isSpanish={isSpanish}
+        showCaptions={showCaptions}
+        audioPlaying={audioPlaying}
+        onToggleCaptions={toggleCaptions}
+        onToggleAudio={toggleAudio}
+        onBack={onBack}
+        onNext={onNext}
+        nextDisabled={!isNextEnabled}
+        loading={loading}
+      />
     </div>
   );
 }

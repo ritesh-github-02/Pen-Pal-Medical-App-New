@@ -3,6 +3,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { resolveMedicineToken } from "@/lib/token-engine";
+import { SlideFooter } from "./SlideFooter";
 
 
 // ============================================================================
@@ -93,7 +94,8 @@ const mobileLayoutCSS = (scope: string) => `
     height: 48px !important;
     padding: 0 24px !important;
     border-radius: 9999px !important;
-    margin: 0 auto !important;
+    align-self: flex-start !important;
+    margin: 0 auto 0 0 !important;
     flex-shrink: 0 !important;
   }
   ${scope} .s9-heading {
@@ -722,6 +724,7 @@ export function Slide9WhyItMattersScreen({
         {/* 4. Bottom Navigation & Audio Controls */}
         <footer
           className="s9-bottom-bar"
+          style={{ display: "none" }}
           role="toolbar"
           aria-label={isEs ? "Controles de navegación y audio" : "Slide navigation and media controls"}
         >
@@ -874,6 +877,16 @@ export function Slide9WhyItMattersScreen({
           </div>
         </footer>
       </div>
+      <SlideFooter
+        isSpanish={isEs}
+        showCaptions={showCaptions}
+        audioPlaying={audioPlaying}
+        onToggleCaptions={toggleCaptions}
+        onToggleAudio={toggleAudio}
+        onBack={onBack}
+        onNext={onNext}
+        loading={loading}
+      />
     </div>
   );
 }

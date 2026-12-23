@@ -66,7 +66,8 @@ const mobileLayoutCSS = (scope: string) => `
     height: 48px !important;
     padding: 0 24px !important;
     border-radius: 9999px !important;
-    margin: 0 auto !important;
+    align-self: flex-start !important;
+    margin: 0 auto 0 0 !important;
     flex-shrink: 0 !important;
   }
   ${scope} .s5-badge-title {

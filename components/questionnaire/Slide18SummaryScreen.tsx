@@ -75,13 +75,14 @@ const mobileLayoutCSS = (scope: string) => `
     width: auto !important;
     height: auto !important;
     padding: 10px 22px !important;
-    margin: 0 auto !important;
+    align-self: flex-start !important;
+    margin: 0 auto 0 0 !important;
     box-sizing: border-box !important;
   }
   ${scope} .s18-badge-title {
     font-size: 20px !important;
     white-space: normal !important;
-    text-align: center !important;
+    text-align: left !important;
   }
   ${scope} .s18-steps-list {
     position: static !important;
@@ -90,10 +91,10 @@ const mobileLayoutCSS = (scope: string) => `
     margin: 0 auto !important;
   }
   ${scope} .s18-step-line {
-    font-size: 13.5px !important;
+    font-size: 16px !important;
   }
   ${scope} .s18-quote-line {
-    font-size: 13px !important;
+    font-size: 15px !important;
   }
   ${scope} .s18-table-container {
     position: static !important;

@@ -3,6 +3,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { resolveMedicineToken } from "@/lib/token-engine";
+import { SlideFooter } from "./SlideFooter";
 
 
 // ============================================================================
@@ -91,15 +92,17 @@ const mobileLayoutCSS = (scope: string) => `
     max-width: 360px !important;
     min-width: 0 !important;
     height: auto !important;
+    align-self: flex-start !important;
+    text-align: left !important;
     padding: 10px 18px !important;
     border-radius: 9999px !important;
-    margin: 0 auto !important;
+    margin: 0 auto 0 0 !important;
     flex-shrink: 0 !important;
   }
   ${scope} .s10-heading {
     font-size: 20px !important;
     white-space: normal !important;
-    text-align: center !important;
+    text-align: left !important;
   }
   ${scope} .s10-left {
     position: static !important;
@@ -735,6 +738,7 @@ export function Slide10TestingOverviewScreen({
         {/* 4. Bottom Navigation & Audio Controls */}
         <footer
           className="s10-bottom-bar"
+          style={{ display: "none" }}
           role="toolbar"
           aria-label={isEs ? "Controles de navegación y audio" : "Slide navigation and media controls"}
         >
@@ -887,6 +891,16 @@ export function Slide10TestingOverviewScreen({
           </div>
         </footer>
       </div>
+      <SlideFooter
+        isSpanish={isEs}
+        showCaptions={showCaptions}
+        audioPlaying={audioPlaying}
+        onToggleCaptions={toggleCaptions}
+        onToggleAudio={toggleAudio}
+        onBack={onBack}
+        onNext={onNext}
+        loading={loading}
+      />
     </div>
   );
 }

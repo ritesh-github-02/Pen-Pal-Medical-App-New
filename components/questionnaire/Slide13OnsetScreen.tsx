@@ -3,6 +3,7 @@
 
 import React, { useRef, useEffect, useState } from "react";
 import { resolveMedicineToken } from "@/lib/token-engine";
+import { SlideFooter } from "./SlideFooter";
 
 
 // ============================================================================
@@ -667,7 +668,7 @@ export function Slide13OnsetScreen({
         )}
 
 
-        <footer className="s13-bottom-bar" role="toolbar" aria-label="Slide navigation and media controls">
+        <footer className="s13-bottom-bar" style={{ display: "none" }} role="toolbar" aria-label="Slide navigation and media controls">
           <nav className="s13-nav-center" aria-label="Slide pagination">
             <button type="button" onClick={handleBackClick} disabled={isLoading} className="s13-btn-nav s13-btn-back">
               {isEs ? "Atrás" : "Back"}
@@ -725,6 +726,17 @@ export function Slide13OnsetScreen({
           </div>
         </footer>
       </div>
+      <SlideFooter
+        isSpanish={isEs}
+        showCaptions={showCaptions}
+        audioPlaying={audioPlaying}
+        onToggleCaptions={toggleCaptions}
+        onToggleAudio={toggleAudio}
+        onBack={onBack}
+        onNext={onNext}
+        nextDisabled={!isNextEnabled}
+        loading={isLoading}
+      />
     </div>
   );
 }
