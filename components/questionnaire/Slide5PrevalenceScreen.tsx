@@ -83,7 +83,7 @@ const mobileLayoutCSS = (scope: string) => `
   ${scope} .s5-heading {
     font-size: 19px !important;
     line-height: 1.48 !important;
-    text-align: center !important;
+    text-align: left !important;
   }
   ${scope} .s5-bold {
     font-size: 24px !important;

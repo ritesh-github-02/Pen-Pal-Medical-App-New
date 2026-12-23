@@ -129,7 +129,7 @@ const mobileLayoutCSS = (scope: string) => `
     max-width: 380px !important;
     font-size: 18px !important;
     line-height: 1.35 !important;
-    text-align: center !important;
+    text-align: left !important;
     margin: 0 auto 14px auto !important;
   }
   ${scope} .s16-card {

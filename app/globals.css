@@ -1015,3 +1015,22 @@ body::-webkit-scrollbar,
   overflow-x: hidden;
   justify-content: flex-start;
 }
+
+/* Mobile view: left-align all slide text content only (excludes buttons, desktop, tablet) */
+@media (max-width: 767px) {
+  .tablet-slide-content h1,
+  .tablet-slide-content h2,
+  .tablet-slide-content h3,
+  .tablet-slide-content h4,
+  .tablet-slide-content p,
+  .tablet-slide-content li,
+  .tablet-slide-content label {
+    text-align: left !important;
+  }
+
+  /* Keep speech bubbles centered on mobile across all slides */
+  .tablet-slide-content [class*="bubble"],
+  .tablet-slide-content [class*="bubble"] * {
+    text-align: center !important;
+  }
+}
