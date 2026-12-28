@@ -209,7 +209,7 @@ const CSS = `
     min-height: ${STAGE_H}px;
     height: auto;
     flex: none;
-    transform-origin: center center;
+    transform-origin: top center;
     background-color: transparent;
     margin: auto 0;
     display: flex;
@@ -529,7 +529,7 @@ export function Slide2MedicineNamingScreen({
       if (!w || !h) return;
       const safeW = Math.max(0, w - 8);
       const safeH = Math.max(0, h - 8);
-      setScale(Math.min(safeW / STAGE_W, safeH / STAGE_H));
+      setScale(Math.min(1, safeW / STAGE_W, Math.max(0, safeH - 60) / STAGE_H));
     };
 
 

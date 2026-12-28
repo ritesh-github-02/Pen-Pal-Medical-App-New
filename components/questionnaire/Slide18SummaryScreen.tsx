@@ -414,12 +414,19 @@ const SLIDE18_CSS = `
   .s18-actions-center {
     position: absolute;
     left: 50%;
-    bottom: 20px;
-    transform: translateX(-50%);
+    top: 50%;
+    transform: translate(-50%, -50%);
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 18px;
+  }
+  .s18-actions-center--es {
+    gap: 10px;
+  }
+  .s18-actions-center--es .s18-btn-action {
+    padding: 0 14px;
+    font-size: 13.5px;
   }
   .s18-btn-action {
     height: 38px;
@@ -467,7 +474,8 @@ const SLIDE18_CSS = `
   .s18-audio-controls {
     position: absolute;
     right: 52px;
-    bottom: 18px;
+    top: 50%;
+    transform: translateY(-50%);
     display: flex;
     align-items: center;
     gap: 14px;
@@ -1379,7 +1387,7 @@ export function Slide18SummaryScreen({
 
           {/* 4. Bottom Bar: Print + Save as Picture + Finish + CC / Play */}
           <div className="s18-bottom-bar no-print">
-            <div className="s18-actions-center">
+            <div className={`s18-actions-center${isSpanish ? " s18-actions-center--es" : ""}`}>
               <button
                 type="button"
                 onClick={onPrint || (() => window.print())}

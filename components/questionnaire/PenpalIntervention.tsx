@@ -782,7 +782,7 @@ export default function PenpalIntervention() {
                       stepId={currentStep.id}
                       transcriptText={
                         locale === "es"
-                          ? "PEN-PAL. Padres Involucrados en Alergias a la Penicilina. ¡Hola! Soy la enfermera Anna. Hablemos sobre las alergias a la penicilina en los niños."
+                          ? "PEN-PAL. Padres Involucrados en Alergias a la Penicilina. ¡Hola! Soy la enfermera Anna. Hablemos sobre las alergias a la penicilina en niños."
                           : "PEN-PAL. Parents engaged in penicillin allergies. Hi, I'm Nurse Anna. Let's talk about penicillin allergies in kids."
                       }
                     />
@@ -872,11 +872,6 @@ export default function PenpalIntervention() {
                       audioSrc={locale === "es" ? currentStep.audioEs : currentStep.audioEn}
                       stepId={currentStep.id}
                       locale={locale}
-                      transcriptText={
-                        locale === "es"
-                          ? (currentStep.titleEs || currentStep.descriptionEs || "¡Buen trabajo! ¡Ahora ya sabe lo que es verdad sobre las alergias a la penicilina!")
-                          : (currentStep.titleEn || currentStep.descriptionEn || "Great job! Now you know what is true about penicillin allergies!")
-                      }
                     />
                   ) : currentStep.id === "slide9_why_it_matters" ? (
                     <Slide9WhyItMattersScreen
@@ -888,12 +883,6 @@ export default function PenpalIntervention() {
                       audioSrc={locale === "es" ? currentStep.audioEs : currentStep.audioEn}
                       stepId={currentStep.id}
                       locale={locale}
-                      transcriptText={
-                        (locale === "es"
-                          ? `${currentStep.titleEs || ""}${currentStep.descriptionEs ? " " + currentStep.descriptionEs : ""}`
-                          : `${currentStep.titleEn || ""}${currentStep.descriptionEn ? " " + currentStep.descriptionEn : ""}`
-                        ).replace(/\[name\]/gi, medicationName).trim()
-                      }
                     />
                   ) : currentStep.id === "slide10_testing" || currentStep.id === "screen4_testing" ? (
                     <Slide10TestingOverviewScreen
@@ -905,12 +894,6 @@ export default function PenpalIntervention() {
                       audioSrc={locale === "es" ? currentStep.audioEs : currentStep.audioEn}
                       stepId={currentStep.id}
                       locale={locale}
-                      transcriptText={
-                        (locale === "es"
-                          ? `${currentStep.titleEs || ""}${currentStep.descriptionEs ? " " + currentStep.descriptionEs : ""}`
-                          : `${currentStep.titleEn || ""}${currentStep.descriptionEn ? " " + currentStep.descriptionEn : ""}`
-                        ).replace(/\[name\]/gi, medicationName).trim()
-                      }
                     />
                   ) : currentStep.id === "screen6_survey_intro" || currentStep.id === "slide10_survey_intro" ? (
                     <Slide10SurveyIntroScreen
@@ -985,8 +968,8 @@ export default function PenpalIntervention() {
                       locale={locale}
                       transcriptText={
                         (locale === "es"
-                          ? currentStep.titleEs || "¿Qué síntomas o reacciones tuvo su hijo con la medicina?"
-                          : currentStep.titleEn || "What symptoms or reactions did your child have to the medicine?"
+                          ? `${currentStep.titleEs || "¿Qué síntomas o reacciones tuvo su hijo con la medicina?"} Seleccione todo lo que corresponda: Sarpullido (abre ventana emergente), Hinchazón (abre ventana emergente), Desmayo o mareos, Picazón, Opresión en la garganta, Falta de aire o dificultad para respirar, Fiebre (fiebre nueva o fiebre que empeora), Dolor de estómago, Diarrea, Dolor en las articulaciones, Ganas de vomitar o vómitos, Dolores musculares, Otro: Por favor describa, No estoy seguro / No sé.`
+                          : `${currentStep.titleEn || "What symptoms or reactions did your child have to the medicine?"} Select all that apply: Rash (opens pop-up), Swelling (opens pop-up), Fainting or dizziness, Itchiness, Throat tightness, Shortness of breath or hard time breathing, Fever (new fever or worse fever), Belly pain, Diarrhea, Joint pain, Wanted to throw up or threw up, Muscle aches, Other: Please describe, Unsure/I don't know.`
                         ).replace(/\[name\]/gi, medicationName).trim()
                       }
                     />
@@ -1000,8 +983,8 @@ export default function PenpalIntervention() {
                       locale={locale}
                       transcriptText={
                         (locale === "es"
-                          ? currentStep.titleEs || "¿Qué edad tenía su hijo cuando tuvo una reacción a [name]?"
-                          : currentStep.titleEn || "How old was your child when they had a reaction to [name]?"
+                          ? `${currentStep.titleEs || "¿Qué edad tenía su hijo cuando tuvo una reacción a [name]?"} Opciones: Bebé (0-12 meses), Niño pequeño (1-3 años), Edad escolar (4-12 años), Adolescente (13-17 años), Adulto (18+).`
+                          : `${currentStep.titleEn || "How old was your child when they had a reaction to [name]?"} Options: Baby (0-12 months), Toddler (1-3 years), School-aged (4-12 years), Teen (13-17 years), Adult (18+).`
                         ).replace(/\[name\]/gi, medicationName).trim()
                       }
                       onSelect={(val: string) => {
@@ -1031,8 +1014,8 @@ export default function PenpalIntervention() {
                       locale={locale}
                       transcriptText={
                         (locale === "es"
-                          ? currentStep.titleEs || "¿Cuándo comenzaron los síntomas de su hijo después de tomar [name]?"
-                          : currentStep.titleEn || "When did your child's symptoms start after taking [name]?"
+                          ? `${currentStep.titleEs || "¿Cuándo comenzaron los síntomas de su hijo después de tomar [name]?"} Opciones: Menos de 1 hora, 1-24 horas, Más de 24 horas, No estoy seguro / No sé.`
+                          : `${currentStep.titleEn || "When did your child's symptoms start after taking [name]?"} Options: <1 hour, 1-24 hours, 24+ hours, Unsure/I don't know.`
                         ).replace(/\[name\]/gi, medicationName).trim()
                       }
                       onSelect={(val: string) => {
@@ -1084,8 +1067,8 @@ export default function PenpalIntervention() {
                       locale={locale}
                       transcriptText={
                         locale === "es"
-                          ? currentStep.titleEs || "¿Su hijo recibió atención médica por su reacción?"
-                          : currentStep.titleEn || "Did your child receive medical care for their reaction?"
+                          ? `${currentStep.titleEs || "¿Su hijo recibió atención médica por su reacción?"} Opciones: Sí, No, No estoy seguro / No sé. Si responde Sí — ¿Dónde recibió su hijo atención médica por la reacción?: Sala de emergencias (ER), Atención de urgencia, Médico de atención primaria, Hospital, Llamada telefónica con el médico, No estoy seguro / No sé.`
+                          : `${currentStep.titleEn || "Did your child receive medical care for their reaction?"} Options: Yes, No, Unsure/I don't know. If Yes — Where did your child get medical care for the reaction?: Emergency room (ER), Urgent care, Primary care doctor, Hospital, Phone call with doctor, Unsure/I don't know.`
                       }
                       navProps={baseProps}
                     />
@@ -1100,8 +1083,8 @@ export default function PenpalIntervention() {
                       locale={locale}
                       transcriptText={
                         locale === "es"
-                          ? currentStep.titleEs || "¿Cómo desapareció la reacción de su hijo?"
-                          : currentStep.titleEn || "How did your child's reaction go away?"
+                          ? `${currentStep.titleEs || "¿Cómo desapareció la reacción de su hijo?"} Opciones: Con medicamento, Por sí sola, No estoy seguro / No sé. Si elige Con medicamento — ¿Qué medicamento le dieron a su hijo para la reacción? Seleccione todo lo que corresponda: Medicamento para la alergia (Benadryl, Zyrtec), Esteroide (Prednisona), Epinefrina (EpiPen), No estoy seguro / No sé. ¿Cómo recibió el medicamento su hijo?: Por boca, Por vía intravenosa (IV), Por inyección, No estoy seguro / No sé.`
+                          : `${currentStep.titleEn || "How did your child's reaction go away?"} Options: With medication, On its own, Unsure/I don't know. If With medication — What medicine was given to your child for the reaction? Select all that apply: Allergy medicine (Benadryl, Zyrtec), Steroid medicine (Prednisone), Epinephrine (EpiPen), Unsure/I don't know. Did your child receive the medicine by: Mouth, IV, Shot, Unsure/I don't know.`
                       }
                       onSelectResolution={(val: string) => {
                         setAnswers((prev) => {
@@ -1148,8 +1131,8 @@ export default function PenpalIntervention() {
                       locale={locale}
                       transcriptText={
                         locale === "es"
-                          ? currentStep.titleEs || "¿Alguna vez su hijo tomó penicilina o un antibiótico similar después de su reacción?"
-                          : currentStep.titleEn || "Did your child ever take penicillin or a similar antibiotic yet again after their reaction?"
+                          ? `${currentStep.titleEs || "¿Alguna vez su hijo tomó penicilina o un antibiótico similar después de su reacción?"} Opciones: Sí, No, No estoy seguro / No sé. Si responde Sí — Detalle: Sí, y no tuvo una reacción; Sí, y volvió a tener una reacción; No estoy seguro / No sé.`
+                          : `${currentStep.titleEn || "Did your child ever take penicillin or a similar antibiotic yet again after their reaction?"} Options: Yes, No, Unsure/I don't know. If Yes — Detail: Yes, and they did not have a reaction; Yes, and they had a reaction again; Unsure/I don't know.`
                       }
                       onSelect={(val: string) => {
                         setAnswers((prev) => {
@@ -1239,8 +1222,8 @@ export default function PenpalIntervention() {
                       locale={locale}
                       transcriptText={
                         locale === "es"
-                          ? `${currentStep.titleEs || ""}${currentStep.descriptionEs ? ". " + currentStep.descriptionEs : ""}`
-                          : `${currentStep.titleEn || ""}${currentStep.descriptionEn ? ". " + currentStep.descriptionEn : ""}`
+                          ? `${currentStep.titleEs || "Pasos que deben seguir los padres"}${currentStep.descriptionEs ? ". " + currentStep.descriptionEs : ""} Esto indica lo que sucedió cuando su hijo tomó Penicilina.`
+                          : `${currentStep.titleEn || "Action Steps for Parents"}${currentStep.descriptionEn ? ". " + currentStep.descriptionEn : ""} This shows what happened when your child took Penicillin.`
                       }
                       onNavigateToSuccess={() => handleNext("completed")}
                       onNext={() => handleNext("completed")}

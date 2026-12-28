@@ -338,10 +338,11 @@ const SLIDE13_CSS = `
 
 
   .s13-captions-panel {
-    position: absolute;
-    bottom: 66px;
-    left: 52px;
-    right: 52px;
+    position: relative;
+    width: calc(100% - 48px);
+    max-width: 680px;
+    margin: 0 auto 6px;
+    flex-shrink: 0;
     background: #143833;
     color: #fff;
     border: 1.5px solid #bddfd8;
@@ -453,7 +454,7 @@ export function Slide13OnsetScreen({
       }
       const { clientWidth: w, clientHeight: h } = el;
       if (!w || !h) return;
-      setScale(Math.min(Math.max(0, w - 8) / STAGE_W, Math.max(0, h - 8) / STAGE_H));
+      setScale(Math.min(1, Math.max(0, w - 8) / STAGE_W, Math.max(0, h - 68) / STAGE_H));
     };
     update();
     const ro = new ResizeObserver(update);
@@ -660,12 +661,7 @@ export function Slide13OnsetScreen({
         </div>
 
 
-        {showCaptions && (
-          <div className="s13-captions-panel" role="region" aria-label={isEs ? "Subtítulos" : "Closed captions"}>
-            <span className="s13-captions-tag" aria-hidden="true">CC</span>
-            <p className="s13-captions-text">{effectiveTranscript}</p>
-          </div>
-        )}
+        
 
 
         <footer className="s13-bottom-bar" style={{ display: "none" }} role="toolbar" aria-label="Slide navigation and media controls">
@@ -726,6 +722,12 @@ export function Slide13OnsetScreen({
           </div>
         </footer>
       </div>
+      {showCaptions && (
+          <div className="s13-captions-panel" role="region" aria-label={isEs ? "Subtítulos" : "Closed captions"}>
+            <span className="s13-captions-tag" aria-hidden="true">CC</span>
+            <p className="s13-captions-text">{effectiveTranscript}</p>
+          </div>
+        )}
       <SlideFooter
         isSpanish={isEs}
         showCaptions={showCaptions}

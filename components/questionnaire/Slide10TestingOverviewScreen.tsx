@@ -215,7 +215,8 @@ const SLIDE10_CSS = `
     min-height: 0;
     background-color: transparent;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    overflow: hidden;
+    overflow-y: auto;
+    overflow-x: hidden;
     color: #1d2423;
   }
 
@@ -224,11 +225,11 @@ const SLIDE10_CSS = `
   .s10-stage {
     position: relative;
     width: ${STAGE_W}px;
-    height: ${STAGE_H}px;
+    min-height: ${STAGE_H}px;
     flex: none;
-    transform-origin: center center;
+    transform-origin: top center;
     background-color: transparent;
-    overflow: hidden;
+    overflow: visible;
   }
 
 
@@ -237,7 +238,7 @@ const SLIDE10_CSS = `
     position: absolute;
     left: 60px;
     top: 48px;
-    min-width: 430;
+    min-width: 430px;
     height: 48px;
     display: inline-flex;
     align-items: center;
@@ -424,10 +425,11 @@ const SLIDE10_CSS = `
 
   /* Closed Captions Panel */
   .s10-captions-panel {
-    position: absolute;
-    bottom: 66px;
-    left: 52px;
-    right: 52px;
+    position: relative;
+    width: calc(100% - 48px);
+    max-width: 680px;
+    margin: 0 auto 6px;
+    flex-shrink: 0;
     background: #143833;
     color: #fff;
     border: 1.5px solid #bddfd8;
@@ -534,7 +536,7 @@ export function Slide10TestingOverviewScreen({
       if (!w || !h) return;
       const safeW = Math.max(0, w - 8);
       const safeH = Math.max(0, h - 8);
-      setScale(Math.min(safeW / STAGE_W, safeH / STAGE_H));
+      setScale(Math.min(1, safeW / STAGE_W, Math.max(0, safeH - 60) / STAGE_H));
     };
 
 
@@ -722,19 +724,6 @@ export function Slide10TestingOverviewScreen({
         </div>
 
 
-        {/* Closed Captions Panel */}
-        {showCaptions && (
-          <div
-            className="s10-captions-panel"
-            role="region"
-            aria-label={isEs ? "Subtítulos de narración" : "Closed captions"}
-          >
-            <span className="s10-captions-tag" aria-hidden="true">CC</span>
-            <p className="s10-captions-text">{effectiveTranscript}</p>
-          </div>
-        )}
-
-
         {/* 4. Bottom Navigation & Audio Controls */}
         <footer
           className="s10-bottom-bar"
@@ -891,6 +880,17 @@ export function Slide10TestingOverviewScreen({
           </div>
         </footer>
       </div>
+      {showCaptions && (
+        <div
+          id="s10-captions-drawer"
+          className="s10-captions-panel"
+          role="region"
+          aria-label={isEs ? "Subtítulos de narración" : "Closed captions"}
+        >
+          <span className="s10-captions-tag" aria-hidden="true">CC</span>
+          <p className="s10-captions-text">{effectiveTranscript}</p>
+        </div>
+      )}
       <SlideFooter
         isSpanish={isEs}
         showCaptions={showCaptions}

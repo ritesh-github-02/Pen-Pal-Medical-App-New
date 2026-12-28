@@ -51,17 +51,19 @@ const SLIDE11_CSS = `
 .s11-root {
   position: relative;
   width: ${STAGE_W}px;
-  height: ${STAGE_H}px;
-  flex: none;
+  height: auto;
+  max-height: ${STAGE_H}px;
+  flex: 1 1 auto;
+  min-height: 0;
   transform-origin: center center;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
   border-radius: 24px;
-  padding: 2.1rem 2.75rem 5rem 5rem;
-  overflow: hidden;
-  gap: 1.55rem;
+  padding: 0.75rem 2.75rem 0.5rem 5rem;
+  overflow: visible;
+  gap: 0.75rem;
 }
 
 
@@ -494,10 +496,11 @@ const SLIDE11_CSS = `
 
 /* Closed Captions Panel (scaled 1.18×) */
 .s11-captions-panel {
-  position: absolute;
-  bottom: 78px;
-  left: 61px;
-  right: 61px;
+  position: relative;
+    width: calc(100% - 48px);
+    max-width: 680px;
+    margin: 0 auto 6px;
+    flex-shrink: 0;
   background: #143833;
   color: #fff;
   border: 1.8px solid #bddfd8;
@@ -847,8 +850,8 @@ export function Slide11SymptomsScreen({
   const effectiveTranscript =
     transcriptText ||
     (isSpanish
-      ? "Seleccione lo que sucedió cuando se le dijo que su hijo era alérgico a la penicilina."
-      : "Select what happened when your child was said to be allergic to penicillin.");
+      ? "Seleccione lo que sucedió cuando se le dijo que su hijo era alérgico a la penicilina. Seleccione todo lo que corresponda: Sarpullido (abre ventana emergente), Hinchazón (abre ventana emergente), Desmayo o mareos, Picazón, Opresión en la garganta, Falta de aire o dificultad para respirar, Fiebre (fiebre nueva o fiebre que empeora), Dolor de estómago, Diarrea, Dolor en las articulaciones, Ganas de vomitar o vómitos, Dolores musculares, Otro: Por favor describa, No estoy seguro / No sé."
+      : "Select what happened when your child was said to be allergic to penicillin. Select all that apply: Rash (opens pop-up), Swelling (opens pop-up), Fainting or dizziness, Itchiness, Throat tightness, Shortness of breath or hard time breathing, Fever (new fever or worse fever), Belly pain, Diarrhea, Joint pain, Wanted to throw up or threw up, Muscle aches, Other: Please describe, Unsure/I don't know.");
 
 
   const swellingTriggerRef = useRef<HTMLElement | null>(null);
@@ -982,7 +985,7 @@ export function Slide11SymptomsScreen({
       const h = el.clientHeight;
       const safeW = Math.max(0, w - 32);
       const safeH = Math.max(0, h - 32);
-      setScale(Math.min(safeW / STAGE_W, safeH / STAGE_H));
+      setScale(Math.min(1, safeW / STAGE_W, Math.max(0, safeH - 60) / STAGE_H));
     };
 
 
@@ -1386,16 +1389,7 @@ export function Slide11SymptomsScreen({
 
 
         {/* Closed Captions Panel */}
-        {showCaptions && (
-          <div
-            className="s11-captions-panel"
-            role="region"
-            aria-label={isSpanish ? "Subtítulos de narración" : "Closed captions"}
-          >
-            <span className="s11-captions-tag" aria-hidden="true">CC</span>
-            <p className="s11-captions-text">{effectiveTranscript}</p>
-          </div>
-        )}
+        
 
 
         {/* Bottom Navigation & Audio Controls */}
@@ -1815,6 +1809,16 @@ export function Slide11SymptomsScreen({
           </div>
         </div>
       )}
+      {showCaptions && (
+          <div
+            className="s11-captions-panel"
+            role="region"
+            aria-label={isSpanish ? "Subtítulos de narración" : "Closed captions"}
+          >
+            <span className="s11-captions-tag" aria-hidden="true">CC</span>
+            <p className="s11-captions-text">{effectiveTranscript}</p>
+          </div>
+        )}
       <SlideFooter
         isSpanish={isSpanish}
         showCaptions={showCaptions}

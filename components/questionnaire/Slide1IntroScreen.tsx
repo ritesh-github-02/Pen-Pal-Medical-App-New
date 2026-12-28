@@ -85,7 +85,7 @@ const SLIDE1_COMPONENT_CSS = `
     width: ${STAGE_W}px;
     height: ${STAGE_H}px;
     flex: none;
-    transform-origin: center center;
+    transform-origin: top center;
     background-color: transparent;
     pointer-events: auto;
   }
@@ -509,7 +509,7 @@ export const Slide1IntroScreen = memo(function Slide1IntroScreen({
       const safeH = Math.max(0, h - 32);
      
       // Scales up perfectly on large screens (No cap)
-      setScale(Math.min(safeW / STAGE_W, safeH / STAGE_H));
+      setScale(Math.min(1, safeW / STAGE_W, Math.max(0, safeH - 60) / STAGE_H));
     };
 
 

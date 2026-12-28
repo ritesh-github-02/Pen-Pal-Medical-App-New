@@ -223,6 +223,7 @@ const SLIDE12_CSS = `
   .s12-root {
     position: relative;
     display: flex;
+    flex-direction: column;
     flex: 1 1 0%;
     align-items: center;
     justify-content: center;
@@ -240,20 +241,22 @@ const SLIDE12_CSS = `
   .s12-stage {
     position: relative;
     width: ${STAGE_W}px;
-    height: ${STAGE_H}px;
+    min-height: ${STAGE_H}px;
+    margin: 0 auto;
     flex: none;
-    transform-origin: center center;
+    transform-origin: top center;
     background-color: transparent;
-    overflow: hidden;
+    overflow: visible;
   }
 
 
   /* ---- 1. Left-aligned Bold Heading ---- */
   .s12-heading {
     position: absolute;
-    left: 60px;
-    top: 76px;
-    width: 610px;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 60px;
+    width: 664px;
     margin: 0;
     padding: 0;
     font-size: 21.5px;
@@ -270,8 +273,9 @@ const SLIDE12_CSS = `
   /* ---- 2. Five Age Cohort Columns ---- */
   .s12-cohorts-grid {
     position: absolute;
-    left: 48px;
-    top: 178px;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 158px;
     width: 664px;
     display: flex;
     align-items: flex-end;
@@ -446,10 +450,11 @@ const SLIDE12_CSS = `
 
 
   .s12-captions-panel {
-    position: absolute;
-    bottom: 66px;
-    left: 52px;
-    right: 52px;
+    position: relative;
+    width: calc(100% - 48px);
+    max-width: 680px;
+    margin: 0 auto 6px;
+    flex-shrink: 0;
     background: #143833;
     color: #fff;
     border: 1.5px solid #bddfd8;
@@ -561,7 +566,7 @@ export function Slide12AgeCohortScreen({
       }
       const { clientWidth: w, clientHeight: h } = el;
       if (!w || !h) return;
-      setScale(Math.min(Math.max(0, w - 8) / STAGE_W, Math.max(0, h - 8) / STAGE_H));
+      setScale(Math.min(1, Math.max(0, w - 8) / STAGE_W, Math.max(0, h - 68) / STAGE_H));
     };
     update();
     const ro = new ResizeObserver(update);
@@ -782,12 +787,7 @@ export function Slide12AgeCohortScreen({
         </div>
 
 
-        {showCaptions && (
-          <div className="s12-captions-panel" role="region" aria-label={isEs ? "Subtítulos" : "Closed captions"}>
-            <span className="s12-captions-tag" aria-hidden="true">CC</span>
-            <p className="s12-captions-text">{effectiveTranscript}</p>
-          </div>
-        )}
+        
 
 
         <footer className="s12-bottom-bar" style={{ display: "none" }} role="toolbar" aria-label="Slide navigation and media controls">
@@ -848,6 +848,12 @@ export function Slide12AgeCohortScreen({
           </div>
         </footer>
       </div>
+      {showCaptions && (
+          <div className="s12-captions-panel" role="region" aria-label={isEs ? "Subtítulos" : "Closed captions"}>
+            <span className="s12-captions-tag" aria-hidden="true">CC</span>
+            <p className="s12-captions-text">{effectiveTranscript}</p>
+          </div>
+        )}
       <SlideFooter
         isSpanish={isEs}
         showCaptions={showCaptions}

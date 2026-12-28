@@ -276,7 +276,7 @@ const SLIDE6_CSS = `
   width: ${STAGE_W}px;
   height: ${STAGE_H}px;
   flex: none;
-  transform-origin: center center;
+  transform-origin: top center;
   background-color: transparent;
   overflow: hidden;
 }
@@ -493,10 +493,11 @@ const SLIDE6_CSS = `
 
   /* Closed Captions Panel */
   .s6-captions-panel {
-    position: absolute;
-    bottom: 66px;
-    left: 52px;
-    right: 52px;
+    position: relative;
+    width: calc(100% - 48px);
+    max-width: 680px;
+    margin: 0 auto 6px;
+    flex-shrink: 0;
     background: #143833;
     color: #fff;
     border: 1.5px solid #bddfd8;
@@ -618,7 +619,7 @@ export function Slide6MythTruthScreen({
       if (!w || !h) return;
       const safeW = Math.max(0, w - 8);
       const safeH = Math.max(0, h - 8);
-      setScale(Math.min(safeW / STAGE_W, safeH / STAGE_H));
+      setScale(Math.min(1, safeW / STAGE_W, Math.max(0, safeH - 60) / STAGE_H));
     };
 
 
@@ -851,16 +852,7 @@ export function Slide6MythTruthScreen({
 
 
         {/* Closed Captions Panel */}
-        {showCaptions && (
-          <div
-            className="s6-captions-panel"
-            role="region"
-            aria-label={isEs ? "Subtítulos de narración" : "Closed captions"}
-          >
-            <span className="s6-captions-tag" aria-hidden="true">CC</span>
-            <p className="s6-captions-text">{plainTranscript}</p>
-          </div>
-        )}
+        
 
 
         {/* 4. Bottom Navigation & Audio Controls */}
@@ -1019,6 +1011,16 @@ export function Slide6MythTruthScreen({
           </div>
         </footer>
       </div>
+      {showCaptions && (
+          <div
+            className="s6-captions-panel"
+            role="region"
+            aria-label={isEs ? "Subtítulos de narración" : "Closed captions"}
+          >
+            <span className="s6-captions-tag" aria-hidden="true">CC</span>
+            <p className="s6-captions-text">{plainTranscript}</p>
+          </div>
+        )}
       <SlideFooter
         isSpanish={isEs}
         showCaptions={showCaptions}

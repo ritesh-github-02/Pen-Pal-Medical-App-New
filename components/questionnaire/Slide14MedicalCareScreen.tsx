@@ -380,10 +380,11 @@ const SLIDE14_CSS = `
 
 
   .s14-captions-panel {
-    position: absolute;
-    bottom: 66px;
-    left: 52px;
-    right: 52px;
+    position: relative;
+    width: calc(100% - 48px);
+    max-width: 680px;
+    margin: 0 auto 6px;
+    flex-shrink: 0;
     background: #143833;
     color: #fff;
     border: 1.5px solid #bddfd8;
@@ -836,12 +837,7 @@ export function Slide14MedicalCareScreen({
         </div>
 
 
-        {showCaptions && (
-          <div className="s14-captions-panel" role="region" aria-label={isEs ? "Subtítulos" : "Closed captions"}>
-            <span className="s14-captions-tag" aria-hidden="true">CC</span>
-            <p className="s14-captions-text">{effectiveTranscript}</p>
-          </div>
-        )}
+        
 
 
         <footer className="s14-bottom-bar" style={{ display: "none" }} role="toolbar" aria-label="Slide navigation and media controls">
@@ -957,6 +953,12 @@ export function Slide14MedicalCareScreen({
           </div>
         </div>
       )}
+      {showCaptions && (
+          <div className="s14-captions-panel" role="region" aria-label={isEs ? "Subtítulos" : "Closed captions"}>
+            <span className="s14-captions-tag" aria-hidden="true">CC</span>
+            <p className="s14-captions-text">{effectiveTranscript}</p>
+          </div>
+        )}
       <SlideFooter
         isSpanish={isEs}
         showCaptions={showCaptions}

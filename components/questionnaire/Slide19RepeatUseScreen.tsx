@@ -618,9 +618,11 @@ export function Slide19RepeatUseScreen({
     ? `${basePath}/audio/es/slides/slide16_es.mp3`
     : `${basePath}/audio/en/slides/slide16_en.mp3`;
 
-  const effectiveTranscript = isSpanish
-    ? "¿Su hijo volvió a tomar penicilina después de esa reacción? Sí, No, No estoy seguro/No lo sé."
-    : "Has your child received penicillin since the reaction? Yes, No, Unsure/I don't know.";
+  const effectiveTranscript =
+    transcriptText ||
+    (isSpanish
+      ? "¿Su hijo volvió a tomar penicilina después de esa reacción? Sí, No, No estoy seguro/No lo sé."
+      : "Has your child received penicillin since the reaction? Yes, No, Unsure/I don't know.");
 
   // Scale-locked desktop stage
   useEffect(() => {
