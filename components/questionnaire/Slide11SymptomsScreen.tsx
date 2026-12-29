@@ -870,6 +870,18 @@ export function Slide11SymptomsScreen({
 
 
   const [rashModalOpen, setRashModalOpen] = useState(false);
+  const [rashSnapshot, setRashSnapshot] = useState<string[]>([]);
+
+  const handleCancelRashModal = () => {
+    setRashModalOpen(false);
+    onRashDetailsChange(rashSnapshot);
+    if (rashSnapshot.length === 0) {
+      const updated = symptoms.filter((s) => s !== "Rash");
+      setSymptoms(updated);
+      onSelectSymptoms(updated);
+    }
+    modalTriggerRef.current?.focus();
+  };
   const [activeRashDetails, setActiveRashDetails] = useState<string[]>(rashDetails);
   const [rashOtherText, setRashOtherText] = useState<string>(() => {
     const found = (rashDetails || []).find((d) => d.startsWith("Other:"));
@@ -878,6 +890,18 @@ export function Slide11SymptomsScreen({
 
 
   const [swellingModalOpen, setSwellingModalOpen] = useState(false);
+  const [swellingSnapshot, setSwellingSnapshot] = useState<string[]>([]);
+
+  const handleCancelSwellingModal = () => {
+    setSwellingModalOpen(false);
+    onSwellingDetailsChange?.(swellingSnapshot);
+    if (swellingSnapshot.length === 0) {
+      const updated = symptoms.filter((s) => s !== "Swelling");
+      setSymptoms(updated);
+      onSelectSymptoms(updated);
+    }
+    swellingTriggerRef.current?.focus();
+  };
   const [activeSwellingDetails, setActiveSwellingDetails] = useState<string[]>(swellingDetails);
   const [swellingOtherText, setSwellingOtherText] = useState<string>(() => {
     const found = (swellingDetails || []).find((d) => d.startsWith("Other:"));
@@ -1032,7 +1056,7 @@ export function Slide11SymptomsScreen({
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setRashModalOpen(false);
+        handleCancelRashModal();
         modalTriggerRef.current?.focus();
       }
     };
@@ -1057,7 +1081,7 @@ export function Slide11SymptomsScreen({
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setSwellingModalOpen(false);
+        handleCancelSwellingModal();
         swellingTriggerRef.current?.focus();
       }
     };
@@ -1096,6 +1120,7 @@ export function Slide11SymptomsScreen({
 
     if (val === "Rash" && !symptoms.includes("Rash")) {
       if (e) modalTriggerRef.current = e.currentTarget;
+      setRashSnapshot([...rashDetails]);
       setTimeout(() => setRashModalOpen(true), 150);
     }
 
@@ -1104,6 +1129,7 @@ export function Slide11SymptomsScreen({
 
     if (val === "Swelling" && !symptoms.includes("Swelling")) {
       if (e) swellingTriggerRef.current = e.currentTarget;
+      setSwellingSnapshot([...swellingDetails]);
       setTimeout(() => setSwellingModalOpen(true), 150);
     }
   };
@@ -1568,8 +1594,7 @@ export function Slide11SymptomsScreen({
           aria-describedby="rash-modal-desc"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-[2px]"
           onClick={() => {
-            setRashModalOpen(false);
-            modalTriggerRef.current?.focus();
+            handleCancelRashModal();
           }}
         >
           <div
@@ -1579,8 +1604,7 @@ export function Slide11SymptomsScreen({
             <button
               type="button"
               onClick={() => {
-                setRashModalOpen(false);
-                modalTriggerRef.current?.focus();
+                handleCancelRashModal();
               }}
               className="absolute top-4 right-5 w-9 h-9 flex items-center justify-center text-xl font-bold text-[#142724]/70 hover:text-[#142724] rounded-full hover:bg-black/5 transition-colors cursor-pointer"
               aria-label={isSpanish ? "Cerrar" : "Close"}
@@ -1672,16 +1696,24 @@ export function Slide11SymptomsScreen({
              </div>
 
 
-             <div className="flex justify-end pt-1">
+             <div className="flex justify-end gap-3 pt-1">
                <button
                  type="button"
+                 onClick={handleCancelRashModal}
+                 className="px-6 py-2.5 rounded-full bg-[#c9dde0] hover:brightness-95 border-[1.6px] border-[#2b7a85] text-[#142724] font-bold text-base shadow-sm transition-colors cursor-pointer"
+               >
+                 {isSpanish ? "Cancelar" : "Cancel"}
+               </button>
+               <button
+                 type="button"
+                 disabled={rashDetails.length === 0}
                  onClick={() => {
                    setRashModalOpen(false);
                    modalTriggerRef.current?.focus();
                  }}
-                 className="px-7 py-2.5 rounded-full bg-[#f9fa9a] hover:bg-[#f5f77a] border-[1.6px] border-[#2b7a85] text-[#142724] font-bold text-base shadow-sm transition-colors cursor-pointer"
+                 className="px-7 py-2.5 rounded-full bg-[#f9fa9a] hover:bg-[#f5f77a] border-[1.6px] border-[#2b7a85] text-[#142724] font-bold text-base shadow-sm transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                >
-                 {isSpanish ? "Listo" : "Done"}
+                 {isSpanish ? "Guardar y continuar" : "Save / Continue"}
                </button>
              </div>
           </div>

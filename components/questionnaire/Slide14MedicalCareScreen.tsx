@@ -572,6 +572,21 @@ export function Slide14MedicalCareScreen({
 
   const [scale, setScale] = useState<number>(1);
   const [modalOpen, setModalOpen] = useState(false);
+  const [draftLocation, setDraftLocation] = useState<string>(locationSelected || "");
+
+  const handleCancelModal = () => {
+    setModalOpen(false);
+    setDraftLocation(locationSelected || "");
+    if (!locationSelected) {
+      onSelect("");
+    }
+  };
+
+  const handleSaveModal = () => {
+    if (!draftLocation) return;
+    onLocationSelect(draftLocation);
+    setModalOpen(false);
+  };
   const [audioPlaying, setAudioPlaying] = useState<boolean>(false);
   const [showCaptions, setShowCaptions] = useState<boolean>(false);
   const [liveAnnouncement, setLiveAnnouncement] = useState<string>("");
@@ -628,7 +643,7 @@ export function Slide14MedicalCareScreen({
     if (!modalOpen) return;
     const timer = setTimeout(() => modalHeadingRef.current?.focus(), 50);
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setModalOpen(false);
+      if (e.key === "Escape") handleCancelModal();
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => {
@@ -717,7 +732,10 @@ export function Slide14MedicalCareScreen({
 
   const handleMainOption = (val: string) => {
     onSelect(val);
-    if (isCareSelected("yes", val)) setModalOpen(true);
+    if (isCareSelected("yes", val)) {
+      setDraftLocation(locationSelected || "");
+      setModalOpen(true);
+    }
     else onLocationSelect("");
   };
 
@@ -828,7 +846,14 @@ export function Slide14MedicalCareScreen({
                 <strong>{isEs ? "Lugar: " : "Location: "}</strong>
                 {selectedLocLabel}
               </span>
-              <button type="button" onClick={() => setModalOpen(true)} className="s14-location-change-btn">
+              <button
+                type="button"
+                onClick={() => {
+                  setDraftLocation(locationSelected || "");
+                  setModalOpen(true);
+                }}
+                className="s14-location-change-btn"
+              >
                 {isEs ? "Cambiar" : "Change"}
               </button>
             </div>
@@ -912,7 +937,7 @@ export function Slide14MedicalCareScreen({
           aria-labelledby="modal-15-heading"
           className="s14-modal-overlay"
           onClick={(e) => {
-            if (e.target === e.currentTarget) setModalOpen(false);
+            if (e.target === e.currentTarget) handleCancelModal();
           }}
         >
           <div className="s14-modal-card">
@@ -925,16 +950,13 @@ export function Slide14MedicalCareScreen({
 
             <div className="s14-modal-grid">
               {LOCATION_OPTIONS.map((loc) => {
-                const isLocChecked = isLocationSelected(loc.value, locationSelected);
+                const isLocChecked = isLocationSelected(loc.value, draftLocation);
                 const locLabel = isEs ? loc.labelEs : loc.labelEn;
                 return (
                   <button
                     key={loc.value}
                     type="button"
-                    onClick={() => {
-                      onLocationSelect(loc.value);
-                      setModalOpen(false);
-                    }}
+                    onClick={() => setDraftLocation(loc.value)}
                     className={`s14-modal-btn${isLocChecked ? " s14-modal-btn--selected" : ""}`}
                   >
                     {locLabel}
@@ -944,10 +966,43 @@ export function Slide14MedicalCareScreen({
             </div>
 
 
-            <div className="s14-modal-footer">
+            <div className="s14-modal-footer" style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: "12px", flexWrap: "wrap" }}>
               <button
                 type="button"
-                onClick={() => setModalOpen(false)}
+                onClick={handleCancelModal}
+                aria-label={isEs ? "Cancelar" : "Cancel"}
+                style={{
+                  padding: "8px 20px",
+                  borderRadius: "9999px",
+                  border: "1.5px solid #2b7a85",
+                  backgroundColor: "#c9dde0",
+                  color: "#143833",
+                  fontWeight: 700,
+                  cursor: "pointer",
+                }}
+              >
+                {isEs ? "Cancelar" : "Cancel"}
+              </button>
+              <button
+                type="button"
+                onClick={handleSaveModal}
+                disabled={!draftLocation}
+                style={{
+                  padding: "8px 22px",
+                  borderRadius: "9999px",
+                  border: "1.5px solid #2b7a85",
+                  backgroundColor: "#feff9f",
+                  color: "#143833",
+                  fontWeight: 700,
+                  cursor: draftLocation ? "pointer" : "not-allowed",
+                  opacity: draftLocation ? 1 : 0.5,
+                }}
+              >
+                {isEs ? "Guardar y continuar" : "Save / Continue"}
+              </button>
+              <button
+                type="button"
+                onClick={handleCancelModal}
                 aria-label={isEs ? "Cerrar" : "Close"}
                 className="s14-modal-close-btn"
               >
