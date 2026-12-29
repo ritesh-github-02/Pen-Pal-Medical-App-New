@@ -10,7 +10,7 @@ import { SlideFooter } from "./SlideFooter";
 // Constants (matches reference tablet aspect 827x577 = 1.433)
 // ============================================================================
 const STAGE_W = 760;
-const STAGE_H = 530;
+const STAGE_H = 400;
 
 
 export interface OnsetOption {
@@ -135,6 +135,7 @@ const SLIDE13_CSS = `
   .s13-root {
     position: relative;
     display: flex;
+    flex-direction: column;
     flex: 1 1 0%;
     align-items: center;
     justify-content: center;
@@ -152,10 +153,11 @@ const SLIDE13_CSS = `
     position: relative;
     width: ${STAGE_W}px;
     height: ${STAGE_H}px;
+    margin: 0 auto;
     flex: none;
     transform-origin: center center;
     background-color: transparent;
-    overflow: hidden;
+    overflow: visible;
   }
 
 

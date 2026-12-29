@@ -1,17 +1,14 @@
 "use client";
 
-
 import React, { useRef, useEffect, useState } from "react";
 import { resolveMedicineToken } from "@/lib/token-engine";
 import { SlideFooter } from "./SlideFooter";
-
 
 // ============================================================================
 // Constants (matches reference tablet aspect 827x577 = 1.433)
 // ============================================================================
 const STAGE_W = 760;
 const STAGE_H = 530;
-
 
 export interface AgeCohortOption {
   value: string;
@@ -23,7 +20,6 @@ export interface AgeCohortOption {
   altEn: string;
   altEs: string;
 }
-
 
 export const AGE_COHORTS: AgeCohortOption[] = [
   {
@@ -78,7 +74,6 @@ export const AGE_COHORTS: AgeCohortOption[] = [
   },
 ];
 
-
 function isCohortSelected(cohortId: string, currentSelected?: string): boolean {
   if (!currentSelected) return false;
   const s = currentSelected.trim().toLowerCase();
@@ -90,7 +85,6 @@ function isCohortSelected(cohortId: string, currentSelected?: string): boolean {
   if (cohortId === "adult" && (s.includes("adult") || s.includes("adulto"))) return true;
   return false;
 }
-
 
 // ============================================================================
 // Shared Mobile Layout CSS
@@ -120,6 +114,7 @@ const mobileLayoutCSS = (scope: string) => `
   }
   ${scope} .s12-heading {
     position: static !important;
+    transform: none !important;
     width: 100% !important;
     max-width: 360px !important;
     font-size: 18px !important;
@@ -130,6 +125,7 @@ const mobileLayoutCSS = (scope: string) => `
   }
   ${scope} .s12-cohorts-grid {
     position: static !important;
+    transform: none !important;
     width: 100% !important;
     max-width: 360px !important;
     flex-wrap: wrap !important;
@@ -153,36 +149,6 @@ const mobileLayoutCSS = (scope: string) => `
     min-height: 48px !important;
     padding: 6px 8px !important;
   }
-  ${scope} .s12-bottom-bar {
-    position: static !important;
-    height: auto !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    gap: 8px !important;
-    padding: 4px 0 0 0 !important;
-    flex-shrink: 0 !important;
-    width: 100% !important;
-    max-width: 360px !important;
-  }
-  ${scope} .s12-audio-controls {
-    position: static !important;
-    order: 1 !important;
-    margin: 0 auto !important;
-  }
-  ${scope} .s12-nav-center {
-    position: static !important;
-    order: 2 !important;
-    transform: none !important;
-    width: 100% !important;
-    gap: 14px !important;
-    justify-content: space-between !important;
-  }
-  ${scope} .s12-btn-nav {
-    flex: 1 1 0% !important;
-    height: 44px !important;
-    min-height: 44px !important;
-    font-size: 16px !important;
-  }
   ${scope} .s12-captions-panel {
     position: static !important;
     width: 100% !important;
@@ -190,7 +156,6 @@ const mobileLayoutCSS = (scope: string) => `
     bottom: auto !important;
   }
 `;
-
 
 // ============================================================================
 // Styles
@@ -210,14 +175,12 @@ const SLIDE12_CSS = `
   }
   .s12-heading:focus, .s12-heading:focus-visible { outline: none !important; }
 
-
   .s12-root,
   .s12-root *,
   .s12-root *::before,
   .s12-root *::after {
     box-sizing: border-box;
   }
-
 
   /* ---- Root ---- */
   .s12-root {
@@ -236,7 +199,6 @@ const SLIDE12_CSS = `
     color: #1d2423;
   }
 
-
   /* ---- Scale-locked desktop stage ---- */
   .s12-stage {
     position: relative;
@@ -249,17 +211,16 @@ const SLIDE12_CSS = `
     overflow: visible;
   }
 
-
   /* ---- 1. Left-aligned Bold Heading ---- */
   .s12-heading {
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
-    top: 60px;
-    width: 664px;
+    top: 66px;
+    width: 700px;
     margin: 0;
     padding: 0;
-    font-size: 21.5px;
+    font-size: 23px;
     line-height: 1.35;
     font-weight: 700;
     color: #1d2423;
@@ -269,21 +230,19 @@ const SLIDE12_CSS = `
     z-index: 5;
   }
 
-
   /* ---- 2. Five Age Cohort Columns ---- */
   .s12-cohorts-grid {
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
-    top: 158px;
-    width: 664px;
+    top: 150px;
+    width: 700px;
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 16px;
+    gap: 14px;
     z-index: 5;
   }
-
 
   .s12-cohort-col {
     flex: 1 1 0%;
@@ -295,17 +254,15 @@ const SLIDE12_CSS = `
     user-select: none;
   }
 
-
   .s12-cohort-img-wrap {
     width: 100%;
-    height: 152px;
+    height: 190px;
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
     pointer-events: none;
   }
-
 
   .s12-cohort-img {
     height: 100%;
@@ -320,13 +277,12 @@ const SLIDE12_CSS = `
     transform: translateY(-3px);
   }
 
-
   /* Dark Teal Buttons matching Reference */
   .s12-cohort-btn {
     width: 100%;
-    min-height: 50px;
+    min-height: 58px;
     border-radius: 7px;
-    padding: 6px 6px;
+    padding: 8px 6px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -347,7 +303,6 @@ const SLIDE12_CSS = `
   }
   .s12-cohort-btn:active { transform: scale(0.98); }
 
-
   /* Selected State: Yellow with dark text & teal border */
   .s12-cohort-btn--selected {
     background-color: #ffd41d !important;
@@ -359,96 +314,21 @@ const SLIDE12_CSS = `
     background-color: #f7ca12 !important;
   }
 
-
   .s12-cohort-title {
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
     line-height: 1.25;
     color: inherit;
   }
   .s12-cohort-subtitle {
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 500;
     line-height: 1.25;
     color: inherit;
     opacity: 0.95;
   }
 
-
-  /* ---- 3. Bottom Bar ---- */
-  .s12-bottom-bar {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 74px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 20;
-    padding: 0 24px;
-  }
-  .s12-nav-center {
-    display: flex;
-    align-items: center;
-    gap: 54px;
-    position: absolute;
-    left: 50%;
-    bottom: 20px;
-    transform: translateX(-50%);
-  }
-  .s12-btn-nav {
-    border-radius: 9999px;
-    font-weight: 600;
-    border: 1.6px solid #3c7c87;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 38px;
-    min-width: 74px;
-    font-size: 15px;
-    padding: 0 20px;
-    transition: transform 0.1s ease, background-color 0.15s ease;
-    font-family: inherit;
-    user-select: none;
-  }
-  .s12-btn-nav:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 3px 6px rgba(0, 0, 0, 0.12); }
-  .s12-btn-nav:active:not(:disabled) { transform: translateY(1px); }
-  .s12-btn-nav:disabled { opacity: 0.55; cursor: not-allowed; box-shadow: none; }
-  .s12-btn-back { background-color: #c6dce0; color: #142724; border-color: #3c7c87; }
-  .s12-btn-back:hover:not(:disabled) { background-color: #b2cfd5; }
-  .s12-btn-next { background-color: #f9fa9a; color: #142724; border-color: #3c7c87; }
-  .s12-btn-next:hover:not(:disabled) { background-color: #f2f380; }
-
-
-  .s12-audio-controls {
-    position: absolute;
-    right: 52px;
-    bottom: 18px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: #2b7a85;
-  }
-  .s12-audio-btn {
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    color: #2b7a85;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 4px;
-    min-width: 40px;
-    min-height: 40px;
-    border-radius: 8px;
-    transition: transform 0.12s ease, opacity 0.15s ease;
-    font-family: inherit;
-  }
-  .s12-audio-btn:hover { transform: scale(1.08); opacity: 0.85; }
-
-
+  /* ---- 3. Captions ---- */
   .s12-captions-panel {
     position: relative;
     width: calc(100% - 48px);
@@ -478,12 +358,10 @@ const SLIDE12_CSS = `
   }
   .s12-captions-text { font-size: 13.5px; line-height: 1.4; margin: 0; font-weight: 500; color: #fff; }
 
-
   @media (max-width: 767px) {
     ${mobileLayoutCSS(".s12-root:not(.is-desktop)")}
   }
   ${mobileLayoutCSS(".s12-root.is-mobile")}
-
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -493,7 +371,6 @@ const SLIDE12_CSS = `
     }
   }
 `;
-
 
 export interface Slide12AgeCohortScreenProps {
   isSpanish?: boolean;
@@ -518,7 +395,6 @@ export interface Slide12AgeCohortScreenProps {
   };
 }
 
-
 export function Slide12AgeCohortScreen({
   isSpanish = false,
   selected,
@@ -541,24 +417,20 @@ export function Slide12AgeCohortScreen({
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const buttonRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
-
   const [scale, setScale] = useState<number>(1);
   const [audioPlaying, setAudioPlaying] = useState<boolean>(false);
   const [showCaptions, setShowCaptions] = useState<boolean>(false);
   const [liveAnnouncement, setLiveAnnouncement] = useState<string>("");
-
 
   const isEs = (locale ?? "").startsWith("es") || isSpanish;
   const isMobile = variant === "mobile";
   const isDesktop = variant === "desktop";
   const variantClass = isMobile ? " is-mobile" : isDesktop ? " is-desktop" : "";
 
-
   useEffect(() => {
     const timer = setTimeout(() => slideTitleRef.current?.focus({ preventScroll: true }), 50);
     return () => clearTimeout(timer);
   }, []);
-
 
   useEffect(() => {
     const el = rootRef.current;
@@ -582,7 +454,6 @@ export function Slide12AgeCohortScreen({
     };
   }, [variant]);
 
-
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === "Escape" && showCaptions) {
@@ -594,17 +465,14 @@ export function Slide12AgeCohortScreen({
     return () => window.removeEventListener("keydown", handleKey);
   }, [showCaptions, isEs]);
 
-
   const rawTitle = isEs
     ? "¿Qué edad tenía su hijo cuando tuvo una reacción a [name]?"
     : "How old was your child when they had a reaction to [name]?";
   const titleText = resolveMedicineToken(rawTitle, medicationName, isEs);
 
-
   const effectiveAudioSrc =
     audioSrc || (isEs ? "/audio/es/step-6-2.mp3" : "/audio/en/step-6-2.mp3");
   const effectiveTranscript = transcriptText || titleText;
-
 
   useEffect(() => {
     const el = audioRef.current;
@@ -626,6 +494,17 @@ export function Slide12AgeCohortScreen({
     };
   }, [effectiveAudioSrc, stepId]);
 
+  const speakTranscript = () => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    const utt = new SpeechSynthesisUtterance(effectiveTranscript);
+    utt.lang = isEs ? "es-US" : "en-US";
+    utt.rate = 0.95;
+    utt.onstart = () => setAudioPlaying(true);
+    utt.onend = () => setAudioPlaying(false);
+    utt.onerror = () => setAudioPlaying(false);
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(utt);
+  };
 
   const toggleAudio = () => {
     const el = audioRef.current;
@@ -633,27 +512,9 @@ export function Slide12AgeCohortScreen({
     setLiveAnnouncement(willPlay ? "Audio narration playing" : "Audio narration paused");
     if (willPlay) {
       if (el && el.src && !el.src.endsWith(".undefined")) {
-        el.play().catch(() => {
-          if (typeof window !== "undefined" && "speechSynthesis" in window) {
-            const utt = new SpeechSynthesisUtterance(effectiveTranscript);
-            utt.lang = isEs ? "es-US" : "en-US";
-            utt.rate = 0.95;
-            utt.onstart = () => setAudioPlaying(true);
-            utt.onend = () => setAudioPlaying(false);
-            utt.onerror = () => setAudioPlaying(false);
-            window.speechSynthesis.cancel();
-            window.speechSynthesis.speak(utt);
-          }
-        });
-      } else if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        const utt = new SpeechSynthesisUtterance(effectiveTranscript);
-        utt.lang = isEs ? "es-US" : "en-US";
-        utt.rate = 0.95;
-        utt.onstart = () => setAudioPlaying(true);
-        utt.onend = () => setAudioPlaying(false);
-        utt.onerror = () => setAudioPlaying(false);
-        window.speechSynthesis.cancel();
-        window.speechSynthesis.speak(utt);
+        el.play().catch(speakTranscript);
+      } else {
+        speakTranscript();
       }
     } else {
       el?.pause();
@@ -664,27 +525,14 @@ export function Slide12AgeCohortScreen({
     }
   };
 
-
   const toggleCaptions = () => {
     const next = !showCaptions;
     setShowCaptions(next);
     setLiveAnnouncement(next ? "Closed captions displayed" : "Closed captions hidden");
   };
 
-
-  const handleNextClick = () => {
-    if (onNext) onNext();
-    else if (navProps?.onNext) navProps.onNext(selected);
-  };
-  const handleBackClick = () => {
-    if (onBack) onBack();
-    else if (navProps?.onBack) navProps.onBack();
-  };
-
-
   const isLoading = loading || navProps?.loading || false;
   const isNextEnabled = !!selected && !isLoading;
-
 
   const handleKeyDown = (e: React.KeyboardEvent, index: number) => {
     let nextIndex = -1;
@@ -707,7 +555,6 @@ export function Slide12AgeCohortScreen({
     }
   };
 
-
   return (
     <div
       id="slide-content"
@@ -720,11 +567,9 @@ export function Slide12AgeCohortScreen({
     >
       <style dangerouslySetInnerHTML={{ __html: SLIDE12_CSS }} />
 
-
       <div className="s12-sr-only" role="status" aria-live="polite" aria-atomic="true">
         {liveAnnouncement}
       </div>
-
 
       <audio
         ref={audioRef}
@@ -733,7 +578,6 @@ export function Slide12AgeCohortScreen({
         className="s12-sr-only"
         aria-hidden="true"
       />
-
 
       {/* ── Scale-locked desktop stage ── */}
       <div
@@ -744,13 +588,11 @@ export function Slide12AgeCohortScreen({
           {titleText}
         </h1>
 
-
         <div role="radiogroup" aria-labelledby="slide12-title" className="s12-cohorts-grid">
           {AGE_COHORTS.map((cohort, index) => {
             const isSelected = isCohortSelected(cohort.value, selected);
             const title = isEs ? cohort.titleEs : cohort.titleEn;
             const subtitle = isEs ? cohort.subtitleEs : cohort.subtitleEn;
-
 
             return (
               <div
@@ -764,7 +606,6 @@ export function Slide12AgeCohortScreen({
                 <div className="s12-cohort-img-wrap">
                   <img src={cohort.imageSrc} alt="" aria-hidden="true" className="s12-cohort-img" draggable={false} />
                 </div>
-
 
                 <button
                   ref={(el) => {
@@ -789,75 +630,15 @@ export function Slide12AgeCohortScreen({
             );
           })}
         </div>
-
-
-        
-
-
-        <footer className="s12-bottom-bar" style={{ display: "none" }} role="toolbar" aria-label="Slide navigation and media controls">
-          <nav className="s12-nav-center" aria-label="Slide pagination">
-            <button type="button" onClick={handleBackClick} disabled={isLoading} className="s12-btn-nav s12-btn-back">
-              {isEs ? "Atrás" : "Back"}
-            </button>
-            <button
-              type="button"
-              onClick={handleNextClick}
-              disabled={!isNextEnabled}
-              aria-disabled={!isNextEnabled}
-              className="s12-btn-nav s12-btn-next"
-            >
-              {isLoading ? "..." : isEs ? "Siguiente" : "Next"}
-            </button>
-          </nav>
-
-
-          <div className="s12-audio-controls">
-            <button type="button" className="s12-audio-btn" onClick={toggleCaptions} aria-pressed={showCaptions}
-              aria-label={showCaptions ? "Hide closed captions" : "Show closed captions"}>
-              <svg width="44" height="40" viewBox="0 0 40 36" fill="none" aria-hidden="true" focusable="false">
-                <path
-                  d="M 8.5 5.5 C 5.5 5.5 4 7.2 4 11 V 20 C 4 23.8 5.5 25.5 8.5 25.5 H 12 C 13 25.5 14 26.3 14.7 27.5 L 16.5 30.5 C 17.3 31.7 18.7 31.7 19.5 30.5 L 21.3 27.5 C 22 26.3 23 25.5 24 25.5 H 31.5 C 34.5 25.5 36 23.8 36 20 V 11 C 36 7.2 34.5 5.5 31.5 5.5 Z"
-                  stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round"
-                  fill={showCaptions ? "currentColor" : "none"}
-                />
-                <text x="20" y="15.5" textAnchor="middle" dominantBaseline="central"
-                  fill={showCaptions ? "#ffffff" : "currentColor"} fontSize="13" fontWeight="700"
-                  fontFamily="ui-sans-serif, system-ui, sans-serif">CC</text>
-              </svg>
-            </button>
-
-
-            <button type="button" className="s12-audio-btn" onClick={toggleAudio} aria-pressed={audioPlaying}
-              aria-label={audioPlaying ? "Pause audio narration" : "Play audio narration"}>
-              {audioPlaying ? (
-                <svg width="54" height="40" viewBox="0 0 50 36" fill="none" aria-hidden="true" focusable="false">
-                  <path d="M 4.5 8.5 C 4.5 5.5 6.8 4.2 9.5 5.8 L 28 16.2 C 29.8 17.2 29.8 18.8 28 19.8 L 9.5 30.2 C 6.8 31.8 4.5 30.5 4.5 27.5 Z"
-                    stroke="currentColor" strokeWidth="2.1" strokeLinejoin="round" fill="none" />
-                  <line x1="11.5" y1="13" x2="11.5" y2="23" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" />
-                  <line x1="16.5" y1="13" x2="16.5" y2="23" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" />
-                  <path d="M 33 11 C 37 13.5 37 22.5 33 25" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" />
-                  <path d="M 38.5 6.5 C 44.5 10.5 44.5 25.5 38.5 29.5" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" />
-                </svg>
-              ) : (
-                <svg width="54" height="40" viewBox="0 0 50 36" fill="none" aria-hidden="true" focusable="false">
-                  <path d="M 4.5 8.5 C 4.5 5.5 6.8 4.2 9.5 5.8 L 28 16.2 C 29.8 17.2 29.8 18.8 28 19.8 L 9.5 30.2 C 6.8 31.8 4.5 30.5 4.5 27.5 Z"
-                    stroke="currentColor" strokeWidth="2.1" strokeLinejoin="round" fill="none" />
-                  <text x="14.8" y="17.2" textAnchor="middle" dominantBaseline="central" fill="currentColor"
-                    fontSize="8" fontWeight="700" fontFamily="ui-sans-serif, system-ui, sans-serif">play</text>
-                  <path d="M 33 11 C 37 13.5 37 22.5 33 25" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" />
-                  <path d="M 38.5 6.5 C 44.5 10.5 44.5 25.5 38.5 29.5" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" />
-                </svg>
-              )}
-            </button>
-          </div>
-        </footer>
       </div>
+
       {showCaptions && (
-          <div className="s12-captions-panel" role="region" aria-label={isEs ? "Subtítulos" : "Closed captions"}>
-            <span className="s12-captions-tag" aria-hidden="true">CC</span>
-            <p className="s12-captions-text">{effectiveTranscript}</p>
-          </div>
-        )}
+        <div className="s12-captions-panel" role="region" aria-label={isEs ? "Subtítulos" : "Closed captions"}>
+          <span className="s12-captions-tag" aria-hidden="true">CC</span>
+          <p className="s12-captions-text">{effectiveTranscript}</p>
+        </div>
+      )}
+
       <SlideFooter
         isSpanish={isEs}
         showCaptions={showCaptions}
@@ -875,9 +656,4 @@ export function Slide12AgeCohortScreen({
   );
 }
 
-
 export default Slide12AgeCohortScreen;
-
-
-
-

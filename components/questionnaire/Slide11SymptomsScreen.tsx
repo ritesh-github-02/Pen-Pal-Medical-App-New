@@ -11,7 +11,7 @@ import { SlideFooter } from "./SlideFooter";
 
 
 
-const STAGE_W = 896;
+const STAGE_W = 954;
 const STAGE_H = 610;
 
 
@@ -58,12 +58,12 @@ const SLIDE11_CSS = `
   transform-origin: center center;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: center;
   align-items: center;
   border-radius: 24px;
   padding: 0.75rem 2.75rem 0.5rem 5rem;
   overflow: visible;
-  gap: 0.75rem;
+  gap: 1.75rem;
 }
 
 
@@ -124,7 +124,7 @@ const SLIDE11_CSS = `
   max-width: 676px;
   background-color: #84aba0;
   border-radius: 20px;
-  padding: 1rem 1.2rem;
+  padding: 2rem;
   box-shadow: 0 4px 14px -3px rgba(20, 60, 55, 0.18);
   display: flex;
   flex-direction: column;
@@ -140,7 +140,7 @@ const SLIDE11_CSS = `
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1rem 0.6rem;
+  gap: 1rem;
   width: 100%;
 }
 
@@ -496,11 +496,14 @@ const SLIDE11_CSS = `
 
 /* Closed Captions Panel (scaled 1.18×) */
 .s11-captions-panel {
-  position: relative;
-    width: calc(100% - 48px);
-    max-width: 680px;
-    margin: 0 auto 6px;
-    flex-shrink: 0;
+  position: absolute;
+  bottom: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 48px);
+  max-width: 680px;
+  margin: 0;
+  flex-shrink: 0;
   background: #143833;
   color: #fff;
   border: 1.8px solid #bddfd8;
@@ -1844,20 +1847,4 @@ export function Slide11SymptomsScreen({
 
 
 export default Slide11SymptomsScreen;
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
 
