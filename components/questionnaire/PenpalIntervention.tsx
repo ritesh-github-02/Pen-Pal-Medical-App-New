@@ -1396,7 +1396,7 @@ export default function PenpalIntervention() {
                       transcriptText={
                         locale === "es"
                           ? `${currentStep.titleEs || "Pasos que deben seguir los padres"}${currentStep.descriptionEs ? ". " + currentStep.descriptionEs : ""} Esto indica lo que sucedió cuando su hijo tomó Penicilina.`
-                          : `${currentStep.titleEn || "Action Steps for Parents"}${currentStep.descriptionEn ? ". " + currentStep.descriptionEn : ""} This shows what happened when your child took Penicillin.`
+                          : `${currentStep.titleEn || "Action Steps for Parents"}${currentStep.descriptionEn ? ". " + currentStep.descriptionEn : ""}`
                       }
                       onNavigateToSuccess={() => handleNext("completed")}
                       onNext={() => handleNext("completed")}
