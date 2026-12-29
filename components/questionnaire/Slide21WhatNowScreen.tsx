@@ -259,9 +259,9 @@ const SLIDE21_CSS = `
   /* ---- 3. Doctor Consultation Illustration ---- */
   .s21-figure {
     position: absolute;
-    left: 192px;
-    top: 236px;
-    width: 376px;
+    left: 211px;
+    top: 263px;
+    width: 360px;
     height: auto;
     line-height: 0;
     margin: 0;
