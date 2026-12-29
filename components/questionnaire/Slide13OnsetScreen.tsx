@@ -390,6 +390,8 @@ export interface Slide13OnsetScreenProps {
   onSelect: (value: string) => void;
   onNext?: () => void;
   onBack?: () => void;
+  backLabel?: string;
+  nextLabel?: string;
   loading?: boolean;
   audioSrc?: string;
   transcriptText?: string;
@@ -412,6 +414,8 @@ export function Slide13OnsetScreen({
   onSelect,
   onNext,
   onBack,
+  backLabel,
+  nextLabel,
   loading = false,
   audioSrc,
   transcriptText,
@@ -736,6 +740,8 @@ export function Slide13OnsetScreen({
         onToggleAudio={toggleAudio}
         onBack={onBack}
         onNext={onNext}
+        backLabel={backLabel}
+        nextLabel={nextLabel}
         nextDisabled={!isNextEnabled}
         loading={isLoading}
       />

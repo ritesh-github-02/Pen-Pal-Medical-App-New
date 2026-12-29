@@ -753,6 +753,8 @@ export interface Slide11SymptomsScreenProps {
   onSwellingDetailsChange?: (details: string[]) => void;
   onNext: () => void;
   onBack: () => void;
+  backLabel?: string;
+  nextLabel?: string;
   loading?: boolean;
   audioSrc?: string;
   transcriptText?: string;
@@ -821,6 +823,8 @@ export function Slide11SymptomsScreen({
   onSwellingDetailsChange,
   onNext,
   onBack,
+  backLabel,
+  nextLabel,
   loading = false,
   audioSrc,
   transcriptText,
@@ -1827,6 +1831,8 @@ export function Slide11SymptomsScreen({
         onToggleAudio={toggleAudio}
         onBack={onBack}
         onNext={onNext}
+        backLabel={backLabel}
+        nextLabel={nextLabel}
         nextDisabled={!isNextEnabled}
         loading={loading}
       />

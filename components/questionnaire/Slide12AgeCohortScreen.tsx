@@ -502,6 +502,8 @@ export interface Slide12AgeCohortScreenProps {
   onSelect: (val: string) => void;
   onNext?: () => void;
   onBack?: () => void;
+  backLabel?: string;
+  nextLabel?: string;
   loading?: boolean;
   audioSrc?: string;
   transcriptText?: string;
@@ -524,6 +526,8 @@ export function Slide12AgeCohortScreen({
   onSelect,
   onNext,
   onBack,
+  backLabel,
+  nextLabel,
   loading = false,
   audioSrc,
   transcriptText,
@@ -862,6 +866,8 @@ export function Slide12AgeCohortScreen({
         onToggleAudio={toggleAudio}
         onBack={onBack}
         onNext={onNext}
+        backLabel={backLabel}
+        nextLabel={nextLabel}
         nextDisabled={!isNextEnabled}
         loading={isLoading}
       />

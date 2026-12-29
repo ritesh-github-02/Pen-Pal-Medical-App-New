@@ -528,6 +528,8 @@ export interface Slide14MedicalCareScreenProps {
   onLocationSelect: (loc: string) => void;
   onNext?: () => void;
   onBack?: () => void;
+  backLabel?: string;
+  nextLabel?: string;
   loading?: boolean;
   audioSrc?: string;
   stepId?: string;
@@ -551,6 +553,8 @@ export function Slide14MedicalCareScreen({
   onLocationSelect,
   onNext,
   onBack,
+  backLabel,
+  nextLabel,
   loading = false,
   audioSrc,
   stepId = "screen6_4_resolution",
@@ -967,6 +971,8 @@ export function Slide14MedicalCareScreen({
         onToggleAudio={toggleAudio}
         onBack={onBack}
         onNext={onNext}
+        backLabel={backLabel}
+        nextLabel={nextLabel}
         nextDisabled={!isNextEnabled}
         loading={isLoading}
       />

@@ -19,6 +19,8 @@ export interface Slide19RepeatUseScreenProps {
   onReactionDetailSelect: (detail: string) => void;
   onNext?: () => void;
   onBack?: () => void;
+  backLabel?: string;
+  nextLabel?: string;
   loading?: boolean;
   audioSrc?: string;
   transcriptText?: string;
@@ -595,6 +597,8 @@ export function Slide19RepeatUseScreen({
   onReactionDetailSelect,
   onNext,
   onBack,
+  backLabel,
+  nextLabel,
   loading = false,
   audioSrc,
   transcriptText,
@@ -960,6 +964,8 @@ export function Slide19RepeatUseScreen({
         onToggleAudio={handleTogglePlay}
         onBack={onBack}
         onNext={onNext}
+        backLabel={backLabel}
+        nextLabel={nextLabel}
         loading={loading}
       />
 

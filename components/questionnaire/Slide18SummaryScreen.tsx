@@ -31,6 +31,8 @@ export interface Slide18SummaryScreenProps {
   onNext?: () => void;
   onFinish?: () => void;
   onEditStep?: (stepId: string) => void;
+  returnFocusStepId?: string | null;
+  onReturnFocusHandled?: () => void;
   audioSrc?: string;
   stepId?: string;
   locale?: string;
@@ -765,6 +767,8 @@ export function Slide18SummaryScreen({
   onNext,
   onFinish,
   onEditStep,
+  returnFocusStepId,
+  onReturnFocusHandled,
   audioSrc,
   stepId = "screen7_summary",
   locale,
@@ -774,6 +778,19 @@ export function Slide18SummaryScreen({
   const summaryTitleRef = useRef<HTMLHeadingElement | null>(null);
   const cardRef = useRef<HTMLDivElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const editBtnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  useEffect(() => {
+    if (!returnFocusStepId) return;
+    const frame = requestAnimationFrame(() => {
+      const btn = editBtnRefs.current[returnFocusStepId];
+      if (btn) {
+        btn.focus({ preventScroll: false });
+      }
+      onReturnFocusHandled?.();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [returnFocusStepId, onReturnFocusHandled]);
 
 
   const [scale, setScale] = useState(1);
@@ -1338,6 +1355,9 @@ export function Slide18SummaryScreen({
                           {onEditStep && row.stepId && (
                             <button
                               type="button"
+                              ref={(el) => {
+                                if (row.stepId) editBtnRefs.current[row.stepId] = el;
+                              }}
                               onClick={() => {
                                 stopAudio();
                                 onEditStep(row.stepId);

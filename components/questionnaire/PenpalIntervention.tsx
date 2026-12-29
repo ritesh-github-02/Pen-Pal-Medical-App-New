@@ -157,6 +157,9 @@ export default function PenpalIntervention() {
   const [loading, setLoading] = useState(false);
   const [initialized, setInitialized] = useState(false);
   const [showSummary, setShowSummary] = useState(false);
+  const [editingFromSummaryStepId, setEditingFromSummaryStepId] = useState<string | null>(null);
+  const [editSnapshot, setEditSnapshot] = useState<Record<string, any> | null>(null);
+  const [returnFocusStepId, setReturnFocusStepId] = useState<string | null>(null);
   const [showSuccess, setShowSuccess] = useState(false);
   const [navigating, setNavigating] = useState(false);
   const [bindingError, setBindingError] = useState<string | null>(null);
@@ -394,9 +397,67 @@ export default function PenpalIntervention() {
     });
   };
 
+  const returnToSummary = (focusStepId: string | null) => {
+    setEditingFromSummaryStepId(null);
+    setEditSnapshot(null);
+    if (focusStepId) {
+      setReturnFocusStepId(focusStepId);
+    }
+    const summaryIdx = questionnaireConfig.findIndex((s) => s.id === "screen7_summary");
+    if (summaryIdx !== -1) {
+      setShowSummary(false);
+      setCurrentStepIndex(summaryIdx);
+      if (typeof window !== "undefined") {
+        const searchParams = new URLSearchParams(window.location.search);
+        searchParams.set("step", String(summaryIdx));
+        searchParams.delete("report");
+        window.history.replaceState(null, "", `${window.location.pathname}?${searchParams.toString()}`);
+      }
+      window.scrollTo(0, 0);
+    } else {
+      setShowSummary(true);
+    }
+  };
+
+  const handleSaveEditFromSummary = async (stepId: string) => {
+    try {
+      localStorage.setItem("penpal_progress", JSON.stringify(answers));
+    } catch {}
+    const stepVal = answers[stepId];
+    if (stepVal !== undefined) {
+      await submitAnswer(stepId, stepVal, 0).catch(() => {});
+    }
+    returnToSummary(stepId);
+  };
+
+  const handleCancelEditFromSummary = async (stepId: string) => {
+    if (editSnapshot) {
+      setAnswers(editSnapshot);
+      try {
+        localStorage.setItem("penpal_progress", JSON.stringify(editSnapshot));
+      } catch {}
+      const restoredVal = editSnapshot[stepId];
+      if (restoredVal !== undefined) {
+        await submitAnswer(stepId, restoredVal, 0).catch(() => {});
+      }
+    }
+    returnToSummary(stepId);
+  };
+
   const handleEditStepFromSummary = (targetStepId: string) => {
     const targetIdx = questionnaireConfig.findIndex((s) => s.id === targetStepId);
     if (targetIdx !== -1) {
+      if (targetStepId !== "screen7_summary") {
+        try {
+          setEditSnapshot(JSON.parse(JSON.stringify(answers)));
+        } catch {
+          setEditSnapshot({ ...answers });
+        }
+        setEditingFromSummaryStepId(targetStepId);
+      } else {
+        setEditingFromSummaryStepId(null);
+        setEditSnapshot(null);
+      }
       setShowSummary(false);
       setCurrentStepIndex(targetIdx);
       if (typeof window !== "undefined") {
@@ -746,6 +807,8 @@ export default function PenpalIntervention() {
                   onBack={handleBack}
                   onPrint={() => window.print()}
                   onEditStep={handleEditStepFromSummary}
+                  returnFocusStepId={returnFocusStepId}
+                  onReturnFocusHandled={() => setReturnFocusStepId(null)}
                   onNavigateToSuccess={() => {
                     setShowSuccess(true);
                   }}
@@ -960,8 +1023,26 @@ export default function PenpalIntervention() {
                         submitAnswer("swellingDetails", details, 0).catch(() => {});
                         logInteraction("SYMPTOM_SWELLING_SUBTYPES", { details }, "/intervention/flow").catch(() => {});
                       }}
-                      onNext={() => handleNext(answers["screen6_1_symptoms"])}
-                      onBack={handleBack}
+                      onNext={() =>
+                        editingFromSummaryStepId === currentStep.id
+                          ? handleSaveEditFromSummary(currentStep.id)
+                          : handleNext(answers["screen6_1_symptoms"])
+                      }
+                      onBack={() =>
+                        editingFromSummaryStepId === currentStep.id
+                          ? handleCancelEditFromSummary(currentStep.id)
+                          : handleBack()
+                      }
+                      backLabel={
+                        editingFromSummaryStepId === currentStep.id
+                          ? locale === "es" ? "Cancelar" : "Cancel"
+                          : undefined
+                      }
+                      nextLabel={
+                        editingFromSummaryStepId === currentStep.id
+                          ? locale === "es" ? "Guardar y volver" : "Save & Return"
+                          : undefined
+                      }
                       loading={loading}
                       audioSrc={locale === "es" ? currentStep.audioEs : currentStep.audioEn}
                       stepId={currentStep.id}
@@ -999,8 +1080,26 @@ export default function PenpalIntervention() {
                         submitAnswer("screen6_2_timing", val, 0).catch(() => {});
                         logInteraction("QUESTION_ANSWER", { stepId: "screen6_2_timing", answer: val }, "/intervention/flow").catch(() => {});
                       }}
-                      onNext={() => handleNext(answers[currentStep.id] || answers["ageCohort"])}
-                      onBack={handleBack}
+                      onNext={() =>
+                        editingFromSummaryStepId === currentStep.id
+                          ? handleSaveEditFromSummary(currentStep.id)
+                          : handleNext(answers[currentStep.id] || answers["ageCohort"])
+                      }
+                      onBack={() =>
+                        editingFromSummaryStepId === currentStep.id
+                          ? handleCancelEditFromSummary(currentStep.id)
+                          : handleBack()
+                      }
+                      backLabel={
+                        editingFromSummaryStepId === currentStep.id
+                          ? locale === "es" ? "Cancelar" : "Cancel"
+                          : undefined
+                      }
+                      nextLabel={
+                        editingFromSummaryStepId === currentStep.id
+                          ? locale === "es" ? "Guardar y volver" : "Save & Return"
+                          : undefined
+                      }
                       loading={loading}
                       navProps={baseProps}
                     />
@@ -1029,8 +1128,26 @@ export default function PenpalIntervention() {
                         submitAnswer("screen6_3_onset", val, 0).catch(() => {});
                         logInteraction("QUESTION_ANSWER", { stepId: "screen6_3_onset", answer: val }, "/intervention/flow").catch(() => {});
                       }}
-                      onNext={() => handleNext(answers["screen6_3_onset"] || answers["onset"])}
-                      onBack={handleBack}
+                      onNext={() =>
+                        editingFromSummaryStepId === currentStep.id
+                          ? handleSaveEditFromSummary(currentStep.id)
+                          : handleNext(answers["screen6_3_onset"] || answers["onset"])
+                      }
+                      onBack={() =>
+                        editingFromSummaryStepId === currentStep.id
+                          ? handleCancelEditFromSummary(currentStep.id)
+                          : handleBack()
+                      }
+                      backLabel={
+                        editingFromSummaryStepId === currentStep.id
+                          ? locale === "es" ? "Cancelar" : "Cancel"
+                          : undefined
+                      }
+                      nextLabel={
+                        editingFromSummaryStepId === currentStep.id
+                          ? locale === "es" ? "Guardar y volver" : "Save & Return"
+                          : undefined
+                      }
                       loading={loading}
                       navProps={baseProps}
                     />
@@ -1059,8 +1176,26 @@ export default function PenpalIntervention() {
                         });
                         submitAnswer("screen6_4_location", loc, 0).catch(() => {});
                       }}
-                      onNext={() => handleNext(answers["screen6_4_resolution"] || answers["medicalCareReceived"])}
-                      onBack={handleBack}
+                      onNext={() =>
+                        editingFromSummaryStepId === currentStep.id
+                          ? handleSaveEditFromSummary(currentStep.id)
+                          : handleNext(answers["screen6_4_resolution"] || answers["medicalCareReceived"])
+                      }
+                      onBack={() =>
+                        editingFromSummaryStepId === currentStep.id
+                          ? handleCancelEditFromSummary(currentStep.id)
+                          : handleBack()
+                      }
+                      backLabel={
+                        editingFromSummaryStepId === currentStep.id
+                          ? locale === "es" ? "Cancelar" : "Cancel"
+                          : undefined
+                      }
+                      nextLabel={
+                        editingFromSummaryStepId === currentStep.id
+                          ? locale === "es" ? "Guardar y volver" : "Save & Return"
+                          : undefined
+                      }
                       loading={loading}
                       audioSrc={locale === "es" ? currentStep.audioEs : (currentStep.audioEn || "/audio/exported/Slide14..mp3")}
                       stepId={currentStep.id}
@@ -1116,8 +1251,26 @@ export default function PenpalIntervention() {
                         });
                         submitAnswer("screen6_4b_route", rt, 0).catch(() => {});
                       }}
-                      onNext={() => handleNext(answers["screen6_4b_resolution_type"] || answers["resolution"])}
-                      onBack={handleBack}
+                      onNext={() =>
+                        editingFromSummaryStepId === currentStep.id
+                          ? handleSaveEditFromSummary(currentStep.id)
+                          : handleNext(answers["screen6_4b_resolution_type"] || answers["resolution"])
+                      }
+                      onBack={() =>
+                        editingFromSummaryStepId === currentStep.id
+                          ? handleCancelEditFromSummary(currentStep.id)
+                          : handleBack()
+                      }
+                      backLabel={
+                        editingFromSummaryStepId === currentStep.id
+                          ? locale === "es" ? "Cancelar" : "Cancel"
+                          : undefined
+                      }
+                      nextLabel={
+                        editingFromSummaryStepId === currentStep.id
+                          ? locale === "es" ? "Guardar y volver" : "Save & Return"
+                          : undefined
+                      }
                       loading={loading}
                       navProps={baseProps}
                     />
@@ -1154,8 +1307,26 @@ export default function PenpalIntervention() {
                         });
                         submitAnswer("screen6_5_reaction_detail", det, 0).catch(() => {});
                       }}
-                      onNext={() => handleNext(answers["screen6_5_yetagain"] || answers["repeatPenicillin"])}
-                      onBack={handleBack}
+                      onNext={() =>
+                        editingFromSummaryStepId === currentStep.id
+                          ? handleSaveEditFromSummary(currentStep.id)
+                          : handleNext(answers["screen6_5_yetagain"] || answers["repeatPenicillin"])
+                      }
+                      onBack={() =>
+                        editingFromSummaryStepId === currentStep.id
+                          ? handleCancelEditFromSummary(currentStep.id)
+                          : handleBack()
+                      }
+                      backLabel={
+                        editingFromSummaryStepId === currentStep.id
+                          ? locale === "es" ? "Cancelar" : "Cancel"
+                          : undefined
+                      }
+                      nextLabel={
+                        editingFromSummaryStepId === currentStep.id
+                          ? locale === "es" ? "Guardar y volver" : "Save & Return"
+                          : undefined
+                      }
                       loading={loading}
                       navProps={baseProps}
                     />
@@ -1217,6 +1388,8 @@ export default function PenpalIntervention() {
                       onBack={handleBack}
                       onPrint={() => window.print()}
                       onEditStep={handleEditStepFromSummary}
+                      returnFocusStepId={returnFocusStepId}
+                      onReturnFocusHandled={() => setReturnFocusStepId(null)}
                       audioSrc={locale === "es" ? currentStep.audioEs : currentStep.audioEn}
                       stepId={currentStep.id}
                       locale={locale}

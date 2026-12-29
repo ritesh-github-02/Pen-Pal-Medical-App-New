@@ -26,6 +26,8 @@ export interface Slide16ResolutionScreenProps {
   onRouteChange?: (route: string) => void;
   onNext?: () => void;
   onBack?: () => void;
+  backLabel?: string;
+  nextLabel?: string;
   loading?: boolean;
   audioSrc?: string;
   transcriptText?: string;
@@ -675,6 +677,8 @@ export function Slide16ResolutionScreen({
   onRouteChange,
   onNext,
   onBack,
+  backLabel,
+  nextLabel,
   loading = false,
   audioSrc,
   transcriptText,
@@ -1113,6 +1117,8 @@ export function Slide16ResolutionScreen({
         onToggleAudio={handleTogglePlay}
         onBack={onBack}
         onNext={onNext}
+        backLabel={backLabel}
+        nextLabel={nextLabel}
         loading={loading}
       />
 
