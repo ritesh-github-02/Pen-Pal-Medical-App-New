@@ -945,7 +945,9 @@ export function Slide18SummaryScreen({
               }
             } catch {}
           }
-          const clips = getSlide18Clips(resolvedMed, isSpanish);
+          const clips = isSpanish
+            ? getSlide18Clips(resolvedMed, true)
+            : ["/audio/en/slides/slide18_en.mp3"];
           const buffer = await buildStitchedBuffer(ctx, clips);
           if (reqId !== buildRequestIdRef.current) return;
           stitchedBufferRef.current = buffer;
@@ -1107,8 +1109,8 @@ export function Slide18SummaryScreen({
       );
       drawWrappedBlock(
         isSpanish
-          ? `3. Entregue la siguiente tabla al médico de su hijo. Esto indica lo que sucedió cuando su hijo tomó ${effectiveMedName}.`
-          : `3. Give the table below to your child’s doctor. This says what happened when your child took ${effectiveMedName}.`,
+          ? "3. Entregue la siguiente tabla al médico de su hijo. Esto indica lo que sucedió cuando su hijo tomó penicilina."
+          : "3. Give the table below to your child’s doctor. This says what happened when your child took penicillin.",
         stepFont,
         "#142724",
         40,
@@ -1237,8 +1239,8 @@ export function Slide18SummaryScreen({
             ? "Comparta imágenes de la reacción de su hijo con el médico."
             : "Share pictures of your child's reaction with the doctor.",
           isSpanish
-            ? `Entregue la siguiente tabla al médico de su hijo. Esto describe lo que ocurrió cuando su hijo tomó ${effectiveMedName}.`
-            : `Give the table below to your child's doctor. This says what happened when your child took ${effectiveMedName}.`,
+            ? "Entregue la siguiente tabla al médico de su hijo. Esto describe lo que ocurrió cuando su hijo tomó penicilina."
+            : "Give the table below to your child's doctor. This says what happened when your child took penicillin.",
         ],
       });
     } finally {
@@ -1331,8 +1333,8 @@ export function Slide18SummaryScreen({
 
             <p className="s18-step-line">
               {isSpanish
-                ? `3. Entregue la siguiente tabla al médico de su hijo. Esto indica lo que sucedió cuando su hijo tomó ${effectiveMedName}.`
-                : `3. Give the table below to your child’s doctor. This says what happened when your child took ${effectiveMedName}.`}
+                ? "3. Entregue la siguiente tabla al médico de su hijo. Esto indica lo que sucedió cuando su hijo tomó penicilina."
+                : "3. Give the table below to your child’s doctor. This says what happened when your child took penicillin."}
             </p>
           </div>
 
