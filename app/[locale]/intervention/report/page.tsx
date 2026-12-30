@@ -65,8 +65,8 @@ export default function ReportPage() {
             ? 'Comparta fotos de la reacción de su hijo con el médico.'
             : "Share pictures of your child's reaction with the doctor.",
           isSpanish
-            ? `Entregue la siguiente tabla al médico de su hijo. Esto describe lo que ocurrió cuando su hijo tomó ${formatted.medicationName}.`
-            : `Give the table below to your child's doctor. This says what happened when your child took ${formatted.medicationName}.`,
+            ? 'Entregue la siguiente tabla al médico de su hijo. Esto describe lo que ocurrió cuando su hijo tomó penicilina.'
+            : "Give the table below to your child's doctor. This says what happened when your child took penicillin.",
         ],
       });
     } catch (e) {
