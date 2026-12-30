@@ -380,7 +380,7 @@ export function Slide17WhatNowScreen({
       es: "La prueba puede ayudarle a conocer la verdad sobre la reaccion pasada de su hijo.",
     },
     {
-      en: "The test may help your child get better medicine in the future.",
+      en: "The test may help your child have more options for medicines in the future.",
       es: "La prueba puede ayudar a que su hijo reciba mejores medicamentos en el futuro.",
     },
   ];

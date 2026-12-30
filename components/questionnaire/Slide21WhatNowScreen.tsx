@@ -41,7 +41,7 @@ const BULLETS = [
     es: "La prueba puede ayudarlo a conocer la verdad sobre la reacción pasada de su hijo.",
   },
   {
-    en: "The test may help your child get better medicine in the future.",
+    en: "The test may help your child have more options for medicines in the future.",
     es: "La prueba puede ayudar a su hijo a recibir un mejor medicamento en el futuro.",
   },
 ];

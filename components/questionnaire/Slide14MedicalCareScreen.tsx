@@ -22,7 +22,7 @@ export interface CareOption {
 export const CARE_OPTIONS: CareOption[] = [
   { value: "yes", labelEn: "Yes", labelEs: "Sí" },
   { value: "no", labelEn: "No", labelEs: "No" },
-  { value: "unsure", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro" },
+  { value: "unsure", labelEn: "I don't know", labelEs: "No estoy seguro" },
 ];
 
 
@@ -32,7 +32,7 @@ export const LOCATION_OPTIONS = [
   { value: "primary_care_doctor", labelEn: "Primary care doctor", labelEs: "Médico de atención primaria" },
   { value: "hospital", labelEn: "Hospital", labelEs: "Hospital" },
   { value: "phone_call", labelEn: "Phone call with doctor", labelEs: "Llamada con el médico" },
-  { value: "unsure", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro" },
+  { value: "unsure", labelEn: "I don't know", labelEs: "No estoy seguro" },
 ];
 
 

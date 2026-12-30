@@ -1050,7 +1050,7 @@ export default function PenpalIntervention() {
                       transcriptText={
                         (locale === "es"
                           ? `${currentStep.titleEs || "¿Qué síntomas o reacciones tuvo su hijo con la medicina?"} Seleccione todo lo que corresponda: Sarpullido (abre ventana emergente), Hinchazón (abre ventana emergente), Desmayo o mareos, Picazón, Opresión en la garganta, Falta de aire o dificultad para respirar, Fiebre (fiebre nueva o fiebre que empeora), Dolor de estómago, Diarrea, Dolor en las articulaciones, Ganas de vomitar o vómitos, Dolores musculares, Otro: Por favor describa, No estoy seguro / No sé.`
-                          : `${currentStep.titleEn || "What symptoms or reactions did your child have to the medicine?"} Select all that apply: Rash (opens pop-up), Swelling (opens pop-up), Fainting or dizziness, Itchiness, Throat tightness, Shortness of breath or hard time breathing, Fever (new fever or worse fever), Belly pain, Diarrhea, Joint pain, Wanted to throw up or threw up, Muscle aches, Other: Please describe, Unsure/I don't know.`
+                          : `${currentStep.titleEn || "What symptoms or reactions did your child have to the medicine?"} Select all that apply: Rash (opens pop-up), Swelling (opens pop-up), Fainting or dizziness, Itchiness, Throat tightness, Shortness of breath or hard time breathing, Fever (new fever or worse fever), Belly pain, Diarrhea, Joint pain, Wanted to throw up or threw up, Muscle aches, Other: Please describe, I don't know.`
                         ).replace(/\[name\]/gi, medicationName).trim()
                       }
                     />
@@ -1114,7 +1114,7 @@ export default function PenpalIntervention() {
                       transcriptText={
                         (locale === "es"
                           ? `${currentStep.titleEs || "¿Cuándo comenzaron los síntomas de su hijo después de tomar [name]?"} Opciones: Menos de 1 hora, 1-24 horas, Más de 24 horas, No estoy seguro / No sé.`
-                          : `${currentStep.titleEn || "When did your child's symptoms start after taking [name]?"} Options: <1 hour, 1-24 hours, 24+ hours, Unsure/I don't know.`
+                          : `${currentStep.titleEn || "When did your child's symptoms start after taking [name]?"} Options: <1 hour, 1-24 hours, 24+ hours, I don't know.`
                         ).replace(/\[name\]/gi, medicationName).trim()
                       }
                       onSelect={(val: string) => {
@@ -1203,7 +1203,7 @@ export default function PenpalIntervention() {
                       transcriptText={
                         locale === "es"
                           ? `${currentStep.titleEs || "¿Su hijo recibió atención médica por su reacción?"} Opciones: Sí, No, No estoy seguro / No sé. Si responde Sí — ¿Dónde recibió su hijo atención médica por la reacción?: Sala de emergencias (ER), Atención de urgencia, Médico de atención primaria, Hospital, Llamada telefónica con el médico, No estoy seguro / No sé.`
-                          : `${currentStep.titleEn || "Did your child receive medical care for their reaction?"} Options: Yes, No, Unsure/I don't know. If Yes — Where did your child get medical care for the reaction?: Emergency room (ER), Urgent care, Primary care doctor, Hospital, Phone call with doctor, Unsure/I don't know.`
+                          : `${currentStep.titleEn || "Did your child receive medical care for their reaction?"} Options: Yes, No, I don't know. If Yes — Where did your child get medical care for the reaction?: Emergency room (ER), Urgent care, Primary care doctor, Hospital, Phone call with doctor, I don't know.`
                       }
                       navProps={baseProps}
                     />
@@ -1219,7 +1219,7 @@ export default function PenpalIntervention() {
                       transcriptText={
                         locale === "es"
                           ? `${currentStep.titleEs || "¿Cómo desapareció la reacción de su hijo?"} Opciones: Con medicamento, Por sí sola, No estoy seguro / No sé. Si elige Con medicamento — ¿Qué medicamento le dieron a su hijo para la reacción? Seleccione todo lo que corresponda: Medicamento para la alergia (Benadryl, Zyrtec), Esteroide (Prednisona), Epinefrina (EpiPen), No estoy seguro / No sé. ¿Cómo recibió el medicamento su hijo?: Por boca, Por vía intravenosa (IV), Por inyección, No estoy seguro / No sé.`
-                          : `${currentStep.titleEn || "How did your child's reaction go away?"} Options: With medication, On its own, Unsure/I don't know. If With medication — What medicine was given to your child for the reaction? Select all that apply: Allergy medicine (Benadryl, Zyrtec), Steroid medicine (Prednisone), Epinephrine (EpiPen), Unsure/I don't know. Did your child receive the medicine by: Mouth, IV, Shot, Unsure/I don't know.`
+                          : `${currentStep.titleEn || "How did your child's reaction go away?"} Options: With medication, On its own, I don't know. If With medication — What medicine was given to your child for the reaction? Select all that apply: Allergy medicine (Benadryl, Zyrtec), Steroid medicine (Prednisone), Epinephrine (EpiPen), I don't know. How did your child receive the medication? Oral/mouth, IV, Shot, I don't know.`
                       }
                       onSelectResolution={(val: string) => {
                         setAnswers((prev) => {
@@ -1285,7 +1285,7 @@ export default function PenpalIntervention() {
                       transcriptText={
                         locale === "es"
                           ? `${currentStep.titleEs || "¿Alguna vez su hijo tomó penicilina o un antibiótico similar después de su reacción?"} Opciones: Sí, No, No estoy seguro / No sé. Si responde Sí — Detalle: Sí, y no tuvo una reacción; Sí, y volvió a tener una reacción; No estoy seguro / No sé.`
-                          : `${currentStep.titleEn || "Did your child ever take penicillin or a similar antibiotic yet again after their reaction?"} Options: Yes, No, Unsure/I don't know. If Yes — Detail: Yes, and they did not have a reaction; Yes, and they had a reaction again; Unsure/I don't know.`
+                          : `${currentStep.titleEn || "Did your child ever take penicillin or a similar antibiotic yet again after their reaction?"} Options: Yes, No, I don't know. If Yes — Detail: Yes, and they did not have a reaction; Yes, and they had a reaction again; I don't know.`
                       }
                       onSelect={(val: string) => {
                         setAnswers((prev) => {
@@ -1680,21 +1680,21 @@ const MEDICAL_CARE_LOCATION_OPTIONS = [
   { value: "Primary care doctor", labelEn: "Primary care doctor", labelEs: "Médico de atención primaria" },
   { value: "Hospital", labelEn: "Hospital", labelEs: "Hospital" },
   { value: "Phone call with doctor", labelEn: "Phone call with doctor", labelEs: "Consulta telefónica con un médico" },
-  { value: "Unsure/I don't know", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro/No lo sé" },
+  { value: "Unsure/I don't know", labelEn: "I don't know", labelEs: "No estoy seguro/No lo sé" },
 ];
 
 const RESOLUTION_MEDICINE_OPTIONS = [
   { value: "Allergy medicine (Benadryl, Zyrtec)", labelEn: "Allergy medicine (Benadryl, Zyrtec)", labelEs: "Medicamento para la alergia (Benadryl, Zyrtec)" },
   { value: "Steroid medicine (Prednisone)", labelEn: "Steroid medicine (Prednisone)", labelEs: "Medicamento con esteroides (Prednisona)" },
   { value: "Epinephrine (EpiPen)", labelEn: "Epinephrine (EpiPen)", labelEs: "Epinefrina (EpiPen)" },
-  { value: "Unsure/I don't know", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro/No sé" },
+  { value: "Unsure/I don't know", labelEn: "I don't know", labelEs: "No estoy seguro/No sé" },
 ];
 
 const RESOLUTION_ROUTE_OPTIONS = [
-  { value: "Mouth", labelEn: "Mouth", labelEs: "Boca" },
+  { value: "Mouth", labelEn: "Oral/mouth", labelEs: "Boca" },
   { value: "IV", labelEn: "IV", labelEs: "Vía intravenosa (IV)" },
   { value: "Shot", labelEn: "Shot", labelEs: "Inyección" },
-  { value: "Unsure/I don't know", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro/No sé" },
+  { value: "Unsure/I don't know", labelEn: "I don't know", labelEs: "No estoy seguro/No sé" },
 ];
 
 // Clinical Options matching Eileen's exact protocol
@@ -1711,7 +1711,7 @@ const YETAGAIN_REACTION_OPTIONS = [
   },
   { 
     value: "Unsure / I don't know", 
-    labelEn: "Unsure / I don't know", 
+    labelEn: "I don't know", 
     labelEs: "No estoy seguro / No sé" 
   },
 ];
@@ -1765,7 +1765,7 @@ export function Slide10MedicalCareScreen(props: any) {
   const mainOptions = [
     { value: "Yes", labelEn: "Yes", labelEs: "Sí" },
     { value: "No", labelEn: "No", labelEs: "No" },
-    { value: "Unsure/I don't know", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro/No sé" },
+    { value: "Unsure/I don't know", labelEn: "I don't know", labelEs: "No estoy seguro/No sé" },
   ];
 
   return (
@@ -2020,7 +2020,7 @@ export function Slide11MedicationScreen(props: any) {
   const mainOptions = [
     { value: "With medication", labelEn: "With medication", labelEs: "Con medicamentos" },
     { value: "On its own", labelEn: "On its own", labelEs: "Por sí sola" },
-    { value: "Unsure/I don't know", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro/No sé" },
+    { value: "Unsure/I don't know", labelEn: "I don't know", labelEs: "No estoy seguro/No sé" },
   ];
 
   return (
@@ -2163,7 +2163,7 @@ export function Slide11MedicationScreen(props: any) {
             >
               {wizardStep === 1
                 ? (isSpanish ? "¿Qué medicamento se le dio a su hijo?" : "What medicine was given to your child?")
-                : (isSpanish ? "¿Cómo recibió su hijo el medicamento?" : "Did your child receive the medicine by:")}
+                : (isSpanish ? "¿Cómo recibió su hijo el medicamento?" : "How did your child receive the medication?")}
             </h3>
 
             {/* WIZARD STEP 1: MEDICINE TYPE */}
@@ -2353,7 +2353,7 @@ export function Slide12RepeatUseScreen(props: any) {
   const mainOptions = [
     { value: "Yes", labelEn: "Yes", labelEs: "Sí" },
     { value: "No", labelEn: "No", labelEs: "No" },
-    { value: "Unsure/I don't know", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro/No sé" },
+    { value: "Unsure/I don't know", labelEn: "I don't know", labelEs: "No estoy seguro/No sé" },
   ];
 
   return (
@@ -2940,7 +2940,7 @@ function SurveySingleChoice({
               </div>
             </div>
 
-            {/* Nested Sub-Modal 7-4-1-1: Did your child receive the medicine by: */}
+            {/* Nested Sub-Modal 7-4-1-1: How did your child receive the medication? */}
             {showRouteModal && (
               <div
                 className="absolute inset-0 bg-black/40 backdrop-blur-2xs rounded-2xl flex items-center justify-center p-3 animate-in fade-in zoom-in-95 duration-200 z-20"
@@ -2955,7 +2955,7 @@ function SurveySingleChoice({
                   >
                     {isSpanish
                       ? "¿Su hijo recibió el medicamento por vía:"
-                      : "Did your child receive the medicine by:"}
+                      : "How did your child receive the medication?"}
                   </h4>
 
                   <div className="flex flex-wrap gap-2 justify-center mb-4">

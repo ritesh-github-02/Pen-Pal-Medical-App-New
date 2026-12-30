@@ -50,21 +50,21 @@ interface ResolutionOption {
 export const RESOLUTION_OPTIONS: ResolutionOption[] = [
   { value: "with_medication", labelEn: "With medication", labelEs: "Con medicación" },
   { value: "on_its_own", labelEn: "On its own", labelEs: "Por sí sola" },
-  { value: "unsure", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro/ No lo sé" },
+  { value: "unsure", labelEn: "I don't know", labelEs: "No estoy seguro/ No lo sé" },
 ];
 
 export const MEDICATION_OPTIONS = [
   { value: "allergy_medicine", labelEn: "Allergy medicine\n(Benadryl, Zyrtec)", labelEs: "Medicina para la alergia\n(Benadryl, Zyrtec)" },
   { value: "steroid_medicine", labelEn: "Steroid medicine\n(Prednisone)", labelEs: "Medicamento esteroide\n(Prednisona)" },
   { value: "epinephrine", labelEn: "Epinephrine\n(EpiPen)", labelEs: "Epinefrina\n(EpiPen)" },
-  { value: "unsure", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro/ No lo sé" },
+  { value: "unsure", labelEn: "I don't know", labelEs: "No estoy seguro/ No lo sé" },
 ];
 
 export const ROUTE_OPTIONS = [
-  { value: "mouth", labelEn: "Mouth", labelEs: "Vía oral" },
+  { value: "mouth", labelEn: "Oral/mouth", labelEs: "Vía oral" },
   { value: "iv", labelEn: "IV", labelEs: "Intravenosa" },
   { value: "shot", labelEn: "Shot", labelEs: "Inyección" },
-  { value: "unsure", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro/ No lo sé" },
+  { value: "unsure", labelEn: "I don't know", labelEs: "No estoy seguro/ No lo sé" },
 ];
 
 function isResolutionSelected(optValue: string, currentSelected?: string): boolean {
@@ -706,7 +706,7 @@ export function Slide16ResolutionScreen({
     transcriptText ||
     (isSpanish
       ? "¿Cómo desapareció la reacción de su hijo? Con medicamentos, Por sí sola, No estoy seguro/No lo sé."
-      : "How did your child's reaction go away? With medication, On its own, Unsure/I don't know.");
+      : "How did your child's reaction go away? With medication, On its own, I don't know.");
 
   const initialMeds = medicines ?? resolutionMedicines ?? [];
   const initialRoute = route ?? resolutionRoute;
@@ -1238,7 +1238,7 @@ export function Slide16ResolutionScreen({
             >
               {isSpanish
                 ? "¿Cómo recibió su hijo el medicamento?"
-                : "Did your child receive the medicine by:"}
+                : "How did your child receive the medication?"}
             </h2>
 
             <div className="s16-modal18-row">

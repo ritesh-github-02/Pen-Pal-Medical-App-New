@@ -858,7 +858,7 @@ export function Slide11SymptomsScreen({
     transcriptText ||
     (isSpanish
       ? "Seleccione lo que sucedió cuando se le dijo que su hijo era alérgico a la penicilina. Seleccione todo lo que corresponda: Sarpullido (abre ventana emergente), Hinchazón (abre ventana emergente), Desmayo o mareos, Picazón, Opresión en la garganta, Falta de aire o dificultad para respirar, Fiebre (fiebre nueva o fiebre que empeora), Dolor de estómago, Diarrea, Dolor en las articulaciones, Ganas de vomitar o vómitos, Dolores musculares, Otro: Por favor describa, No estoy seguro / No sé."
-      : "Select what happened when your child was said to be allergic to penicillin. Select all that apply: Rash (opens pop-up), Swelling (opens pop-up), Fainting or dizziness, Itchiness, Throat tightness, Shortness of breath or hard time breathing, Fever (new fever or worse fever), Belly pain, Diarrhea, Joint pain, Wanted to throw up or threw up, Muscle aches, Other: Please describe, Unsure/I don't know.");
+      : "Select what happened when your child was said to be allergic to penicillin. Select all that apply: Rash (opens pop-up), Swelling (opens pop-up), Fainting or dizziness, Itchiness, Throat tightness, Shortness of breath or hard time breathing, Fever (new fever or worse fever), Belly pain, Diarrhea, Joint pain, Wanted to throw up or threw up, Muscle aches, Other: Please describe, I don't know.");
 
 
   const swellingTriggerRef = useRef<HTMLElement | null>(null);
@@ -1398,7 +1398,7 @@ export function Slide11SymptomsScreen({
                 onClick={(e) => toggleSymptom("Unsure", e)}
                 className={`s11-chip s11-chip--unsure${symptoms.includes("Unsure") ? " s11-chip--checked" : ""}`}
               >
-                <span>{isSpanish ? "No estoy seguro/ No lo sé" : "Unsure/I don't know"}</span>
+                <span>{isSpanish ? "No estoy seguro/ No lo sé" : "I don't know"}</span>
               </button>
             </div>
           </div>
@@ -1678,7 +1678,7 @@ export function Slide11SymptomsScreen({
                  }`}
                >
                   {renderSquareCheckbox(activeRashDetails.includes("Unsure"))}
-                  <span>{isSpanish ? "No estoy seguro" : "Unsure/I don't know"}</span>
+                  <span>{isSpanish ? "No estoy seguro" : "I don't know"}</span>
                </button>
              </div>
 
@@ -1817,7 +1817,7 @@ export function Slide11SymptomsScreen({
                  }`}
                >
                   {renderSquareCheckbox(activeSwellingDetails.includes("Unsure"))}
-                  <span>{isSpanish ? "No estoy seguro/No lo sé" : "Unsure/I don't know"}</span>
+                  <span>{isSpanish ? "No estoy seguro/No lo sé" : "I don't know"}</span>
                </button>
              </div>          
              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3.5 mt-2">

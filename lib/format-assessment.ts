@@ -98,7 +98,7 @@ function formatSymptomLabel(raw: string, isSpanish: boolean): string {
     return isSpanish ? "Otro" : "Other";
   }
   if (s === "unsure" || s.includes("unsure") || s.includes("no estoy seguro")) {
-    return isSpanish ? "No estoy seguro/ No lo sé" : "Unsure/I don't know";
+    return isSpanish ? "No estoy seguro/ No lo sé" : "I don't know";
   }
   return raw;
 }
@@ -153,7 +153,7 @@ function formatSwellingDetail(raw: string, isSpanish: boolean): string {
     return isSpanish ? "Manos o pies" : "Hands or feet";
   }
   if (s === "unsure" || s.includes("unsure") || s.includes("no estoy seguro")) {
-    return isSpanish ? "No estoy seguro/No lo sé" : "Unsure/I don't know";
+    return isSpanish ? "No estoy seguro/No lo sé" : "I don't know";
   }
   if (s.startsWith("other:")) {
     const rest = raw.slice(raw.indexOf(":") + 1).trim();
@@ -199,7 +199,7 @@ function formatCareLocation(raw: string, isSpanish: boolean): string {
     return isSpanish ? "Llamada con el médico" : "Phone call with doctor";
   }
   if (s === "unsure" || s.includes("unsure") || s.includes("no estoy seguro")) {
-    return isSpanish ? "No estoy seguro" : "Unsure/I don't know";
+    return isSpanish ? "No estoy seguro" : "I don't know";
   }
   return raw;
 }
@@ -230,7 +230,7 @@ function formatResolutionMed(raw: string, isSpanish: boolean): string {
 function formatResolutionRoute(raw: string, isSpanish: boolean): string {
   const s = normalizeId(raw);
   if (s === "mouth" || s.includes("mouth") || s.includes("boca") || s.includes("liquid") || s.includes("pill")) {
-    return isSpanish ? "Por la boca" : "Mouth";
+    return isSpanish ? "Por la boca" : "Oral/mouth";
   }
   if (s === "iv" || s.includes("iv") || s.includes("intravenosa") || s.includes("vein")) {
     return isSpanish ? "Vía intravenosa (IV)" : "IV";
@@ -376,7 +376,7 @@ export function formatAssessmentData(
       return isSpanish ? "24+ horas" : "24+ hours";
     }
     if (s === "unsure" || s.includes("unsure") || s.includes("know") || s.includes("no estoy seguro")) {
-      return isSpanish ? "No estoy seguro" : "Unsure/I don't know";
+      return isSpanish ? "No estoy seguro" : "I don't know";
     }
     return valStr;
   };
@@ -398,7 +398,7 @@ export function formatAssessmentData(
     } else if (careNorm === "no") {
       medicalCareFormatted = "No";
     } else if (careNorm === "unsure" || careNorm.includes("unsure") || careNorm.includes("know") || careNorm.includes("no estoy seguro")) {
-      medicalCareFormatted = isSpanish ? "No estoy seguro" : "Unsure/I don't know";
+      medicalCareFormatted = isSpanish ? "No estoy seguro" : "I don't know";
     } else {
       medicalCareFormatted = String(rawMedicalCare);
     }
@@ -450,7 +450,7 @@ export function formatAssessmentData(
       resNorm.includes("know") ||
       resNorm.includes("no estoy seguro")
     ) {
-      resolutionFormatted = isSpanish ? "No estoy seguro/ No lo sé" : "Unsure/I don't know";
+      resolutionFormatted = isSpanish ? "No estoy seguro/ No lo sé" : "I don't know";
     } else {
       resolutionFormatted = String(resVal);
     }

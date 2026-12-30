@@ -46,7 +46,7 @@ export interface ResolutionOption {
 export const RESOLUTION_OPTIONS: ResolutionOption[] = [
   { value: "With medication", labelEn: "With medication", labelEs: "Con medicación" },
   { value: "On its own", labelEn: "On its own", labelEs: "Por sí sola" },
-  { value: "Unsure/I don't know", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro/ No lo sé" },
+  { value: "Unsure/I don't know", labelEn: "I don't know", labelEs: "No estoy seguro/ No lo sé" },
 ];
 
 
@@ -68,17 +68,17 @@ export const MEDICATION_OPTIONS = [
   },
   {
     value: "Unsure/I don't know",
-    labelEn: "Unsure/I don't know",
+    labelEn: "I don't know",
     labelEs: "No estoy seguro/ No lo sé",
   },
 ];
 
 
 export const ROUTE_OPTIONS = [
-  { value: "Mouth", labelEn: "Mouth", labelEs: "Por la boca" },
+  { value: "Mouth", labelEn: "Oral/mouth", labelEs: "Por la boca" },
   { value: "IV", labelEn: "IV", labelEs: "Vía intravenosa (IV)" },
   { value: "Shot", labelEn: "Shot", labelEs: "Inyección" },
-  { value: "Unsure/I don't know", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro/ No lo sé" },
+  { value: "Unsure/I don't know", labelEn: "I don't know", labelEs: "No estoy seguro/ No lo sé" },
 ];
 
 
@@ -1812,7 +1812,7 @@ export function Slide15ResolutionScreen({
               >
                 {isEs
                   ? "¿Cómo recibió su hijo el medicamento?"
-                  : "Did your child receive the medicine by:"}
+                  : "How did your child receive the medication?"}
               </h2>
               <button
                 type="button"

@@ -44,7 +44,7 @@ export interface RepeatOption {
 export const REPEAT_OPTIONS: RepeatOption[] = [
   { value: "yes", labelEn: "Yes", labelEs: "Sí", variant: "compact" },
   { value: "no", labelEn: "No", labelEs: "No", variant: "compact" },
-  { value: "unsure", labelEn: "Unsure/I don't know", labelEs: "No estoy seguro/ No lo sé", variant: "wide" },
+  { value: "unsure", labelEn: "I don't know", labelEs: "No estoy seguro/ No lo sé", variant: "wide" },
 ];
 
 export const REPEAT_DETAIL_OPTIONS = [
@@ -60,7 +60,7 @@ export const REPEAT_DETAIL_OPTIONS = [
   },
   {
     value: "unsure",
-    labelEn: "Unsure / I don't know",
+    labelEn: "I don't know",
     labelEs: "No estoy seguro/ No lo sé",
   },
 ];
@@ -626,7 +626,7 @@ export function Slide19RepeatUseScreen({
     transcriptText ||
     (isSpanish
       ? "¿Su hijo volvió a tomar penicilina después de esa reacción? Sí, No, No estoy seguro/No lo sé."
-      : "Has your child received penicillin since the reaction? Yes, No, Unsure/I don't know.");
+      : "Has your child received penicillin since the reaction? Yes, No, I don't know.");
 
   // Scale-locked desktop stage
   useEffect(() => {
