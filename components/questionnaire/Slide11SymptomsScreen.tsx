@@ -1667,19 +1667,17 @@ export function Slide11SymptomsScreen({
                     </button>
                   );
                 })}
-             </div>
-             <div className="flex flex-wrap gap-5 mt-2">
-               <button
-                 onClick={() => toggleRashDetail("Unsure")}
-                 className={`inline-flex items-center gap-2.5 px-7 py-3.5 rounded-md border-[2px] font-bold text-[17px] transition-all ${
-                   activeRashDetails.includes("Unsure")
-                     ? "bg-[#ffd41d] border-[#1c5249] shadow-inner"
-                     : "bg-white border-[#236f7a] hover:bg-[#f3f8f6] shadow-sm hover:translate-y-[-1px]"
-                 }`}
-               >
+                <button
+                  onClick={() => toggleRashDetail("Unsure")}
+                  className={`inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full border-[2px] font-bold text-[17px] transition-all cursor-pointer ${
+                    activeRashDetails.includes("Unsure")
+                      ? "bg-[#ffd41d] border-[#1c5249] shadow-inner"
+                      : "bg-white border-[#236f7a] hover:bg-[#f3f8f6] shadow-sm hover:translate-y-[-1px]"
+                  }`}
+                >
                   {renderSquareCheckbox(activeRashDetails.includes("Unsure"))}
                   <span>{isSpanish ? "No estoy seguro" : "I don't know"}</span>
-               </button>
+                </button>
              </div>
 
 
@@ -1807,10 +1805,10 @@ export function Slide11SymptomsScreen({
                   );
                 })}
              </div>
-             <div className="flex flex-wrap gap-5">
+             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                <button
                  onClick={() => toggleSwellingDetail("Unsure")}
-                 className={`inline-flex items-center gap-2.5 px-5 py-3 sm:px-6 sm:py-3.5 rounded-md border-[2px] font-bold text-sm sm:text-[15.5px] transition-all ${
+                 className={`w-full flex items-center justify-center gap-2.5 px-5 py-3 sm:px-6 sm:py-3.5 rounded-full border-[2px] font-bold text-sm sm:text-[15.5px] transition-all cursor-pointer ${
                    activeSwellingDetails.includes("Unsure")
                      ? "bg-[#ffd41d] border-[#1c5249] shadow-inner"
                      : "bg-white border-[#236f7a] hover:bg-[#f3f8f6] shadow-sm hover:translate-y-[-1px]"

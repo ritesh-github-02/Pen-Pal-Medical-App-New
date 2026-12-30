@@ -1169,6 +1169,7 @@ export function Slide16ResolutionScreen({
                     aria-checked={isChecked}
                     onClick={() => toggleMed(opt.value)}
                     className={`s16-med-btn${isChecked ? " s16-med-btn--selected" : ""}`}
+                    style={opt.value === "unsure" ? { borderRadius: "9999px" } : undefined}
                   >
                     <span className="s16-checkbox-square" aria-hidden="true">
                       {isChecked && (
@@ -1254,6 +1255,7 @@ export function Slide16ResolutionScreen({
                     aria-checked={isChecked}
                     onClick={() => handleRouteSelect(opt.value)}
                     className={`s16-route-btn${isChecked ? " s16-route-btn--selected" : ""}`}
+                    style={opt.value === "unsure" ? { borderRadius: "9999px" } : undefined}
                   >
                     {label}
                   </button>

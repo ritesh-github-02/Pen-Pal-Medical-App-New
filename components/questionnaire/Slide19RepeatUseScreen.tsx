@@ -1028,6 +1028,7 @@ export function Slide19RepeatUseScreen({
                         onReactionDetailSelect(opt.value);
                       }}
                       className={`s19-modal-btn s19-modal-btn--half${isChecked ? " s19-modal-btn--selected" : ""}`}
+                      style={opt.value.toLowerCase().includes("unsure") ? { borderRadius: "9999px" } : undefined}
                     >
                       {label}
                     </button>

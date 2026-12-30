@@ -958,6 +958,7 @@ export function Slide14MedicalCareScreen({
                     type="button"
                     onClick={() => setDraftLocation(loc.value)}
                     className={`s14-modal-btn${isLocChecked ? " s14-modal-btn--selected" : ""}`}
+                    style={loc.value === "unsure" ? { borderRadius: "9999px" } : undefined}
                   >
                     {locLabel}
                   </button>
