@@ -946,7 +946,7 @@ export function Slide18SummaryScreen({
             } catch {}
           }
           const clips = isSpanish
-            ? getSlide18Clips(resolvedMed, true)
+            ? ["/audio/es/slides/slide18_es.mp3"]
             : ["/audio/en/slides/slide18_en.mp3"];
           const buffer = await buildStitchedBuffer(ctx, clips);
           if (reqId !== buildRequestIdRef.current) return;
