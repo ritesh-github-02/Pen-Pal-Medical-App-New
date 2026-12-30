@@ -874,7 +874,7 @@ export function Slide11SymptomsScreen({
 
   const handleCancelRashModal = () => {
     setRashModalOpen(false);
-    onRashDetailsChange(rashSnapshot);
+    onRashDetailsChange?.(rashSnapshot);
     if (rashSnapshot.length === 0) {
       const updated = symptoms.filter((s) => s !== "Rash");
       setSymptoms(updated);
